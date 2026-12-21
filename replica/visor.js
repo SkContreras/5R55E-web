@@ -229,3 +229,14 @@ go(Object.hasOwn(views, start) ? start : "montaje");
 new ResizeObserver(resize).observe(stage);
 resize();
 $("status").hidden = true;
+
+// Montar el otro contexto WebGL sólo mientras se usa, sin perder la cámara de la réplica.
+$("flow").onclick = () => {
+  const frame = document.createElement("iframe");
+  frame.title = "Circuito hidráulico 3D";
+  frame.srcdoc = VISTA_FLUJO;
+  $("flowPane").showModal();
+  $("flowPane").append(frame);
+};
+$("flowPane").onclose = () => $("flowPane").querySelector("iframe")?.remove();
+$("back").onclick = () => $("flowPane").close();

@@ -6,6 +6,8 @@ const read = (file) => readFile(new URL(file, root), "utf8");
 const bundle = await build({
   absWorkingDir: fileURLToPath(root),
   entryPoints: ["visor.js"],
+  // El modo de flujo también funciona cuando se descarga un solo HTML.
+  define: { VISTA_FLUJO: JSON.stringify(await read("../fase-3.html")) },
   bundle: true,
   write: false,
   format: "iife",

@@ -6,7 +6,10 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
     "test:circuito": "node --test tests/circuito.test.js",
-    "test": "npm run check && npm run test:circuito && node tests/ensamble.cjs && node tests/hidraulica.cjs"
+    "test": "npm run check && npm run test:circuito && node tests/ensamble.cjs && node tests/hidraulica.cjs",
+    "build:flujo": "node fase3/compilar.mjs && node replica/compilar.mjs",
+    "check:flujo": "node fase3/compilar.mjs --check && node replica/compilar.mjs --check",
+    "test:flujo": "npm run check:flujo && node --test tests/flujo.test.js tests/replica.test.js tests/circuito.test.js && node tests/visor-flujo.cjs"
   },
   "dependencies": {
     "three": "0.160.0"

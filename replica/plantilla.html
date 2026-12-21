@@ -357,6 +357,13 @@
           bottom: 3px;
         }
       }
+      #flow {color:#78e5f4;border-color:#3a7785}
+      #flowPane {max-width:none;max-height:none;width:100vw;height:100dvh;border:0;margin:0;padding:0;border-radius:0;overflow:hidden;background:#101822}
+      #flowPane[open]{display:flex;flex-direction:column}
+      #flowPane iframe {display:block;width:100%;flex:1;min-height:0;border:0}
+      #back{border:0;border-bottom:1px solid #314456;border-radius:0;justify-content:flex-start;padding-left:22px;color:#9ce7f1;font-size:12px}
+      @media(max-width:520px){nav button{font-size:11px;padding:5px 4px}nav{gap:3px}}
+      @media(max-width:356px){nav{flex-wrap:wrap}}
     </style>
   </head>
   <body>
@@ -367,6 +374,7 @@
         <button data-view="canales">Canales</button>
         <button data-view="placa">Placa</button>
         <button data-view="despiece">Despiece</button>
+        <button id="flow" aria-haspopup="dialog">Flujo 3D</button>
       </nav>
       <div class="row">
         <button id="sources">Fuentes</button
@@ -427,6 +435,9 @@
         El GLB incluye las siete capas ensambladas. La escala es orientativa. Los rótulos e indicadores
         ámbar son ayudas de lectura.
       </p>
+    </dialog>
+    <dialog id="flowPane" aria-label="Circuito hidráulico">
+      <button id="back">← Volver al cuerpo de válvulas</button>
     </dialog>
     <!-- SCRIPT -->
   </body>

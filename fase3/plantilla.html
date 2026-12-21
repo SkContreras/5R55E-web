@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>5R55E · Circuito hidráulico 3D</title>
+    <!-- CSS -->
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true" class="logo">
+          <path d="M20 2 36 11v18l-16 9L4 29V11z" />
+          <path d="m4 11 16 9 16-9M20 20v18M12 7l16 9v8l-8 5-8-5v-8" />
+        </svg>
+        <div>
+          <h1>5R55E <span>Circuito hidráulico</span></h1>
+          <small>Ford Ranger 2001 · 4.0 SOHC · 4×2</small>
+        </div>
+      </div>
+      <div class="headActions">
+        <button id="play" aria-label="Pausar movimiento">
+          <svg viewBox="0 0 24 24">
+            <path fill="currentColor" stroke="none" id="playIcon" d="M6 5h4v14H6zm8 0h4v14h-4z" /></svg
+          ><span>Pausar</span>
+        </button>
+        <select id="speed" aria-label="Velocidad de animación">
+          <option value=".25">0,25×</option>
+          <option value=".5">0,5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+        <button id="help" aria-label="Abrir guía">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 3v-.2" /></svg
+          ><span>Guía</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="visual" aria-label="Circuito tridimensional">
+        <div class="toolbar">
+          <div class="group" id="views">
+            <button data-view="3d" aria-pressed="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10" /></svg>3D
+            </button>
+            <button data-view="planta">Planta</button><button data-view="perfil">Perfil</button>
+          </div>
+          <div class="group">
+            <button id="body" aria-pressed="true" title="Mostrar u ocultar la fundición">
+              <svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5" /></svg
+              >Cuerpo
+            </button>
+            <button id="labels" aria-pressed="true" title="Mostrar u ocultar los rótulos">Rótulos</button>
+          </div>
+        </div>
+        <div id="stage"><div id="wait">Preparando el circuito 3D…</div></div>
+        <div class="status">
+          <div class="telemetry">
+            <div class="gear" id="gear">D2</div>
+            <div>
+              <small>Presión de línea</small>
+              <div class="pressure"><strong id="line">—</strong> psi</div>
+            </div>
+          </div>
+          <div class="zoom group">
+            <button id="plus" aria-label="Acercar">+</button
+            ><button id="minus" aria-label="Alejar">−</button
+            ><button id="reset" title="Centrar la cámara" aria-label="Centrar la cámara">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+                <circle cx="12" cy="12" r="4" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="reading"><span id="feedback" aria-live="polite"></span><span id="activity"></span></div>
+        <div class="bottom">
+          <div id="legend" role="group" aria-label="Aislar familia de presión"></div>
+          <p id="caption">Arrastra para girar · Rueda para acercar · Selecciona un color para aislarlo</p>
+        </div>
+      </section>
+      <aside>
+        <div class="tabs">
+          <button id="panelControls" aria-pressed="true">Mandos</button
+          ><button id="panelTrace" aria-pressed="false">Recorridos</button>
+        </div>
+        <div class="rail">
+          <div id="controls">
+            <section>
+              <div class="row">
+                <h2>Rango y marcha</h2>
+                <button id="auto" class="text" aria-pressed="false">
+                  <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6" /></svg>Secuencia
+                </button>
+              </div>
+              <div id="gears"></div>
+              <div class="row switches">
+                <button id="odOff" class="switch" aria-pressed="false"><i></i>O/D OFF</button>
+                <button id="pump" class="switch" aria-pressed="true"><i></i>Bomba</button>
+              </div>
+              <p id="caseHint" hidden></p>
+            </section>
+            <section>
+              <div class="row">
+                <h2>Solenoides</h2>
+                <button id="restore" class="text">Restablecer</button>
+              </div>
+              <div id="coils"></div>
+              <label class="slider"
+                >EPC<input
+                  aria-label="Demanda EPC"
+                  type="range"
+                  id="epc"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="32" /><output id="epcVal"></output
+              ></label>
+              <label class="slider"
+                >TCC<input
+                  aria-label="Demanda TCC"
+                  type="range"
+                  id="tcc"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="0" /><output id="tccVal"></output
+              ></label>
+              <details id="supply">
+                <summary>Presión de bomba y temperatura</summary>
+                <label class="slider"
+                  >Bomba<input type="range" id="limit" min="0" max="350" value="350" step="5" /><output
+                    id="limitVal"
+                  ></output
+                ></label>
+                <label class="slider"
+                  >Aceite<input type="range" id="temp" min="0" max="125" value="90" /><output
+                    id="tempVal"
+                  ></output
+                ></label>
+              </details>
+            </section>
+          </div>
+          <div id="trace" hidden>
+            <section>
+              <div class="row">
+                <h2>Ruta de alimentación</h2>
+                <button class="text" id="clearTrace">Ver todo</button>
+              </div>
+              <select id="destination" aria-label="Puerto de destino"></select>
+              <div class="row routeTitle"><b id="portPsi"></b><span id="portInfo"></span></div>
+              <ol id="steps"></ol>
+              <p id="traceNote"></p>
+            </section>
+          </div>
+          <section id="valve">
+            <div class="row">
+              <h2>Carrete</h2>
+              <output id="pct"></output>
+            </div>
+            <select id="piece" aria-label="Seleccionar carrete"></select>
+            <svg
+              viewBox="0 0 300 68"
+              id="cut"
+              role="img"
+              aria-label="Corte didáctico del carrete y su resorte"
+            >
+              <defs>
+                <linearGradient id="steel" x2="0" y2="1">
+                  <stop stop-color="#607482" />
+                  <stop offset=".22" stop-color="#e4f0f6" />
+                  <stop offset=".58" stop-color="#92a8b9" />
+                  <stop offset="1" stop-color="#344959" />
+                </linearGradient>
+                <linearGradient id="oil" x2="0" y2="1">
+                  <stop stop-color="#1c7588" />
+                  <stop offset="1" stop-color="#14374d" />
+                </linearGradient>
+                <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <path d="M0 6 6 0" stroke="#667588" stroke-width="1.6" />
+                </pattern>
+              </defs>
+              <rect x="4" y="9" width="292" height="50" rx="5" fill="url(#hatch)" stroke="#6d8296" />
+              <rect x="11" y="16" width="278" height="36" rx="2" fill="#08111c" stroke="#8899a8" />
+              <path
+                d="M74 15V4h11v11m84 0V4h11v11M112 53v12h11V53m75 0v12h11V53"
+                fill="#07111c"
+                stroke="#567088"
+              />
+              <rect id="chamber" x="12" y="17" width="16" height="34" fill="url(#oil)" />
+              <g id="shaft" fill="url(#steel)" stroke="#31465b">
+                <rect x="0" y="27" width="145" height="14" rx="1" />
+                <rect x="0" y="17" width="24" height="34" rx="2" />
+                <rect x="59" y="17" width="23" height="34" rx="2" />
+                <rect x="120" y="17" width="25" height="34" rx="2" />
+                <path
+                  d="M5 18v32m13 0V18m47 0v32m10 0V18m51 0v32m12 0V18"
+                  stroke="#304855"
+                  stroke-width="2.5"
+                />
+              </g>
+              <path id="spring" stroke="#edb760" stroke-width="2.5" fill="none" stroke-linejoin="round" />
+            </svg>
+            <div class="row valveFoot"><span id="position"></span><span id="force"></span></div>
+          </section>
+          <section class="results">
+            <h2>Elementos aplicados</h2>
+            <div id="applied"></div>
+          </section>
+          <p class="footnote">
+            Esquema funcional sobre la réplica 3D. Presiones y carreras sin calibración de banco.
+          </p>
+        </div>
+      </aside>
+    </main>
+    <dialog id="guide">
+      <div class="row">
+        <h2>Cómo leer el circuito</h2>
+        <button id="close" aria-label="Cerrar">×</button>
+      </div>
+      <p>
+        Selecciona una marcha o activa <b>Secuencia</b> para recorrer D1–D5. Los puntos blancos siguen el
+        sentido del aceite. Las flechas indican la dirección de alimentación. El color identifica la
+        familia, incluso cuando el aceite ya está en reposo.
+      </p>
+      <h3>Una prueba de primera a segunda</h3>
+      <p>
+        Elige D1 y el carrete <b>Cambio 1–2 / 4–5</b>. Pasa a D2 y observa cómo SSC mueve el carrete y abre
+        el escape de OSR. La presión en OSA aplica la banda de sobremarcha. En <b>Recorridos</b> puedes
+        seguir cualquiera de los puertos desde el cárter.
+      </p>
+      <h3>Mandos y observación</h3>
+      <p>
+        Los botones SSA–SSD cambian la orden eléctrica. EPC y TCC son demandas normalizadas. Al subir TCC,
+        comprueba el cambio de sentido entre CC/BP y CDC/MOD. El termostato depende de la temperatura del
+        aceite. <b>O/D OFF</b> carga las reconstrucciones C1–C4. En C3 puedes comparar las dos órdenes de
+        SSD.
+      </p>
+      <p>
+        Pulsa un carrete visible o selecciónalo en la lista. El corte amplía su desplazamiento relativo. El
+        resorte es simbólico. La válvula manual sigue la palanca. Arrastra para girar, usa dos dedos para
+        acercar o desplazar y pulsa el encuadre para centrar.
+      </p>
+      <h3>Alcance del modelo</h3>
+      <p>
+        Las galerías se dibujan por capas sobre la fundición. La rueda violeta representa el convertidor
+        externo. La alimentación a una cámara cerrada se anima durante el llenado y queda coloreada al
+        estabilizarse. Los escapes de cámaras vacías se apagan. El ritmo de partículas, el tiempo de llenado
+        y la carrera dibujada son ilustrativos. La fase 2 calcula equilibrio, sin medir caudal, fugas ni
+        tiempos reales.
+      </p>
+      <p>
+        Referencia de estudio de la Ranger 2001. Los recorridos inferidos se marcan en la lista de pasos. No
+        utilizar para ajustar presiones, mecanizar o validar una reparación.
+      </p>
+    </dialog>
+    <!-- JS -->
+  </body>
+</html>

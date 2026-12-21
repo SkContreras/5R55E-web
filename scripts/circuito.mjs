@@ -4,20 +4,15 @@ import { readFileSync } from "node:fs";
 import { crearCircuito } from "../src/circuito.js";
 import { resolverCircuito, recorrido } from "../src/equilibrio.js";
 
+import { ordenes, ensayo } from "../src/ordenes.js";
+
 const red = crearCircuito();
 const [caso, puerto] = process.argv.slice(2);
-const ordenes = {
-  P: "1000", R: "1000", N: "1000",
-  D1: "1000", D2: "1010", D3: "1100", D4: "0000", D5: "0010",
-  C1: "1000", C2: "1010", C3: "1101", C4: "0001", M2: "1101", M1: "1001",
-};
 
 function mostrar(bits) {
-  const palanca = /^[CD]/.test(caso) ? "D" : caso;
-  const [SSA, SSB, SSC, SSD] = Array.from(bits, Number);
-  const EPC = palanca === "R" ? 0.52 : palanca === "N" ? 0.22 : 0.32;
-  const solenoides = { SSA, SSB, SSC, SSD, EPC, TCC: 0 };
-  const r = resolverCircuito(red, { palanca, bombaPsi: 350, solenoides });
+  const entrada = ensayo(caso, bits);
+  const { palanca, solenoides: { EPC } } = entrada;
+  const r = resolverCircuito(red, entrada);
   console.log(caso, "· palanca", palanca, "· SSA–SSD", bits, "· EPC", EPC, "· TCC 0");
   console.log("Aplicación completa:", r.aplicados.join(", ") || "ninguna");
   const destinos = puerto ? [puerto] : Object.keys(red.nodos).filter((k) => red.nodos[k].tipo === "camara");

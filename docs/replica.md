@@ -1,6 +1,6 @@
 # Cuerpo de válvulas 5R55E
 
-[Descargar el visor 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-cuerpo-valvulas/cuerpo-valvulas.html) · [Montaje vertical](replica/vertical.jpg) · [Placa](replica/placa.jpg) · [Despiece](replica/despiece.jpg)
+[Descargar el visor 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-3/cuerpo-valvulas.html) · [Montaje vertical](replica/vertical.jpg) · [Placa](replica/placa.jpg) · [Despiece](replica/despiece.jpg)
 
 Guarda `cuerpo-valvulas.html` y ábrelo en un navegador con WebGL 2. Funciona sin conexión, salvo los enlaces a fotografías y manuales. **Rótulos** identifica los seis solenoides y el servo en montaje, o las cuatro canicas en canales. La vista vertical reproduce la orientación de la fotografía aportada. En escritorio se obtiene con el botón **90°** desde el montaje inicial. **GLB** descarga el conjunto ensamblado, incluso desde el despiece.
 
@@ -33,7 +33,7 @@ Las hojas PDF cuentan desde la primera página del archivo. La guía rápida y e
 4. Se extruyeron los perfiles y se añadieron volúmenes de revolución, apoyos, abrazaderas, canicas y fijaciones. El modelo agrupa siete capas. Las longitudes de los vástagos y las distancias del despiece son ilustrativas. No se reconstruyeron todos los carretes, sus taladros internos, los pasos cruzados, los resortes ni las juntas del conjunto real.
 5. En el visor anterior de R5, SSC y SSA estaban agrupados en la mitad derecha de la fila inferior. El nuevo modelo los distribuye a ambos lados según la hoja 8. La réplica se abre por separado. Se conservan el inventario de R5, sus animaciones y el grafo de fase 2. No se asignan conexiones hidráulicas según la proximidad visual de las ranuras.
 
-Para confirmar intercambiabilidad se necesitan los códigos de la fundición, de la placa y de las juntas, medidas del plano de apoyo y de ambas caras, profundidades, diámetros calibrados y continuidad de cada paso. Quedan pendientes una comprobación física de las fugas y las pruebas de presión correspondientes a la aplicación. Esta rama no inicia la fase 3.
+Para confirmar intercambiabilidad se necesitan los códigos de la fundición, de la placa y de las juntas, medidas del plano de apoyo y de ambas caras, profundidades, diámetros calibrados y continuidad de cada paso. Quedan pendientes una comprobación física de las fugas y las pruebas de presión correspondientes a la aplicación. El botón **Flujo 3D** abre la [fase 3](fase-3.md) con el grafo superpuesto.
 
 ## Reproducción y comprobaciones
 
@@ -41,8 +41,8 @@ El visor utiliza los perfiles ya guardados en [planos.json](../replica/planos.js
 
 ```sh
 npm ci
-node replica/compilar.mjs
-node replica/compilar.mjs --check
+npm run build:flujo
+npm run check:flujo
 node --test tests/replica.test.js
 node tests/visor-replica.cjs
 ```
