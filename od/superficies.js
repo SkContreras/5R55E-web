@@ -76,7 +76,7 @@ function cruza(a,b,h) {
   return corta(a[0],a[1],b,h)||corta(a[1],a[2],b,h)||corta(a[2],a[0],b,h);
 }
 const nueva=()=>[[0,0,0],[0,0,0],[0,0,0]];
-export function preparar(datos){
+export function preparar(datos, iteraciones=28){
   const geometrias=new Map(), partes=new Map(datos.partes.map(p=>[p.id,p]));
   for(const a of datos.pares){
     for(const [id,z] of [[a.central,a.z],[a.satelite,a.zp]])
@@ -107,8 +107,9 @@ export function preparar(datos){
       const incremento=lado?radio:-radio;
       let libre=aprox-incremento,tope=aprox+incremento;
       if(choque(libre)||!choque(tope))throw Error("No se pudo acotar el contacto "+a.satelite+" / "+a.central);
-      for(let k=0;k<28;k++){
+      for(let k=0;k<iteraciones;k++){
         const medio=(libre+tope)/2;
+        if(medio===libre||medio===tope)break;
         if(choque(medio))tope=medio;else libre=medio;
       }
       return { angulo:libre,punto:hit };

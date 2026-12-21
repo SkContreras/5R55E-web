@@ -1210,5 +1210,6 @@ dialog a {
   #chambers button{grid-template-columns:108px 1fr 45px}
 }
 
-#bancoOD { color: var(--accent); text-decoration: none; white-space: nowrap; font-weight: 600; margin-right: 6px; }
-@media (max-width: 1100px) { #bancoOD { display: none; } }
+#tresTrenes, #bancoOD { color: var(--accent); text-decoration: none; white-space: nowrap; font-weight: 600; margin-right: 6px; }
+@media (max-width: 1210px) { #bancoOD { display: none; } }
+@media (max-width: 1100px) { #tresTrenes { display: none; } }

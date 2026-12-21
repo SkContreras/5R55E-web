@@ -16,7 +16,11 @@
     "montaje:od": "node od/compilar.mjs --montaje",
     "medir:od": "node od/compilar.mjs --medir",
     "test:od": "node od/compilar.mjs --check && node --test tests/od.test.js && node tests/visor-od.cjs",
-    "inspeccion:od": "node od/compilar.mjs --inspeccion"
+    "inspeccion:od": "node od/compilar.mjs --inspeccion",
+    "build:trenes": "node trenes/compilar.mjs",
+    "medir:trenes": "node trenes/compilar.mjs --medir",
+    "inspeccion:trenes": "node trenes/compilar.mjs --inspeccion",
+    "test:trenes": "node trenes/compilar.mjs --check && node --test tests/trenes.test.js && node tests/visor-trenes.cjs"
   },
   "dependencies": {
     "three": "0.160.0"

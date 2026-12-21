@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5R55E · Banco de tres trenes</title>
+<!-- ESTILOS -->
+</head>
+<body>
+<header><div><strong>5R55E</strong> <span>Banco de planetarios</span></div>
+<nav><button id="giro" aria-pressed="true">Giro por contacto</button><button id="armado">Armado</button></nav>
+<a href="docs/trenes.md">Informe</a></header>
+<main>
+<section class="banco">
+  <div class="barra">
+    <div class="grupo" id="vistas">
+      <select id="vista" aria-label="Encuadre">
+        <option value="tres">Tres vistas</option><option value="linea">En posición axial</option>
+        <option value="o">Sobremarcha</option><option value="f">Avance</option><option value="b">Baja / reversa</option>
+      </select>
+      <label><input id="interior" type="checkbox" checked> Ocultar mejillas</label>
+    </div>
+    <strong id="titulo" hidden></strong>
+    <button id="centrar">Centrar</button>
+  </div>
+  <div id="lienzo"><div id="rotulos"><b>OD</b><b>Avance</b><b>Baja / reversa</b></div></div>
+  <div id="pie"><span class="sol">Solar</span><span class="satelite">Satélites</span><span class="porta">Porta</span><span class="aro">Corona</span><span class="contacto">Contacto con carga</span></div>
+  <div id="mando">
+    <div class="barra">
+      <div class="grupo"><button id="inicio" class="primario">Iniciar</button><button id="paso">+ 0,05 ms</button><button id="reiniciar">Reiniciar</button></div>
+      <div class="grupo"><select id="ritmo" aria-label="Pasos por cuadro"><option value="1">Lento ×1</option><option value="5" selected>×5</option><option value="20">×20</option><option value="100">×100</option></select><output id="tiempo"></output></div>
+    </div>
+    <progress id="progreso" max="4000" value="0"></progress>
+    <div class="resumen"><div>Entrada <b id="ent"></b><output id="rpmE"></output></div><div>Salida <b id="sal"></b><output id="rpmS"></output></div><div>Flancos activos<output id="cuenta"></output></div><div>Relación Δθ <b id="desde"></b><output id="rel"></output></div></div>
+    <table><thead><tr><th>Tren · rpm</th><th>Solar</th><th>Porta</th><th>Corona</th><th>Satélite 1</th></tr></thead><tbody id="rpm"></tbody></table>
+    <details><summary>Intervalos de 50 ms y primer contacto de las estrías</summary>
+      <table><thead><tr><th>Tiempo · ms</th><th>Entrada · rad</th><th>Salida · rad</th><th>Relación</th></tr></thead><tbody id="intervalos"></tbody></table>
+      <p id="tomas"></p>
+    </details>
+    <p id="aviso" role="status"></p>
+  </div>
+  <div id="trayecto" hidden>
+    <div class="barra"><b id="resultado"></b><button id="testigo">Ir al cruce</button></div>
+    <label>Recorrido <output id="porcentaje"></output><input id="cursor" type="range" min="0" max="1" step="any"></label>
+    <p id="detalle"></p>
+  </div>
+  <p id="error" role="alert" hidden></p>
+</section>
+<aside id="ajustes">
+  <label class="titulo" for="modo">Montaje de ensayo</label>
+  <select id="modo"><option value="conjunto">Tres trenes conectados</option><option value="f">Avance aislado</option><option value="b">Baja / reversa aislado</option><option value="o">Sobremarcha aislada</option></select>
+  <div class="dos">
+    <label>Par · N·m<select id="par"><option value="-1">−1</option><option>0</option><option selected>1</option></select></label>
+    <label>Carga · N·m·s/rad<select id="carga"><option value="0">0</option><option value=".02" selected>0,02</option><option value=".05">0,05</option></select></label>
+  </div>
+  <p id="apoyo"></p>
+  <div id="red">
+    <h2>Uniones entre piezas</h2>
+    <div class="grupo"><button id="estricto">Solo medidas</button><button id="todos">Con puentes</button></div>
+    <p id="estado"></p>
+    <details><summary>Revisar las 9 uniones</summary><div id="uniones"></div></details>
+    <h2>Fijaciones del banco</h2><div id="utiles"></div>
+  </div>
+  <details><summary>Retirar satélites</summary><div id="satelites"></div></details>
+  <p class="nota">Cambiar el montaje reinicia el ensayo. Par, carga, apoyos y puentes son estimados. Las fijaciones sustituyen temporalmente a las bandas y embragues.</p>
+</aside>
+<aside id="revision" hidden>
+  <h2>Inspección de armado</h2>
+  <label>Conjunto<select id="tren"><option value="f">Avance · 359–367</option><option value="b">Baja / reversa · 373–381</option></select></label>
+  <label>Maniobra<select id="tipo"></select></label>
+  <label>Móvil → fija<select id="maniobra"></select></label>
+  <p id="balance"></p>
+  <h2>Resultado del conjunto</h2>
+  <p class="alerta">Armado bloqueado</p>
+  <p>Los pernos cruzan las mejillas. La entrada helicoidal libera los dientes y tropieza con el porta. El ensayo de giro parte de las piezas ya asentadas.</p>
+  <p>El elemento ámbar se mueve respecto del gris. El punto rojo identifica una intersección medida. Arrastra para girar y usa la rueda para acercarte.</p>
+  <p>J identifica la jaula, P el vástago y A las dos arandelas del satélite indicado.</p>
+  <a href="docs/trenes-montaje.csv">Descargar barridos CSV</a>
+</aside>
+</main>
+<!-- VISOR -->
+</body></html>

@@ -2,6 +2,14 @@
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
+## Fase 6 · Los tres trenes por contacto
+
+[Descargar el banco 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-tres-trenes/trenes.html) · [Método, resultados y límites](docs/trenes.md) · [Armado](docs/trenes-montaje.csv) · [Contactos](docs/trenes-giro.csv) · [Ensayos](docs/trenes-ensayos.csv)
+
+El [banco](trenes.html) calcula el giro de los planetarios de sobremarcha, avance y baja/reversa a partir del par, la carga, las inercias, los flancos y las fijaciones seleccionadas. Se pueden retirar satélites y desconectar individualmente los cinco puentes ideales. Solo cuatro de las nueve interfaces entre piezas muestran bloqueo angular medible. Con los puentes retirados, la corona OD gira y la salida queda quieta.
+
+**El armado de avance y baja/reversa sigue bloqueado.** En [Armado](trenes.html#armado) se pueden examinar los cruces entre pernos y mejillas y los intentos de inserción de solares y coronas. El giro se ensaya desde la posición asentada. El visor de las 410 referencias conserva su simulación anterior.
+
 ## Fase 6 · Banco de sobremarcha OD
 
 [Descargar el ensayo 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-od/od.html) · [Consultar método, resultados y límites](docs/od.md) · [Ver 720 comprobaciones de malla](docs/od-contactos.csv)

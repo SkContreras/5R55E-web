@@ -885,11 +885,9 @@ function planetary(section, key, label, annulusRef, carrierRef, sunRef) {
   });
   const solar = member("s", "Engrane solar", sunRef);
   addGear(solar, sun, radius(sun), 0.373, od ? 0.143 : 0.152, "bright", 0, 0, 0, 0, false, -slope);
-  if (od) {
-    // Giro por unidad de avance en X, con el signo de addGear.
-    annulus.helice = slope / radius(ring);
-    solar.helice = -slope / radius(sun);
-  }
+  // Giro por unidad de avance en X, con el signo de addGear.
+  annulus.helice = slope / radius(ring);
+  solar.helice = -slope / radius(sun);
   const side = front ? 1 : -1;
   addRing(
     solar,

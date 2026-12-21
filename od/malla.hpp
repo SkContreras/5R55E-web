@@ -16,7 +16,7 @@ struct Triangle {
   int id,mesh;
 };
 #include "../tests/cruces.hpp"
-constexpr int aro=266, porta=267, sol=271;
+int aro=266, porta=267, sol=271;
 constexpr double tau=2*M_PI;
 struct Pieza {
   Point centro,dir;
@@ -38,7 +38,13 @@ void leer(const char *archivo,double escala){
     };
     for(int n=0;n<d[2];n++)p.caras.push_back({punto(),punto(),punto(),i,m});
   }
-  if(piezas.size()!=6)throw runtime_error("Falta una pieza OD");
+  if(piezas.empty())throw runtime_error("Falta la geometría del tren");
+  aro=piezas.begin()->first;
+  porta=aro+1;
+  sol=piezas.rbegin()->first;
+  if((aro==266 && sol!=271)||(aro==359 && sol!=367)||(aro==373 && sol!=381)||
+      (aro!=266 && aro!=359 && aro!=373)||piezas.size()!=size_t(sol-aro+1))
+    throw runtime_error("Tren incompleto");
 }
 Point add(Point a,Point b){return {a[0]+b[0],a[1]+b[1],a[2]+b[2]};}
 Point mul(Point a,double k){return {a[0]*k,a[1]*k,a[2]*k};}

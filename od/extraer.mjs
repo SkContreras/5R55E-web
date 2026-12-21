@@ -6,7 +6,7 @@ import { writeFileSync } from "node:fs";
 import { mmPerUnit } from "../src/datos.js";
 import { Vector3 } from "three";
 
-export async function extraer(dir) {
+export async function inventario() {
   const { outputFiles } = await build({
     entryPoints: ["src/modelo3d.js"], format: "esm", platform: "node", bundle: true, write: false,
     banner: { js: "const window = {rawShapes: []};" },
@@ -23,8 +23,17 @@ export async function extraer(dir) {
     }]
   });
   const { inventory } = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].contents).toString("base64"));
+  return inventory;
+}
+
+export async function extraer(dir) {
+  const inventory=await inventario();
   const od = inventory.filter(p => p.train?.key === "o");
   if (od.map(p=>p.number).join() !== "266,267,268,269,270,271") throw Error("Revisar el inventario OD");
+  return extraerGrupo(dir,od);
+}
+
+export function extraerGrupo(dir,od) {
   const bloques = [], partes = [];
   const v = new Vector3();
   for (const p of od) {
