@@ -1,0 +1,411 @@
+﻿N.º,Sección,Pieza,Referencia,Estados,Pares por estado,Resultado geométrico,Piezas con cruce,Rayos impares,Vecina más cercana por muestreo,N.º vecina,Separación observada (mm),Estado de menor separación
+001,1,Tuerca del convertidor 1,379299-S2,25,409,Sin cruce detectado,,0,Cubierta del convertidor,14,0.4485,3_0.34
+002,1,Tuerca del convertidor 2,379299-S2,25,409,Sin cruce detectado,,0,Cubierta del convertidor,14,0.4451,4_0.48
+003,1,Tuerca del convertidor 3,379299-S2,25,409,Sin cruce detectado,,0,Cubierta del convertidor,14,0.4457,5_0.61
+004,1,Tuerca del convertidor 4,379299-S2,25,409,Sin cruce detectado,,0,Cubierta del convertidor,14,0.4507,5_0.61
+005,1,Plato flexible · 138 dientes,F77Z-6375-AA,25,409,Sin cruce detectado,,0,Tornillo de plato al cigüeñal 4,9,0.0342,4_0.48
+006,1,Tornillo de plato al cigüeñal 1,,25,409,Sin cruce detectado,,0,Plato flexible · 138 dientes,5,0.0342,1
+007,1,Tornillo de plato al cigüeñal 2,,25,409,Sin cruce detectado,,0,Plato flexible · 138 dientes,5,0.0342,1
+008,1,Tornillo de plato al cigüeñal 3,,25,409,Sin cruce detectado,,0,Plato flexible · 138 dientes,5,0.0342,1
+009,1,Tornillo de plato al cigüeñal 4,,25,409,Sin cruce detectado,,0,Plato flexible · 138 dientes,5,0.0342,1
+010,1,Tornillo de plato al cigüeñal 5,,25,409,Sin cruce detectado,,0,Plato flexible · 138 dientes,5,0.0342,1
+011,1,Tornillo de plato al cigüeñal 6,,25,409,Sin cruce detectado,,0,Plato flexible · 138 dientes,5,0.0342,1
+012,1,Tornillo de plato al cigüeñal 7,,25,409,Sin cruce detectado,,0,Plato flexible · 138 dientes,5,0.0342,1
+013,1,Tornillo de plato al cigüeñal 8,,25,409,Sin cruce detectado,,0,Plato flexible · 138 dientes,5,0.0342,1
+014,1,Cubierta del convertidor,7902 · conjunto,25,409,Sin cruce detectado,,0,Pistón de bloqueo TCC,15,0.0000,TCC
+015,1,Pistón de bloqueo TCC,7902 · conjunto,25,409,Sin cruce detectado,,0,Cubierta del convertidor,14,0.0000,TCC
+016,1,Turbina,7902 · conjunto,25,409,Sin cruce detectado,,0,Cubierta del convertidor,14,0.3494,R_23_low
+017,1,Estator con rueda libre,7902 · conjunto,25,409,Sin cruce detectado,,0,Impulsor y cubo,18,0.1793,4_0.48
+018,1,Impulsor y cubo,7902 · conjunto,25,409,Sin cruce detectado,,0,Cubierta del convertidor,14,0.0712,1
+019,1,Flecha de entrada,7017,25,409,Sin cruce detectado,,0,Portaplanetas · OD,267,0.1302,5_0.61
+020,10,Tornillo del cárter 01,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+021,10,Tornillo del cárter 02,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+022,10,Tornillo del cárter 03,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+023,10,Tornillo del cárter 04,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+024,10,Tornillo del cárter 05,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+025,10,Tornillo del cárter 06,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+026,10,Tornillo del cárter 07,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+027,10,Tornillo del cárter 08,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+028,10,Tornillo del cárter 09,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+029,10,Tornillo del cárter 10,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+030,10,Tornillo del cárter 11,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+031,10,Tornillo del cárter 12,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+032,10,Tornillo del cárter 13,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+033,10,Tornillo del cárter 14,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+034,10,Tornillo del cárter 15,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+035,10,Tornillo del cárter 16,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+036,10,Tornillo del cárter 17,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+037,10,Tornillo del cárter 18,W701203-S309M,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.2444,1
+038,10,Cárter de aceite,7A194,25,409,Sin cruce detectado,,0,Imán del cárter,40,0.0000,1
+039,10,Junta del cárter,7A191,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.2494,1
+040,10,Imán del cárter,7E290,25,409,Sin cruce detectado,,0,Cárter de aceite,38,0.0000,1
+041,10,Filtro · #28 · M6 × 55,E800329-S,25,409,Sin cruce detectado,,0,Filtro de aceite,42,0.0474,1
+042,10,Filtro de aceite,7A098,25,409,Sin cruce detectado,,0,Filtro · #28 · M6 × 55,41,0.0474,1
+043,10,Sello del filtro chico,7A469,25,409,Sin cruce detectado,,0,Filtro de aceite,42,0.2030,1
+044,10,Sello del filtro grande,7A469,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.2941,1
+045,8,Tapa del servo · #24 · M6 × 20,E800156-S,25,409,Sin cruce detectado,,0,Junta de tapa · 307,50,0.1325,1
+046,8,Tapa del servo · #25 · M6 × 20,E800156-S,25,409,Sin cruce detectado,,0,Junta de tapa · 307,50,0.1521,1
+047,8,Tapa del servo · #26 · M6 × 20,E800156-S,25,409,Sin cruce detectado,,0,Junta de tapa · 307,50,0.1471,1
+048,8,Tapa del servo · #27 · M6 × 20,E800156-S,25,409,Sin cruce detectado,,0,Junta de tapa · 307,50,0.1261,1
+049,8,Tapa del servo trasero · 914,7D036,25,409,Sin cruce detectado,,0,Tapa del servo · #27 · M6 × 20,48,0.2255,1
+050,8,Junta de tapa · 307,7L173,25,409,Sin cruce detectado,,0,Tapa del servo · #27 · M6 × 20,48,0.1261,1
+051,8,Pistón y varilla · 912,7D189,25,409,Sin cruce detectado,,0,Banda de baja y reversa,390,0.0552,M1
+052,8,Sello grande · 363C,7423,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.1166,M1_23_coast
+053,8,Sello chico · 363A,7423,25,409,Sin cruce detectado,,0,Pistón y varilla · 912,51,0.3959,R_23_low
+054,9,Cuerpo de válvulas · #1 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3790,1
+055,9,Cuerpo de válvulas · #2 · M6 × 45,E800154-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3765,1
+056,9,Cuerpo de válvulas · #3 · M6 × 45,E800154-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3797,1
+057,9,Cuerpo de válvulas · #4 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Placa separadora,165,0.3763,1
+058,9,Cuerpo de válvulas · #5 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3774,1
+059,9,Cuerpo de válvulas · #6 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3803,1
+060,9,Cuerpo de válvulas · #7 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Placa separadora,165,0.3803,1
+061,9,Cuerpo de válvulas · #8 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Abrazadera de solenoides 1,79,0.2890,1
+062,9,Cuerpo de válvulas · #9 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3829,1
+063,9,Cuerpo de válvulas · #10 · M6 × 35,E800163-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3782,1
+064,9,Cuerpo de válvulas · #11 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Placa separadora,165,0.3797,1
+065,9,Cuerpo de válvulas · #12 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3816,1
+066,9,Detente manual · #13 · M6 × 30,E800185-S,25,409,Sin cruce detectado,,0,Resorte de detente manual,77,0.0118,1
+067,9,Cuerpo de válvulas · #14 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3803,1
+068,9,Cuerpo de válvulas · #15 · M6 × 35,E800163-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3760,1
+069,9,Cuerpo de válvulas · #16 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Abrazadera de solenoides 1,79,0.2890,1
+070,9,Cuerpo de válvulas · #17 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3788,1
+071,9,Cuerpo de válvulas · #18 · M6 × 45,E800154-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3770,1
+072,9,Cuerpo de válvulas · #19 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3825,1
+073,9,Cuerpo de válvulas · #20 · M6 × 45,E800154-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3796,1
+074,9,Cuerpo de válvulas · #21 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3792,1
+075,9,Cuerpo de válvulas · #22 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3832,1
+076,9,Cuerpo de válvulas · #23 · M6 × 40,E800153-S,25,409,Sin cruce detectado,,0,Junta del separador,164,0.3845,1
+077,9,Resorte de detente manual,7E332,25,409,Sin cruce detectado,,0,Detente manual · #13 · M6 × 30,66,0.0118,1
+078,9,Tornillo de abrazadera 1,E800155-S,25,409,Sin cruce detectado,,0,Abrazadera de solenoides 1,79,0.1642,1
+079,9,Abrazadera de solenoides 1,7L491,25,409,Sin cruce detectado,,0,Tornillo de abrazadera 1,78,0.1642,1
+080,9,Tornillo de abrazadera 2,E800155-S,25,409,Sin cruce detectado,,0,Abrazadera de solenoides 2,81,0.1642,1
+081,9,Abrazadera de solenoides 2,7L491,25,409,Sin cruce detectado,,0,Tornillo de abrazadera 2,80,0.1642,1
+082,9,Solenoide TCC,7G136,25,409,Sin cruce detectado,,0,Sello chico · TCC,84,0.2225,1
+083,9,Sello grande · TCC,,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.4929,1
+084,9,Sello chico · TCC,,25,409,Sin cruce detectado,,0,Solenoide TCC,82,0.2225,1
+085,9,Solenoide SS4 · SSD,7G484,25,409,Sin cruce detectado,,0,Sello chico · SS4,87,0.2260,1
+086,9,Sello grande · SS4,W702949-S300,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.4929,1
+087,9,Sello chico · SS4,W702951-S300,25,409,Sin cruce detectado,,0,Solenoide SS4 · SSD,85,0.2260,1
+088,9,Solenoide SS2 · SSB,7G484,25,409,Sin cruce detectado,,0,Sello chico · SS2,90,0.2149,1
+089,9,Sello grande · SS2,W702949-S300,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.4929,1
+090,9,Sello chico · SS2,W702951-S300,25,409,Sin cruce detectado,,0,Solenoide SS2 · SSB,88,0.2149,1
+091,9,Solenoide EPC,7G383,25,409,Sin cruce detectado,,0,Sello chico · EPC,93,0.2106,1
+092,9,Sello grande · EPC,,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.4929,1
+093,9,Sello chico · EPC,,25,409,Sin cruce detectado,,0,Solenoide EPC,91,0.2106,1
+094,9,Solenoide SS3 · SSC,7G484,25,409,Sin cruce detectado,,0,Sello chico · SS3,96,0.2169,1
+095,9,Sello grande · SS3,W702949-S300,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.4905,1
+096,9,Sello chico · SS3,W702951-S300,25,409,Sin cruce detectado,,0,Solenoide SS3 · SSC,94,0.2169,1
+097,9,Solenoide SS1 · SSA,7G484,25,409,Sin cruce detectado,,0,Sello chico · SS1,99,0.2169,1
+098,9,Sello grande · SS1,W702949-S300,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.4869,1
+099,9,Sello chico · SS1,W702951-S300,25,409,Sin cruce detectado,,0,Solenoide SS1 · SSA,97,0.2169,1
+100,9,Cuerpo hidráulico,7A100,25,409,Sin cruce detectado,,0,Tapón · de cambio 3–4,121,0.1844,1
+101,9,Tapón · reguladora de presión,,25,409,Sin cruce detectado,,0,Resorte · reguladora de presión,103,0.0746,1
+102,9,Pasador en L · reguladora de presión,7E355,25,409,Sin cruce detectado,,0,Tapón · reguladora de presión,101,0.4261,1
+103,9,Resorte · reguladora de presión,,25,409,Sin cruce detectado,,0,Válvula reguladora de presión,104,0.0272,1
+104,9,Válvula reguladora de presión,,25,409,Sin cruce detectado,,0,Resorte · reguladora de presión,103,0.0272,1
+105,9,Tapón · de refuerzo EPC,,25,409,Sin cruce detectado,,0,Resorte · de refuerzo EPC,107,0.0499,R
+106,9,Pasador en L · de refuerzo EPC,7E355,25,409,Sin cruce detectado,,0,Tapón · de refuerzo EPC,105,0.5069,1
+107,9,Resorte · de refuerzo EPC,,25,409,Sin cruce detectado,,0,Tapón · de refuerzo EPC,105,0.0499,R
+108,9,Válvula de refuerzo EPC,,25,409,Sin cruce detectado,,0,Resorte · de refuerzo EPC,107,0.0524,R
+109,9,Tapón · de control de avance,,25,409,Sin cruce detectado,,0,Resorte · de control de avance,111,0.0500,1
+110,9,Pasador en L · de control de avance,7E355,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.5416,1
+111,9,Resorte · de control de avance,,25,409,Sin cruce detectado,,0,Válvula de control de avance,112,0.0441,1
+112,9,Válvula de control de avance,,25,409,Sin cruce detectado,,0,Resorte · de control de avance,111,0.0441,1
+113,9,Tapón · de cambio 2–3,,25,409,Sin cruce detectado,,0,Resorte · de cambio 2–3,115,0.0359,3
+114,9,Pasador en L · de cambio 2–3,7E355,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.5414,1
+115,9,Resorte · de cambio 2–3,,25,409,Sin cruce detectado,,0,Tapón · de cambio 2–3,113,0.0359,3
+116,9,Válvula de cambio 2–3,,25,409,Sin cruce detectado,,0,Resorte · de cambio 2–3,115,0.0396,3
+117,9,Tapón · moduladora de avance,,25,409,Sin cruce detectado,,0,Resorte · moduladora de avance,119,0.0286,1
+118,9,Pasador en L · moduladora de avance,7E355,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.5370,1
+119,9,Resorte · moduladora de avance,,25,409,Sin cruce detectado,,0,Tapón · moduladora de avance,117,0.0286,1
+120,9,Válvula moduladora de avance,,25,409,Sin cruce detectado,,0,Resorte · moduladora de avance,119,0.0372,1
+121,9,Tapón · de cambio 3–4,,25,409,Sin cruce detectado,,0,Resorte · de cambio 3–4,123,0.0698,4
+122,9,Pasador en L · de cambio 3–4,7E355,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.5371,1
+123,9,Resorte · de cambio 3–4,,25,409,Sin cruce detectado,,0,Válvula de cambio 3–4,124,0.0296,4
+124,9,Válvula de cambio 3–4,,25,409,Sin cruce detectado,,0,Resorte · de cambio 3–4,123,0.0296,4
+125,9,Tapón · de reducción 4–3,,25,409,Sin cruce detectado,,0,Resorte · de reducción 4–3,126,0.0615,3
+126,9,Resorte · de reducción 4–3,,25,409,Sin cruce detectado,,0,Tapón · de reducción 4–3,125,0.0615,3
+127,9,Válvula de reducción 4–3,,25,409,Sin cruce detectado,,0,Resorte · de reducción 4–3,126,0.1106,3
+128,9,Tapón · de retención,,25,409,Sin cruce detectado,,0,Resorte · de retención,129,0.0568,D4off
+129,9,Resorte · de retención,,25,409,Sin cruce detectado,,0,Tapón · de retención,128,0.0568,D4off
+130,9,Válvula de retención,,25,409,Sin cruce detectado,,0,Resorte · de retención,129,0.0615,D4off
+131,9,Tapón · de baja manual,,25,409,Sin cruce detectado,,0,Resorte · de baja manual,132,0.0772,M1
+132,9,Resorte · de baja manual,,25,409,Sin cruce detectado,,0,Válvula de baja manual,133,0.0303,M1
+133,9,Válvula de baja manual,,25,409,Sin cruce detectado,,0,Resorte · de baja manual,132,0.0303,M1
+134,9,Tapón · de cambio 4–3,,25,409,Sin cruce detectado,,0,Resorte · de cambio 4–3,135,0.0493,3
+135,9,Resorte · de cambio 4–3,,25,409,Sin cruce detectado,,0,Válvula de cambio 4–3,136,0.0462,3
+136,9,Válvula de cambio 4–3,,25,409,Sin cruce detectado,,0,Resorte · de cambio 4–3,135,0.0462,3
+137,9,Tapón · moduladora de reversa,,25,409,Sin cruce detectado,,0,Resorte · moduladora de reversa,138,0.0582,R
+138,9,Resorte · moduladora de reversa,,25,409,Sin cruce detectado,,0,Válvula moduladora de reversa,139,0.0282,R
+139,9,Válvula moduladora de reversa,,25,409,Sin cruce detectado,,0,Resorte · moduladora de reversa,138,0.0282,R
+140,9,Tapón · manual,,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.1890,1
+141,9,Válvula manual,,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.4762,1
+142,9,Tapón · moduladora TCC,,25,409,Sin cruce detectado,,0,Resorte · moduladora TCC,143,0.0210,TCC
+143,9,Resorte · moduladora TCC,,25,409,Sin cruce detectado,,0,Válvula moduladora TCC,144,0.0088,TCC
+144,9,Válvula moduladora TCC,,25,409,Sin cruce detectado,,0,Resorte · moduladora TCC,143,0.0088,TCC
+145,9,Tapón · de límite EPC,,25,409,Sin cruce detectado,,0,Resorte · de límite EPC,146,0.0128,R
+146,9,Resorte · de límite EPC,,25,409,Sin cruce detectado,,0,Tapón · de límite EPC,145,0.0128,R
+147,9,Válvula de límite EPC,,25,409,Sin cruce detectado,,0,Resorte · de límite EPC,146,0.0430,R
+148,9,Tapón · reguladora TCC,,25,409,Sin cruce detectado,,0,Resorte · reguladora TCC,149,0.0496,TCC
+149,9,Resorte · reguladora TCC,,25,409,Sin cruce detectado,,0,Válvula reguladora TCC,150,0.0398,TCC
+150,9,Válvula reguladora TCC,,25,409,Sin cruce detectado,,0,Resorte · reguladora TCC,149,0.0398,TCC
+151,9,Tapón · de cambio 1–2,,25,409,Sin cruce detectado,,0,Resorte · de cambio 1–2,152,0.0134,2
+152,9,Resorte · de cambio 1–2,,25,409,Sin cruce detectado,,0,Tapón · de cambio 1–2,151,0.0134,2
+153,9,Válvula de cambio 1–2,,25,409,Sin cruce detectado,,0,Resorte · de cambio 1–2,152,0.0234,2
+154,9,Tapón · de alivio del convertidor,,25,409,Sin cruce detectado,,0,Resorte · de alivio del convertidor,155,0.0831,1
+155,9,Resorte · de alivio del convertidor,,25,409,Sin cruce detectado,,0,Válvula de alivio del convertidor,156,0.0335,1
+156,9,Válvula de alivio del convertidor,,25,409,Sin cruce detectado,,0,Resorte · de alivio del convertidor,155,0.0335,1
+157,9,Tapón · reguladora de solenoides,,25,409,Sin cruce detectado,,0,Resorte · reguladora de solenoides,158,0.0224,1
+158,9,Resorte · reguladora de solenoides,,25,409,Sin cruce detectado,,0,Tapón · reguladora de solenoides,157,0.0224,1
+159,9,Válvula reguladora de solenoides,,25,409,Sin cruce detectado,,0,Resorte · reguladora de solenoides,158,0.0228,1
+160,9,Canica de retención 1,7E195,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.5033,1
+161,9,Canica de retención 2,7E195,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.5238,1
+162,9,Canica de retención 3,7E195,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.5060,1
+163,9,Canica de retención 4,7E195,25,409,Sin cruce detectado,,0,Cuerpo hidráulico,100,0.5180,1
+164,9,Junta del separador,7D100,25,409,Sin cruce detectado,,0,Placa separadora,165,0.1069,1
+165,9,Placa separadora,7A008,25,409,Sin cruce detectado,,0,Junta del separador,164,0.1069,1
+166,9,Junta hacia la carcasa,7C155,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.0712,1
+167,7,Seguro de tapa · sobremarcha,E860343-S,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.2595,1
+168,7,Tapa de servo · sobremarcha,7D027,25,409,Sin cruce detectado,,0,Sello de tapa · sobremarcha,169,0.1074,1
+169,7,Sello de tapa · sobremarcha,7D040,25,409,Sin cruce detectado,,0,Tapa de servo · sobremarcha,168,0.1074,1
+170,7,Pistón y vástago · sobremarcha,7D021,25,409,Sin cruce detectado,,0,Palanca del servo · sobremarcha,172,0.0683,2
+171,7,Resorte de retorno · sobremarcha,7D028,25,409,Sin cruce detectado,,0,Pistón y vástago · sobremarcha,170,0.2111,1
+172,7,Palanca del servo · sobremarcha,7330,25,409,Sin cruce detectado,,0,Puntal de aplicación · sobremarcha,173,0.0314,2_23_od
+173,7,Puntal de aplicación · sobremarcha,7D029,25,409,Sin cruce detectado,,0,Palanca del servo · sobremarcha,172,0.0314,2_23_od
+174,7,Puntal de anclaje · sobremarcha,7D430,25,409,Sin cruce detectado,,0,Ajustador · sobremarcha,175,0.0500,1
+175,7,Ajustador · sobremarcha,7C492,25,409,Sin cruce detectado,,0,Puntal de anclaje · sobremarcha,174,0.0500,1
+176,7,Contratuerca · sobremarcha,E825100-S100,25,409,Sin cruce detectado,,0,Ajustador · sobremarcha,175,0.2049,1
+177,7,Banda de sobremarcha,7D034,25,409,Sin cruce detectado,,0,Tambor · retención,263,0.0227,2
+178,7,Seguro de tapa · intermedia,E860343-S,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.2595,1
+179,7,Tapa de servo · intermedia,7D027,25,409,Sin cruce detectado,,0,Sello de tapa · intermedia,180,0.1069,1
+180,7,Sello de tapa · intermedia,7D040,25,409,Sin cruce detectado,,0,Tapa de servo · intermedia,179,0.1069,1
+181,7,Pistón y vástago · intermedia,7D021,25,409,Sin cruce detectado,,0,Palanca del servo · intermedia,183,0.0683,3
+182,7,Resorte de retorno · intermedia,7D028,25,409,Sin cruce detectado,,0,Pistón y vástago · intermedia,181,0.2259,1
+183,7,Palanca del servo · intermedia,7330,25,409,Sin cruce detectado,,0,Puntal de aplicación · intermedia,184,0.0314,3_23_int
+184,7,Puntal de aplicación · intermedia,7D029,25,409,Sin cruce detectado,,0,Palanca del servo · intermedia,183,0.0314,3_23_int
+185,7,Puntal de anclaje · intermedia,7D430,25,409,Sin cruce detectado,,0,Ajustador · intermedia,186,0.0500,1
+186,7,Ajustador · intermedia,7C492,25,409,Sin cruce detectado,,0,Puntal de anclaje · intermedia,185,0.0500,1
+187,7,Contratuerca · intermedia,E825100-S100,25,409,Sin cruce detectado,,0,Ajustador · intermedia,186,0.2058,1
+188,7,Banda de intermedia,7D034,25,409,Sin cruce detectado,,0,Tambor · directa,317,0.0227,3
+189,2,Tornillo de campana 1,E804595-S300,25,409,Sin cruce detectado,,0,Campana del convertidor,197,0.2832,1
+190,2,Tornillo de campana 2,E804595-S300,25,409,Sin cruce detectado,,0,Campana del convertidor,197,0.2832,1
+191,2,Tornillo de campana 3,E804595-S300,25,409,Sin cruce detectado,,0,Campana del convertidor,197,0.2832,1
+192,2,Tornillo de campana 4,E804595-S300,25,409,Sin cruce detectado,,0,Campana del convertidor,197,0.2832,1
+193,2,Tornillo de campana 5,E804595-S300,25,409,Sin cruce detectado,,0,Campana del convertidor,197,0.2832,1
+194,2,Tornillo de campana 6,E804595-S300,25,409,Sin cruce detectado,,0,Campana del convertidor,197,0.2832,1
+195,2,Tornillo de campana 7,E804595-S300,25,409,Sin cruce detectado,,0,Campana del convertidor,197,0.2832,1
+196,2,Tornillo de campana 8,E804595-S300,25,409,Sin cruce detectado,,0,Campana del convertidor,197,0.2832,1
+197,2,Campana del convertidor,7976,25,409,Sin cruce detectado,,0,Buje del cubo del convertidor,199,0.1142,1
+198,2,Retén del cubo,7A248,25,409,Sin cruce detectado,,0,Campana del convertidor,197,0.2646,1
+199,2,Buje del cubo del convertidor,Integrado en 7976,25,409,Sin cruce detectado,,0,Placa adaptadora,200,0.0356,1
+200,2,Placa adaptadora,7B472,25,409,Sin cruce detectado,,0,Buje del cubo del convertidor,199,0.0356,1
+201,2,Tornillo de bomba 1,W701429-S309M,25,409,Sin cruce detectado,,0,Cuerpo de la bomba de aceite,207,0.1193,1
+202,2,Tornillo de bomba 2,W701429-S309M,25,409,Sin cruce detectado,,0,Cuerpo de la bomba de aceite,207,0.1193,1
+203,2,Tornillo de bomba 3,W701429-S309M,25,409,Sin cruce detectado,,0,Cuerpo de la bomba de aceite,207,0.1193,1
+204,2,Tornillo de bomba 4,W701429-S309M,25,409,Sin cruce detectado,,0,Cuerpo de la bomba de aceite,207,0.1193,1
+205,2,Tornillo de bomba 5,W701429-S309M,25,409,Sin cruce detectado,,0,Cuerpo de la bomba de aceite,207,0.1193,1
+206,2,Tornillo de bomba 6,W701429-S309M,25,409,Sin cruce detectado,,0,Cuerpo de la bomba de aceite,207,0.1193,1
+207,2,Cuerpo de la bomba de aceite,7A103 · conjunto,25,409,Sin cruce detectado,,0,Tornillo de bomba 4,204,0.1193,1
+208,2,Engrane exterior de bomba,7A103 · conjunto,25,409,Sin cruce detectado,,0,Engrane impulsor de bomba,209,0.2362,1
+209,2,Engrane impulsor de bomba,7A103 · conjunto,25,409,Sin cruce detectado,,0,Engrane exterior de bomba,208,0.2362,1
+210,2,Sello periférico de la bomba,7L323,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.3733,1
+211,2,Junta de bomba,7A136,25,409,Sin cruce detectado,,0,Cuerpo de la bomba de aceite,207,0.1425,1
+212,2,Arandela selectiva n.º 1,7D014,25,409,Sin cruce detectado,,0,Tambor · retención,263,0.0712,1
+213,11,Espárrago de extensión,E804137-S72,25,409,Sin cruce detectado,,0,Extensión trasera 4×2,221,0.3331,1
+214,11,Tornillo de extensión 1,E800152-S72,25,409,Sin cruce detectado,,0,Extensión trasera 4×2,221,0.3331,1
+215,11,Tornillo de extensión 2,E800152-S72,25,409,Sin cruce detectado,,0,Extensión trasera 4×2,221,0.3331,1
+216,11,Tornillo de extensión 3,E800152-S72,25,409,Sin cruce detectado,,0,Extensión trasera 4×2,221,0.3331,1
+217,11,Tornillo de extensión 4,E800152-S72,25,409,Sin cruce detectado,,0,Extensión trasera 4×2,221,0.3331,1
+218,11,Tornillo de extensión 5,E800152-S72,25,409,Sin cruce detectado,,0,Extensión trasera 4×2,221,0.3331,1
+219,11,Retén de salida,7052,25,409,Sin cruce detectado,,0,Extensión trasera 4×2,221,0.4803,1
+220,11,Buje de extensión,7A034,25,409,Sin cruce detectado,,0,Extensión trasera 4×2,221,0.3471,1
+221,11,Extensión trasera 4×2,7A039,25,409,Sin cruce detectado,,0,Resorte de la uña,225,0.0674,1
+222,11,Junta de extensión,7086,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.2137,1
+223,11,Uña de estacionamiento,7A441,25,409,Sin cruce detectado,,0,Resorte de la uña,225,0.1148,1
+224,11,Perno de la uña,7D071,25,409,Sin cruce detectado,,0,Uña de estacionamiento,223,0.2523,1
+225,11,Resorte de la uña,7D070,25,409,Sin cruce detectado,,0,Extensión trasera 4×2,221,0.0674,1
+226,11,Engrane de estacionamiento,7M167,25,409,Sin cruce detectado,,0,Rodamiento de salida,231,0.0356,1
+227,11,Arandela axial n.º 11,7B368,25,409,Sin cruce detectado,,0,Engrane de estacionamiento,226,0.6056,1
+228,11,Flecha de salida,7060 · base,25,409,Sin cruce detectado,,0,Portaplanetas · avance,360,0.0587,3_0.34
+229,11,Retenedor de salpicadura,7L339,25,409,Sin cruce detectado,,0,Rodamiento de salida,231,0.1425,1
+230,11,Seguro de flecha de salida,E860527-S,25,409,Sin cruce detectado,,0,Cubo de salida,386,0.0712,1
+231,11,Rodamiento de salida,7R205,25,409,Sin cruce detectado,,0,Engrane de estacionamiento,226,0.0356,1
+232,3,Seguro de platos · retención,E860126-S / 129-S,25,409,Sin cruce detectado,,0,Plato de presión · retención,233,0.2850,1
+233,3,Plato de presión · retención,7B066,25,409,Sin cruce detectado,,0,Disco de pasta 2 · retención,234,0.0356,D4off
+234,3,Disco de pasta 2 · retención,7B164,25,409,Sin cruce detectado,,0,Disco de acero 2 · retención,235,0.0000,D4off
+235,3,Disco de acero 2 · retención,7B442,25,409,Sin cruce detectado,,0,Disco de pasta 1 · retención,236,0.0000,D4off
+236,3,Disco de pasta 1 · retención,7B164,25,409,Sin cruce detectado,,0,Disco de acero 2 · retención,235,0.0000,D4off
+237,3,Disco de acero 1 · retención,7B442,25,409,Sin cruce detectado,,0,Pistón · retención,260,0.0000,1
+238,3,Seguro del retenedor · retención,E860125-S,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.1069,1
+239,3,Retenedor de resortes · retención,7A527,25,409,Sin cruce detectado,,0,Resorte 19 · retención,258,0.0075,4_0.48
+240,3,Resorte 01 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0190,1_0.17
+241,3,Resorte 02 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0144,3_0.34
+242,3,Resorte 03 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0321,R_0.75
+243,3,Resorte 04 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0129,D4off
+244,3,Resorte 05 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0086,4_0.48
+245,3,Resorte 06 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0234,4_0.48
+246,3,Resorte 07 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0132,D4off
+247,3,Resorte 08 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0161,D4off
+248,3,Resorte 09 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0181,1_0.17
+249,3,Resorte 10 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0289,R_0.75
+250,3,Resorte 11 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0267,4_0.48
+251,3,Resorte 12 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0154,3_0.34
+252,3,Resorte 13 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0257,3_0.34
+253,3,Resorte 14 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0223,D4off
+254,3,Resorte 15 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0267,D4off
+255,3,Resorte 16 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0133,4_0.48
+256,3,Resorte 17 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0252,D4off
+257,3,Resorte 18 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0120,4_0.48
+258,3,Resorte 19 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0075,4_0.48
+259,3,Resorte 20 · retención,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · retención,239,0.0222,D4off
+260,3,Pistón · retención,7A262,25,409,Sin cruce detectado,,0,Disco de acero 1 · retención,237,0.0000,1
+261,3,Sello interior · retención,7D404,25,409,Sin cruce detectado,,0,Pistón · retención,260,0.0650,R_0.75
+262,3,Sello exterior · retención,7A548,25,409,Sin cruce detectado,,0,Pistón · retención,260,0.1036,R_0.75
+263,3,Tambor · retención,7L669,25,409,Sin cruce detectado,,0,Engrane solar · OD,271,0.0040,3_0.34
+264,3,Adaptador de retención al porta OD,7660,25,409,Sin cruce detectado,,0,Disco de pasta 1 · retención,236,0.2833,2_0.23
+265,3,Pista de empuje del solar OD,7D235,25,409,Sin cruce detectado,,0,Engrane solar · OD,271,0.6191,3_0.34
+266,3,Corona · OD,7653,25,409,Sin cruce detectado,,0,Satélite 2 · OD,269,0.0735,R_0.75
+267,3,Portaplanetas · OD,7B446,25,409,Sin cruce detectado,,0,Satélite 1 · OD,268,0.0058,2_0.23
+268,3,Satélite 1 · OD,7B446 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · OD,267,0.0058,2_0.23
+269,3,Satélite 2 · OD,7B446 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · OD,267,0.0076,2_0.23
+270,3,Satélite 3 · OD,7B446 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · OD,267,0.0059,2_0.23
+271,3,Engrane solar · OD,7D063,25,409,Sin cruce detectado,,0,Tambor · retención,263,0.0040,3_0.34
+272,3,Rodamiento axial n.º 2,7L495,25,409,Sin cruce detectado,,0,Rueda libre de OD,273,0.5700,1
+273,3,Rueda libre de OD,7C109,25,409,Sin cruce detectado,,0,Flecha central de OD,274,0.0712,1
+274,3,Flecha central de OD,7A658,25,409,Sin cruce detectado,,0,Rueda libre de OD,273,0.0712,1
+275,3,Seguro del eje central,W702037-S300,25,409,Sin cruce detectado,,0,Flecha central de OD,274,0.2494,1
+276,3,Seguro del soporte central,W702465-S300,25,409,Sin cruce detectado,,0,Soporte central,278,0.1069,1
+277,3,Rodamiento axial n.º 3,7M153,25,409,Sin cruce detectado,,0,Flecha central de OD,274,0.2137,1
+278,4,Soporte central,7A130,25,409,Sin cruce detectado,,0,Seguro del soporte central,276,0.1069,1
+279,4,Rodamiento axial n.º 4,7D014,25,409,Sin cruce detectado,,0,Soporte central,278,0.2522,1
+280,4,Seguro de platos · directa,E860126-S / 129-S,25,409,Sin cruce detectado,,0,Plato de presión · directa,281,0.2850,1
+281,4,Plato de presión · directa,7B066,25,409,Sin cruce detectado,,0,Disco de pasta 5 · directa,282,0.0356,4
+282,4,Disco de pasta 5 · directa,7B164,25,409,Sin cruce detectado,,0,Disco de acero 5 · directa,283,0.0000,4
+283,4,Disco de acero 5 · directa,7B442,25,409,Sin cruce detectado,,0,Disco de pasta 4 · directa,284,0.0000,4
+284,4,Disco de pasta 4 · directa,7B164,25,409,Sin cruce detectado,,0,Disco de acero 4 · directa,285,0.0000,4
+285,4,Disco de acero 4 · directa,7B442,25,409,Sin cruce detectado,,0,Disco de pasta 3 · directa,286,0.0000,4
+286,4,Disco de pasta 3 · directa,7B164,25,409,Sin cruce detectado,,0,Disco de acero 3 · directa,287,0.0000,4
+287,4,Disco de acero 3 · directa,7B442,25,409,Sin cruce detectado,,0,Disco de pasta 2 · directa,288,0.0000,4
+288,4,Disco de pasta 2 · directa,7B164,25,409,Sin cruce detectado,,0,Disco de acero 2 · directa,289,0.0000,4
+289,4,Disco de acero 2 · directa,7B442,25,409,Sin cruce detectado,,0,Disco de pasta 1 · directa,290,0.0000,4
+290,4,Disco de pasta 1 · directa,7B164,25,409,Sin cruce detectado,,0,Disco de acero 1 · directa,291,0.0000,4
+291,4,Disco de acero 1 · directa,7B442,25,409,Sin cruce detectado,,0,Disco de pasta 1 · directa,290,0.0000,4
+292,4,Seguro del retenedor · directa,E860125-S,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.1069,1
+293,4,Retenedor de resortes · directa,7A527,25,409,Sin cruce detectado,,0,Resorte 19 · directa,312,0.0056,4_0.48
+294,4,Resorte 01 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0155,5_0.61
+295,4,Resorte 02 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0147,5_0.61
+296,4,Resorte 03 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0168,5_0.61
+297,4,Resorte 04 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0129,4
+298,4,Resorte 05 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0064,4_0.48
+299,4,Resorte 06 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0176,4_0.48
+300,4,Resorte 07 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0132,4
+301,4,Resorte 08 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0161,4
+302,4,Resorte 09 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0219,4_0.48
+303,4,Resorte 10 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0199,2_0.23
+304,4,Resorte 11 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0177,1_0.17
+305,4,Resorte 12 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0149,1_0.17
+306,4,Resorte 13 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0136,5_0.61
+307,4,Resorte 14 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0143,1_0.17
+308,4,Resorte 15 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0211,4_0.48
+309,4,Resorte 16 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0100,4_0.48
+310,4,Resorte 17 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0120,2_0.23
+311,4,Resorte 18 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0090,4_0.48
+312,4,Resorte 19 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0056,4_0.48
+313,4,Resorte 20 · directa,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · directa,293,0.0208,1_0.17
+314,4,Pistón · directa,7A262,25,409,Sin cruce detectado,,0,Disco de acero 1 · directa,291,0.0000,1
+315,4,Sello interior · directa,7D404,25,409,Sin cruce detectado,,0,Pistón · directa,314,0.0641,4_23_direct
+316,4,Sello exterior · directa,7A548,25,409,Sin cruce detectado,,0,Pistón · directa,314,0.1054,R_0.75
+317,4,Tambor · directa,7D044,25,409,Sin cruce detectado,,0,Banda de intermedia,188,0.0227,3
+318,4,Rodamiento axial n.º 5,7M153,25,409,Sin cruce detectado,,0,Cilindro · avance,354,0.1781,1
+319,4,Seguro de platos · avance,E860115-S / 118-S,25,409,Sin cruce detectado,,0,Plato de presión · avance,320,0.2850,1
+320,4,Plato de presión · avance,7B066,25,409,Sin cruce detectado,,0,Disco de pasta 6 · avance,321,0.0356,1
+321,4,Disco de pasta 6 · avance,7B164,25,409,Sin cruce detectado,,0,Disco de acero 6 · avance,322,0.0000,1
+322,4,Disco de acero 6 · avance,7B442,25,409,Sin cruce detectado,,0,Disco de pasta 6 · avance,321,0.0000,1
+323,4,Disco de pasta 5 · avance,7B164,25,409,Sin cruce detectado,,0,Disco de acero 5 · avance,324,0.0000,1
+324,4,Disco de acero 5 · avance,7B442,25,409,Sin cruce detectado,,0,Disco de pasta 5 · avance,323,0.0000,1
+325,4,Disco de pasta 4 · avance,7B164,25,409,Sin cruce detectado,,0,Disco de acero 4 · avance,326,0.0000,1
+326,4,Disco de acero 4 · avance,7B442,25,409,Sin cruce detectado,,0,Disco de pasta 3 · avance,327,0.0000,1
+327,4,Disco de pasta 3 · avance,7B164,25,409,Sin cruce detectado,,0,Disco de acero 4 · avance,326,0.0000,1
+328,4,Disco de acero 3 · avance,7B442,25,409,Sin cruce detectado,,0,Disco de pasta 2 · avance,329,0.0000,1
+329,4,Disco de pasta 2 · avance,7B164,25,409,Sin cruce detectado,,0,Disco de acero 2 · avance,330,0.0000,1
+330,4,Disco de acero 2 · avance,7B442,25,409,Sin cruce detectado,,0,Disco de pasta 1 · avance,331,0.0000,1
+331,4,Disco de pasta 1 · avance,7B164,25,409,Sin cruce detectado,,0,Disco de acero 2 · avance,330,0.0000,1
+332,4,Disco de acero 1 · avance,7B442,25,409,Sin cruce detectado,,0,Disco de pasta 1 · avance,331,0.0000,1
+333,4,Seguro del retenedor · avance,E860109-S,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.1069,1
+334,4,Resorte ondulado de avance,7B070,25,409,Sin cruce detectado,,0,Pistón · avance,351,0.0000,1
+335,4,Retenedor de resortes · avance,7A527,25,409,Sin cruce detectado,,0,Resorte 15 · avance,350,0.0060,1_0.17
+336,4,Resorte 01 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0143,1_0.17
+337,4,Resorte 02 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0095,1
+338,4,Resorte 03 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0227,R_0.75
+339,4,Resorte 04 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0064,4_0.48
+340,4,Resorte 05 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0129,1_0.17
+341,4,Resorte 06 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0153,1
+342,4,Resorte 07 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0136,1_0.17
+343,4,Resorte 08 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0122,5_0.61
+344,4,Resorte 09 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0199,1_0.17
+345,4,Resorte 10 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0136,5_0.61
+346,4,Resorte 11 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0113,2_0.23
+347,4,Resorte 12 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0064,1_0.17
+348,4,Resorte 13 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0252,1
+349,4,Resorte 14 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0107,3_0.34
+350,4,Resorte 15 · avance,7A480,25,409,Sin cruce detectado,,0,Retenedor de resortes · avance,335,0.0060,1_0.17
+351,4,Pistón · avance,7A262,25,409,Sin cruce detectado,,0,Resorte ondulado de avance,334,0.0000,1
+352,4,Sello interior · avance,7A548,25,409,Sin cruce detectado,,0,Pistón · avance,351,0.0576,R_0.75
+353,4,Sello exterior · avance,7A548,25,409,Sin cruce detectado,,0,Pistón · avance,351,0.1104,R_0.75
+354,4,Cilindro · avance,7A360,25,409,Sin cruce detectado,,0,Flecha central de OD,274,0.0823,2_0.23
+355,4,Rodamiento axial n.º 6A,7D234,25,409,Sin cruce detectado,,0,Arandela de empuje 6B,356,0.4631,1
+356,4,Arandela de empuje 6B,7D090,25,409,Sin cruce detectado,,0,Rodamiento axial n.º 6A,355,0.4631,1
+357,5,Cubo de corona de avance,7B067,25,409,Sin cruce detectado,,0,Rodamiento axial n.º 7,358,0.1069,1
+358,5,Rodamiento axial n.º 7,7F374,25,409,Sin cruce detectado,,0,Portaplanetas · avance,360,0.0712,1
+359,5,Corona · avance,7D392,25,409,Sin cruce detectado,,0,Satélite 5 · avance,365,0.0780,1_0.17
+360,5,Portaplanetas · avance,7A398,25,409,Sin cruce detectado,,0,Satélite 5 · avance,365,0.0414,2_0.23
+361,5,Satélite 1 · avance,7A398 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · avance,360,0.0480,2_0.23
+362,5,Satélite 2 · avance,7A398 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · avance,360,0.0428,2_0.23
+363,5,Satélite 3 · avance,7A398 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · avance,360,0.0480,2_0.23
+364,5,Satélite 4 · avance,7A398 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · avance,360,0.0444,2_0.23
+365,5,Satélite 5 · avance,7A398 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · avance,360,0.0414,2_0.23
+366,5,Satélite 6 · avance,7A398 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · avance,360,0.0445,2_0.23
+367,5,Engrane solar · avance,7D063,25,409,Sin cruce detectado,,0,Unión del solar común,371,0.0000,1
+368,5,Camisa de entrada,7D064,25,409,Sin cruce detectado,,0,Unión del solar común,371,0.1462,1_0.17
+369,5,Seguro de camisa 1,E860121-S,25,409,Sin cruce detectado,,0,Portaplanetas · avance,360,0.2494,1
+370,5,Seguro de camisa 2,E860121-S,25,409,Sin cruce detectado,,0,Unión del solar común,371,0.1209,1_0.17
+371,5,Unión del solar común,7D063 · conjunto,25,409,Sin cruce detectado,,0,Engrane solar · avance,367,0.0000,1
+372,6,Rodamiento axial n.º 8,7M151,25,409,Sin cruce detectado,,0,Portaplanetas · baja y reversa,374,0.1069,1
+373,6,Corona · baja y reversa,7A153,25,409,Sin cruce detectado,,0,Satélite 5 · baja y reversa,379,0.0928,3_0.34
+374,6,Portaplanetas · baja y reversa,7D006,25,409,Sin cruce detectado,,0,Rodamiento axial n.º 9,384,0.0356,1
+375,6,Satélite 1 · baja y reversa,7D006 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · baja y reversa,374,0.0455,3_0.34
+376,6,Satélite 2 · baja y reversa,7D006 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · baja y reversa,374,0.0455,1_0.17
+377,6,Satélite 3 · baja y reversa,7D006 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · baja y reversa,374,0.0455,1_0.17
+378,6,Satélite 4 · baja y reversa,7D006 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · baja y reversa,374,0.0461,1_0.17
+379,6,Satélite 5 · baja y reversa,7D006 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · baja y reversa,374,0.0467,1_0.17
+380,6,Satélite 6 · baja y reversa,7D006 · conjunto,25,409,Sin cruce detectado,,0,Portaplanetas · baja y reversa,374,0.0467,1_0.17
+381,6,Engrane solar · baja y reversa,7D063 · común,25,409,Sin cruce detectado,,0,Unión del solar común,371,0.0000,1
+382,6,Tambor de baja y reversa,7C498,25,409,Sin cruce detectado,,0,Banda de baja y reversa,390,0.0233,M1
+383,6,Manguito de salida,7B176,25,409,Sin cruce detectado,,0,Flecha de salida,228,0.1632,R_0.75
+384,6,Rodamiento axial n.º 9,7M153,25,409,Sin cruce detectado,,0,Portaplanetas · baja y reversa,374,0.0356,1
+385,6,Rueda libre trasera,7C498 · conjunto,25,409,Sin cruce detectado,,0,Tambor de baja y reversa,382,0.1399,4_0.48
+386,6,Cubo de salida,7D164,25,409,Sin cruce detectado,,0,Seguro de flecha de salida,230,0.0712,1
+387,6,Pista del rodamiento 10A delantera,7M150,25,409,Sin cruce detectado,,0,Rodamiento axial n.º 10,389,0.2494,1
+388,6,Pista del rodamiento 10A trasera,7M150,25,409,Sin cruce detectado,,0,Rodamiento axial n.º 10,389,0.2494,1
+389,6,Rodamiento axial n.º 10,7M150,25,409,Sin cruce detectado,,0,Pista del rodamiento 10A delantera,387,0.2494,1
+390,6,Banda de baja y reversa,7D095,25,409,Sin cruce detectado,,0,Tambor de baja y reversa,382,0.0233,M1
+391,12,Sensor de velocidad ODS,7M183,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.0063,1
+392,12,Sello de sensor ODS,,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.0429,1
+393,12,Sensor de velocidad TSS,7M101,25,409,Sin cruce detectado,,0,Sello de sensor TSS,394,0.1469,1
+394,12,Sello de sensor TSS,,25,409,Sin cruce detectado,,0,Sensor de velocidad TSS,393,0.1469,1
+395,12,Sensor de velocidad OSS,7H103,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.0064,1
+396,12,Sello de sensor OSS,,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.0382,1
+397,12,Conector del arnés · 16 vías,7Z409,25,409,Sin cruce detectado,,0,Sello del conector de 16 vías,410,0.1933,1
+398,12,Palanca selectora exterior,7A256,25,409,Sin cruce detectado,,0,Eje del selector,400,0.5041,1
+399,12,Sensor de rango TR,7F293,25,409,Sin cruce detectado,,0,Sello de palanca de mando,405,0.4275,1
+400,12,Eje del selector,7A308,25,409,Sin cruce detectado,,0,Sello de palanca de mando,405,0.4714,1
+401,12,Respiradero,7034,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.5082,1
+402,12,Carcasa principal,7005,25,409,Sin cruce detectado,,0,Sensor de velocidad ODS,391,0.0063,1
+403,12,Varilla de accionamiento de estacionamiento,7A232,25,409,Sin cruce detectado,,0,Sello de palanca de mando,405,0.1479,1
+404,12,Palanca manual interior,7A115,25,409,Sin cruce detectado,,0,Sello de palanca de mando,405,0.4275,1
+405,12,Sello de palanca de mando,7B498,25,409,Sin cruce detectado,,0,Varilla de accionamiento de estacionamiento,403,0.1479,1
+406,12,Tornillo de sensor TR A,N806933-S100,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.6541,1
+407,12,Tornillo de sensor TR B,N806933-S100,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.6642,1
+408,12,Tapón de prueba de presión 1,E450102-S80,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.5068,1
+409,12,Tapón de prueba de presión 2,E450102-S80,25,409,Sin cruce detectado,,0,Carcasa principal,402,0.5068,1
+410,12,Sello del conector de 16 vías,W703015-S300,25,409,Sin cruce detectado,,0,Conector del arnés · 16 vías,397,0.1933,1

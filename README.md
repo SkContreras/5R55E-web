@@ -1,4 +1,4 @@
-# Ford 5R55E · Revisión 4
+# Ford 5R55E · Revisión 5
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
@@ -7,7 +7,68 @@ Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L c
 - En **Corte** selecciona **Lateral** para seguir la línea de ejes desde la turbina hasta la salida. El corte se suspende al separar el conjunto. **Interior** descubre los subconjuntos completos.
 - En **Despiece** busca una pieza y pulsa **Comparar**. En las fichas con varios ángulos, los botones de foto también reorientan el modelo. Si la foto incluye piezas asociadas, alterna entre **Solo pieza** y **Mostrar conjunto**. La comparación conserva el progreso del despiece.
 - En **Simulación** activa **Solo trenes**. La corona de OD impulsa la flecha central. Los dos solares principales giran juntos. El porta de avance y la corona de baja comparten la velocidad de salida. Prueba segunda y quinta para ver el solar de OD detenido, o reversa para ver la salida girar en sentido contrario.
-- **↓ GLB** exporta las 410 piezas y 11 animaciones. El corte, los puntos de seguimiento, las fotos y el panel de control son funciones del visor.
+- En **Simulación → Hidráulica · estimación** selecciona segunda y pulsa **Ver llenado**. Observa la presión del embrague de avance y de la banda de sobremarcha. Pulsa el nombre de un circuito para localizar sus piezas. Al pasar a tercera se libera la banda de sobremarcha y se aplica la intermedia.
+- Prueba el 100 % de deslizamiento con el bloqueo del convertidor desactivado. La turbina se detiene mientras la cubierta sigue impulsando la bomba. Con la animación en pausa, los controles muestran el estado estabilizado.
+- **↓ GLB** exporta las 410 piezas y 11 animaciones. El cálculo de presiones, el corte, los puntos de seguimiento, las fotos y los mandos interactivos se ejecutan en el HTML.
+
+## Inspección del montaje
+
+[Informe de las 410 piezas](inspeccion.csv) · En cada fila se indica la pieza, su referencia, el resultado frente a las otras 409 piezas y la menor separación observada por muestreo.
+
+Se ajustaron los alojamientos de la campana, carcasa, bomba y cuerpo de válvulas, las posiciones de los ejes y tambores, los paquetes de discos, los apoyos de resortes, los servos y puntales de banda, el varillaje de estacionamiento, el filtro y las fijaciones. El visor incluye los cortes de mecanizado de 20 piezas para que funcione sin dependencias externas.
+
+| Prueba en la revisión 5 | Resultado |
+| --- | --- |
+| 83 845 parejas por posición, en 25 posiciones | 2 096 125 comparaciones de parejas |
+| Cruces transversales entre triángulos | 0 parejas señaladas |
+| Solapamientos volumétricos por rayos en X, Y y Z | 0 detectados y 0 rayos con paridad impar |
+| Selector, solenoides y circuitos de aplicación | 14 combinaciones comprobadas |
+| Cambios entre combinaciones, incluida la permanencia en la misma | 196 casos estabilizados |
+
+Las 25 posiciones incluyen P, R, N, las cinco marchas automáticas, las dos selecciones manuales, cuarta con sobremarcha cancelada y cuarta con el convertidor bloqueado. Se añaden seis muestras de giro y siete de llenado parcial. En el CSV, `3_0.34` indica tercera tras un avance de la animación de 0,34 s y `2_23_od` indica segunda al alcanzar unos 23 psi en el servo de sobremarcha.
+
+La comprobación utiliza las mallas completas antes del corte visual. Descarta pares alejados mediante cajas envolventes y busca cruces de caras con un margen numérico de 0,0001 mm. Además, integra intervalos de material mediante rayos separados 0,30 mm en tres direcciones para localizar volúmenes superpuestos, incluida la contención de una pieza dentro de otra. Los contactos tangentes o coplanares se admiten. La distancia medida a lo largo de un rayo es una cota superior de la distancia mínima. **La columna de separación no representa una holgura de servicio.**
+
+La prueba cubre las posiciones enumeradas. Puede omitir penetraciones entre muestras, defectos internos de una misma pieza y problemas de apoyo o precarga sin cruce de superficies. No verifica de forma continua el movimiento ni las trayectorias de extracción.
+
+## Funcionamiento hidráulico
+
+Se tomó como referencia la **Ford Ranger 1999 4.0 L VIN X, 4×2**. Se usaron la [tabla Ford 601][ford601], la [descripción de los elementos de aplicación][fordapply], el [sistema de bomba y filtro][fordpump] y el [manual ATSG, páginas 5–7](https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=7). En marcha bajo tracción, la tabla 601 indica retención por la rueda libre trasera en primera y segunda.
+
+| Selector | Circuitos de fricción alimentados | SS1 a SS4 |
+| --- | --- | --- |
+| P y N | Ninguno. P añade el bloqueo mecánico | 1000 |
+| R | Directa y banda de baja/reversa | 1000 |
+| D, 1.ª | Avance | 1000 |
+| D, 2.ª | Avance y banda de sobremarcha | 1010 |
+| D, 3.ª | Avance y banda intermedia | 1100 |
+| D, 4.ª | Avance y directa | 0000 |
+| D, 5.ª | Avance, directa y banda de sobremarcha | 0010 |
+| D con sobremarcha cancelada, 1.ª a 3.ª | Igual que en D para cada marcha | Igual que en D |
+| D con sobremarcha cancelada, 4.ª | Avance, directa y retención | 0001 |
+| 1 manual | Avance, retención y banda de baja/reversa | 1001 |
+| 2 manual | Avance, retención y banda intermedia. Usa la relación de tercera | 1101 |
+
+Cada dígito indica la orden a un solenoide de cambio, con 1 para activado. La válvula manual distingue P, R, N y D aunque coincidan las órdenes eléctricas. El bloqueo del convertidor (TCC) se puede solicitar por separado en tercera, cuarta y quinta automáticas. La demostración representa el bloqueo completo.
+
+### Presiones de referencia
+
+Los intervalos provienen de la [tabla de presión Ford para la 5R55E de 4,0 L][fordline]. Todas las cifras están en psi. EPC es la presión de control electrónico.
+
+| Rango | EPC a 1000 rpm | Línea a 1000 rpm | EPC en calado a plena carga | Línea en calado a plena carga |
+| --- | --- | --- | --- | --- |
+| R | 55–65 | 175–215 | 112–134 | 282–350 |
+| N | 20–40 | 75–120 | Sin dato | Sin dato |
+| D, 2 y 1 | 25–35 | 80–110 | 112–134 | 228–263 |
+
+El visor usa los puntos medios de los intervalos e interpola según la demanda EPC. Para P se asume la referencia de N. La presión disponible también depende del caudal. Se estima una cilindrada de bomba de 9,5 cm³/vuelta y un rendimiento volumétrico del 85 %. A 1000 rpm resultan unos 8,1 L/min.
+
+El modelo reparte el caudal entre convertidor, refrigeración y engrase, llenado de siete cámaras y retorno. Calcula el caudal de cada orificio en función de la raíz de la diferencia de presiones. Cada cámara tiene una capacidad efectiva y un coeficiente de llenado estimados. Durante un cambio se descarga el circuito saliente antes de alimentar el entrante. Las carreras se interpolan de 8 a 38 psi. El movimiento se ralentiza para observar el llenado.
+
+[fordline]: https://charm.li/Ford/1999/Ranger%202WD%20V6-245%204.0L%20VIN%20X%20SFI/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Specifications/Automatic%20Transmission%2FTransaxle/Line%20Pressure%20Chart/
+[ford601]: https://charm.li/Ford/1999/Ranger%202WD%20V6-245%204.0L%20VIN%20X%20SFI/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Specifications/Automatic%20Transmission%2FTransaxle/Band%2FClutch%20Application%20Chart%20No.%20601/
+[fordpump]: https://charm.li/Ford/1999/Ranger%202WD%20V6-245%204.0L%20VIN%20X%20SFI/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Hydraulic%20System%2C%20Brakes/
+[fordapply]: https://charm.li/Ford/1999/Ranger%202WD%20V6-245%204.0L%20VIN%20X%20SFI/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Apply%20Components/
 
 ## Referencias de montaje y aspecto
 
@@ -31,14 +92,29 @@ Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L c
 | [Estacionamiento](https://maktrans.net/parking-gear-ford-a4ld-5r55e-f77z-7m167-aa-13-teeth-outer-oe-11350-mm-34-splines-f77z-7m167-aa) | 13 dientes y 34 estrías |
 | [Salida](https://maktrans.net/output-shaft-ford-a4ld-5r55e-f77z-7m167-aa-fotz-7060-d-shaft-length-353-mm-25-splines-spline-length-57-mm-fotz-7060-d) | Flecha de 353 mm, con 25 estrías en un tramo de 57 mm |
 
-## Límites del modelo
+## Alcance y validación pendiente
 
-Las medidas de catálogo sirven como referencias para la variante ilustrada. Hay piezas de la familia compartidas con otras cajas. La identificación de la unidad física, los perfiles exactos, las holguras, las carreras de los servos y las tolerancias requieren planos y mediciones. La división de piezas y las trayectorias de extracción son didácticas.
+Las dimensiones de catálogo y las fotografías ayudan a identificar la variante y reconstruir su geometría. Hay piezas compartidas con otras transmisiones. Las relaciones de giro se calculan a partir del dentado ilustrado. La relación nominal publicada aparece por separado. En segunda, con la turbina a 1500 rpm, la relación nominal de 1,87 da 802 rpm y el dentado ilustrado da 809 rpm.
 
-Las velocidades se calculan en régimen estable a partir del dentado. La relación nominal publicada aparece aparte. Por ejemplo, en segunda a 1500 rpm, la relación nominal de 1,87 da 802 rpm y el dentado ilustrado da 809 rpm. Se supone giro solidario de la cubierta y la turbina para la animación de la bomba. El modelo no calcula deslizamiento, presión hidráulica, par, lubricación ni transitorios. No sirve para fabricar, calibrar ni certificar una caja real.
+La red hidráulica agrupa conductos y cámaras. Quedan fuera la geometría completa de las galerías, los mapas del módulo de control, la modulación real del TCC, la temperatura y fugas del fluido, el desgaste, la deformación y la transmisión de par bajo carga. El deslizamiento se introduce manualmente. Los tiempos de llenado son ilustrativos.
 
-## Pruebas
+Para validar la equivalencia con una unidad física hacen falta su identificación, planos y tolerancias, mediciones de holgura y carreras, y curvas de presión y caudal en banco durante los cambios. El visor es una herramienta de estudio y no sirve para fabricar, ajustar ni certificar una transmisión.
 
-Con Node.js y Playwright instalados, ejecuta `node tests/ensamble.cjs`. La prueba utiliza Chromium de Playwright o el del sistema. Puedes indicar otra ruta con la variable `CHROMIUM`.
+## Repetir las pruebas
 
-Se verifican el inventario, la alineación de algunos acoplamientos, el cierre axial de los paquetes, la aplicación de bandas, el bloqueo en P y la ecuación de Willis en los ocho estados. Se muestrean los perfiles transversales de cada engrane en 100 posiciones de un paso de diente. Esta prueba cubre los perfiles idealizados y deja fuera las interferencias tridimensionales del resto de la caja.
+Se requieren Node.js con Playwright y Chromium, Python 3.10 o posterior y g++ compatible con C++17. La variable `CHROMIUM` permite indicar la ruta del navegador. Desde la raíz del repositorio, ejecuta los siguientes comandos.
+
+```sh
+node tests/ensamble.cjs
+node tests/hidraulica.cjs
+python3 tests/inspeccion.py --csv inspeccion.csv --hilos 3
+```
+
+La primera prueba comprueba el inventario, varios acoplamientos, el cierre axial de los paquetes, las bandas, el bloqueo en P y la ecuación de Willis. Muestrea los perfiles transversales de cada engrane en 100 posiciones de un paso de diente. La segunda comprueba las órdenes eléctricas y los actuadores, los valores de referencia, la conservación del caudal, la descarga, la recuperación a bajas rpm, el motor parado y el convertidor. La tercera ejecuta las 100 comprobaciones geométricas. Para conservar la extracción y los resultados intermedios se puede añadir `--directorio /tmp/5r55e-auditoria`.
+
+Si se modifican las piezas mecanizadas, los siguientes comandos regeneran sus alojamientos en `index.html`. Para este paso se utilizaron NumPy 2.3.5 y manifold3d 4.0.0. Después hay que repetir las pruebas.
+
+```sh
+RAW=1 node tests/captura.cjs /tmp/5r55e-raw N
+python3 tests/mecanizado.py /tmp/5r55e-raw
+```
