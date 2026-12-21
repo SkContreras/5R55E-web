@@ -6,7 +6,9 @@ Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L c
 
 [Descargar el ensayo 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-od/od.html) · [Consultar método, resultados y límites](docs/od.md) · [Ver 720 comprobaciones de malla](docs/od-contactos.csv)
 
-Abre `od.html` sin conexión. En **Armado** inspecciona el enlace de cada satélite con el porta 267. Las seis piezas rígidas no se pueden ensamblar por separado con el porta actual. En **Contacto** ensaya el conjunto prearmado, aplica par al porta y varía la carga de la corona. Puedes soltar el solar, retirar satélites y avanzar 0,05 ms por paso. El giro de este banco aislado se calcula con los contactos de los flancos. El ensamble general conserva la simulación de la fase 5.
+En [Armado](od.html#armado) puedes avanzar por los 20 pasos del despiece del porta 267, colocar los tres pernos y seguir la entrada helicoidal de la corona y el solar. El [barrido de montaje](docs/od-montaje.csv) comprueba las trayectorias y conserva los intentos fallidos. Ford documenta la inspección del estacado y la sustitución del conjunto. La secuencia interna y la forma de los topes son estimadas.
+
+En **Contacto** aplica par al porta y varía la carga de la corona. Puedes soltar el solar, retirar satélites y avanzar 0,05 ms por paso. El giro de este banco aislado se calcula con los contactos de los flancos. El ensamble general conserva las 410 referencias y la simulación de la fase 5.
 
 ## Fase 5 · Cinemática y convertidor con TCC
 

@@ -7,12 +7,20 @@ import { extraer } from "./extraer.mjs";
 import { localizar } from "./vecinas.mjs";
 import { masaEInercia } from "./inercia.mjs";
 import { guardar } from "./guardar.mjs";
+import { verificar } from "./verificar.mjs";
 import { inspeccionar } from "../tests/od-inspeccion.mjs";
 
 const leer = nombre => readFileSync(nombre, "utf8");
 const dir = mkdtempSync(join(tmpdir(),"banco-od-"));
 const geo = await extraer(dir);
 const compilar = (archivo,nombre) => execFileSync("g++",["-std=c++17","-O3",archivo,"-o",dir+"/"+nombre]);
+if(process.argv.includes("--montaje") || process.argv.includes("--check")){
+  compilar("od/recorrido.cpp","recorrido");
+  const csv=verificar(dir,geo);
+  if(process.argv.includes("--montaje"))writeFileSync("docs/od-montaje.csv",csv);
+  else if(leer("docs/od-montaje.csv")!==csv)throw Error("Revisar la comprobación de montaje en "+dir);
+  if(process.argv.includes("--montaje"))process.exit(0);
+}
 if(process.argv.includes("--medir")){
   for(const nombre of ["armado","flancos","vecinas"]){
     console.log("Midiendo",nombre);

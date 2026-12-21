@@ -70,3 +70,17 @@ header{height:55px}header span{display:none}main{padding-top:12px;gap:12px}heade
 .barra output{margin-top:5px}button,select{padding:9px;font-size:12px}
 aside{padding:17px}
 }
+#etapa{width:100%;margin-top:8px;max-width:100%}
+#veredicto{margin:6px 0 15px}
+#modo{margin-bottom:14px}
+#tituloPaso{font-size:15px;font-weight:600}
+#avance{margin:13px 0 16px}
+#fraccion,#numero{font-size:13px;color:var(--menta)}
+.fuentes{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}
+.fuentes a{color:var(--menta)}
+#leyenda input{cursor:pointer}
+@media(max-width:580px){#secuencia button{font-size:11px;padding:9px 7px;min-width:0}#numero{font-size:11px}}
+#seccion{margin:0 0 15px;color:var(--gris);font-size:12px}
+#seccion svg{display:block;width:100%;max-width:265px;margin-top:6px;border-radius:6px;background:#0a131f}
+.fuentes a{text-decoration:underline;text-underline-offset:3px}
+button:disabled{cursor:default;opacity:.5}

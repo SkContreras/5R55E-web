@@ -29,7 +29,14 @@
     </div>
     <progress id="reloj" value="0" max="5000" aria-label="Duración del ensayo"></progress>
   </div>
-  <div id="leyenda" hidden></div>
+  <div id="leyenda" hidden>
+    <div id="secuencia">
+      <label for="avance"><b id="tituloPaso"></b><output id="fraccion"></output></label>
+      <input type="range" min="0" max="1000" value="0" id="avance">
+      <div class="barra"><button id="anterior">‹ Anterior</button><button id="reproducir" class="principal">Reproducir</button><button id="siguiente">Siguiente ›</button><output id="numero"></output></div>
+    </div>
+    <div id="coordenadas" hidden></div>
+  </div>
 </section>
 <aside>
   <section id="mandos">
@@ -46,19 +53,37 @@
     <h2>Contactos en los flancos</h2>
     <table><thead><tr><th>Pieza</th><th>rpm</th><th>Solar</th><th>Corona</th></tr></thead><tbody id="flancos"></tbody></table>
     <p><i></i> Par sobre el satélite en N·m. El signo indica sentido. Un guion indica un flanco sin carga.</p>
-    <div class="nota">Conjunto prearmado · ensayo de 250 ms. Masas y cargas estimadas. El banco calcula el giro a partir del par y del contacto entre las mallas.</div>
+    <div class="nota">Conjunto estacado · ensayo de 250 ms. Masas y cargas estimadas. El banco calcula el giro a partir del par y del contacto entre las mallas.</div>
   </section>
   <section id="montaje" hidden>
-    <h2>Comprobación del armado</h2>
+    <small>7B446 &nbsp; / &nbsp; PORTA 267</small>
     <div id="veredicto"></div>
-    <p>Selecciona el satélite para ver su enlace con el porta o inspeccionar la interferencia al entrar axialmente.</p>
-    <div class="sat"><button data-ver="268" aria-pressed="true">268</button><button data-ver="269">269</button><button data-ver="270">270</button></div>
-    <label for="modo">Inspección geométrica</label>
-    <select id="modo"><option value="lazo">Enlace con el porta 267</option><option value="solar">Inserción frente al solar 271</option><option value="porta">Choque con el porta 267</option><option value="aro">Inserción de la corona 266</option></select>
+    <label for="modo">Inspección</label>
+    <select id="modo">
+      <option value="secuencia">Armado por etapas</option>
+      <option value="solar">Interferencia con el solar</option>
+      <option value="porta">Interferencia con el porta</option>
+      <option value="aro">Interferencia con la corona</option>
+    </select>
+    <div class="sat" id="elegir" hidden><button data-ver="268" aria-pressed="true">268</button><button data-ver="269">269</button><button data-ver="270">270</button></div>
+    <div id="ruta">
+      <label for="etapa">Ir al paso</label>
+      <select id="etapa"></select>
+    </div>
     <p id="explica"></p><div class="nota" id="resultado"></div>
-    <h2>Posición final</h2>
-    <p id="base"></p>
-    <p>Las maniobras se muestran en posiciones de inspección. El ensayo de giro presupone que las piezas ya están en su asiento.</p>
+    <figure id="seccion" hidden>
+      <figcaption>Sección estimada de un extremo</figcaption>
+      <svg viewBox="0 0 240 95" aria-label="Detalle del extremo del perno sobre la mejilla">
+        <path fill="#456374" id="metal"/>
+        <path fill="#62e2ca" id="eje"/>
+        <path stroke="#0a111a" stroke-dasharray="5 3" d="M0 87H240"/>
+        <g font-size="12"><text fill="white" x="11" y="23">Mejilla</text><text fill="#0d3937" x="11" y="64">Perno</text><text fill="#b7cad8" x="146" y="20">Radio</text><text id="cota" fill="white" font-size="15" x="146" y="41"></text></g>
+      </svg>
+    </figure>
+    <h2>Retención de los pernos</h2>
+    <p>Ford indica revisar el estacado. Si hay holgura o un perno suelto, se sustituye el conjunto. No se vuelve a estacar.</p>
+    <p>La forma de los topes y la secuencia interna son estimadas. El servicio empieza con el porta armado.</p>
+    <div class="fuentes"><a href="https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Automatic%20Transmission%20-%205R44E%20and%205R55E/Disassembly%20and%20Assembly%20of%20Subassemblies/Front%20Planetary%20Gears/" target="_blank" rel="noopener">Ford 2001</a><a href="https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=80" target="_blank" rel="noopener">ATSG p. 80</a><a href="https://maktrans.net/planetary-gear-with-ring-for-sensor-8-blades-overdrive-ford-a4ld-4r44e-4r55e-5r55e-since-1997-up-3-satellites-25-teeth-sun-gear-24-teeth-outer-oe-3710-mm-ring-gear-72-teeth-outer-oe-11550-mm-srd-3st25-25sl" target="_blank" rel="noopener">Fotos</a></div>
   </section>
 </aside>
 </main>

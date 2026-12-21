@@ -1,5 +1,6 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { clave, extremo, postura } from "./montaje.js";
 import { abrir } from "./superficies.js";
 
 export function escena(datos, zona) {
@@ -15,8 +16,11 @@ export function escena(datos, zona) {
   controles.minZoom=.4;
   controles.maxZoom=9;
   controles.enablePan=true;
-  function centrar() {
-    cam.position.set(-360,55,68);
+  let montaje=false;
+  function centrar(armando=montaje) {
+    montaje=armando;
+    if(montaje)cam.position.set(-280,120,330);
+    else cam.position.set(-360,55,68);
     cam.zoom=1;
     cam.up.set(0,1,0);
     controles.target.set(0,0,0);
@@ -37,7 +41,7 @@ export function escena(datos, zona) {
   const plano=new T.Plane(new T.Vector3(1,0,0),0);
   const color = (id,index,tipo) => {
     if(id===266)return index===0?0x5992c5:0x385b85;
-    if(id===267)return tipo==="brass"?0xae7946:index<23?0x285156:0x5ba695;
+    if(id===267)return tipo==="brass"?0xc78843:0x346568;
     if(id===271)return index===0?0xe59639:0xf2b35c;
     return index===0?0x98abba:0xbf894e;
   };
@@ -57,7 +61,10 @@ export function escena(datos, zona) {
       geo.scale(datos.mmPerUnit,datos.mmPerUnit,datos.mmPerUnit);
       geo.computeVertexNormals();
       const mat=new T.MeshStandardMaterial({color:color(id,i,b.material),side:T.DoubleSide,flatShading:true,metalness:.37,roughness:.46});
-      malla(geo,mat,grupo);
+      const m=malla(geo,mat,grupo);
+      m.userData={clave:clave(id,b.od),od:b.od,color:mat.color.getHex()};
+      if(b.od?.tipo==="extremo"||b.od?.tipo==="perno")m.userData.color=0xbac9db;
+      mat.color.setHex(m.userData.color);
     });
     // Marcas ópticas de giro, fuera de las mallas del cálculo.
     const marca=malla(new T.SphereGeometry(id===266?1.15:.9,16,10),new T.MeshBasicMaterial({color:0xf6fdff}),grupo);
@@ -70,8 +77,7 @@ export function escena(datos, zona) {
   };
   for(const a of datos.pares)puntos.push(marcador(1.4,0x51ffce));
   const choque=marcador(2.2,0xff563e);
-  const guias=new T.Group();
-  scene.add(guias);
+
   const eje=new T.Vector3(1,0,0);
   function recorte(si,transparente=false) {
     for(const m of grupos[267].children){
@@ -87,7 +93,7 @@ export function escena(datos, zona) {
     g.position.copy(centros[id]).applyAxisAngle(eje,orbita);g.rotation.x=angulo;
   }
   function actualizar(a){
-    guias.visible=false;
+    restaurar();
     choque.visible=false;
     for(const [id,g] of Object.entries(grupos)){
       g.visible=Object.hasOwn(a.q,id);
@@ -100,33 +106,67 @@ export function escena(datos, zona) {
     });
     dibujar();
   }
-  function trazo(vertices,color) {
-    const geo=new T.BufferGeometry().setFromPoints(vertices);
-    const mat=new T.LineBasicMaterial({color,depthTest:false,depthWrite:false,transparent:true});
-    const linea=new T.Line(geo,mat);
-    linea.renderOrder=8;
-    guias.add(linea);
+  let desplazadas=false;
+  function restaurar(){
+    if(!desplazadas)return;
+    for(const g of Object.values(grupos))for(const m of g.children){
+      m.visible=true;
+      if(m.userData.guia)continue;
+      m.position.set(0,0,0);
+      m.scale.setScalar(1);
+      m.material.color.setHex(m.userData.color);
+      m.material.emissive.setHex(0);
+      m.material.transparent=false;
+      m.material.opacity=1;
+      m.material.depthWrite=true;
+    }
+    desplazadas=false;
   }
-  function inspeccion(enlace,par,recortar){
-    const lazo=!par;
-    guias.visible=lazo;
-    for(const m of guias.children){m.geometry.dispose();m.material.dispose();}
-    guias.clear();
+  function inspeccion(par,recortar){
+    restaurar();
     puntos.forEach(m=>m.visible=false);
     for(const [k,g] of Object.entries(grupos)){
       const id=Number(k);
-      g.visible=lazo?(id===267||id===enlace.id):(id===par.id||id===par.fija);
+      g.visible=id===par.id||id===par.fija;
       posar(id,0,0);
     }
-    recorte(recortar&&!lazo,lazo);
-    choque.visible=!lazo;
-    if(lazo){
-      const [x,y,z]=enlace.centro;
-      trazo(enlace.ciclo.map(p=>new T.Vector3(...p)),0xff6955);
-      trazo(Array.from({length:161},(_,k)=>new T.Vector3(x,y+enlace.radio*Math.cos(k*Math.PI/80),z+enlace.radio*Math.sin(k*Math.PI/80))),0x58ffe0);
-    }else{
-      grupos[par.id].position.add(new T.Vector3(...par.intentos[0].delta));
-      choque.position.fromArray(par.intentos[0].punto);
+    recorte(recortar);
+    choque.visible=true;
+    grupos[par.id].position.add(new T.Vector3(...par.intentos[0].delta));
+    choque.position.fromArray(par.intentos[0].punto);
+    dibujar();
+  }
+  function armar(etapas,indice,t,corte){
+    const {poses,formado}=postura(etapas,indice,t);
+    const e=etapas[indice];
+    desplazadas=true;
+    choque.visible=false;
+    puntos.forEach(m=>m.visible=false);
+    for(const [k,g] of Object.entries(grupos)){
+      const id=Number(k);
+      g.visible=!!poses[k];
+      if(!g.visible)continue;
+      posar(id,poses[k].angulo,0);
+      for(const m of g.children){
+        const {clave,od,color,guia}=m.userData,q=poses[clave];
+        m.visible=!guia&&!!q;
+        if(!m.visible)continue;
+        const activo=e.grupo.includes(clave);
+        m.position.fromArray(q.delta);
+        if(od?.tipo==="extremo"){
+          const tr=extremo(datos,od,formado);
+          m.scale.fromArray(tr.escala);
+          m.position.add(new T.Vector3(...tr.origen));
+        }
+        const mat=m.material;
+        const ocultar=clave==="267"&&corte;
+        mat.clippingPlanes=ocultar?[plano]:[];
+        mat.color.setHex(activo?0x4bf8d5:color);
+        mat.emissive.setHex(activo?0x0a4d40:0);
+        mat.transparent=ocultar;
+        mat.depthWrite=!ocultar;
+        mat.opacity=ocultar ? .52 : 1;
+      }
     }
     dibujar();
   }
@@ -140,5 +180,5 @@ export function escena(datos, zona) {
     render.setSize(w,h,false);
     dibujar();
   }).observe(zona);
-  return {centrar,actualizar,inspeccion,recorte,dibujar};
+  return {centrar,actualizar,inspeccion,armar,recorte,dibujar};
 }

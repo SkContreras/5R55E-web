@@ -128,13 +128,21 @@ export function banco(datos, presentes = Object.keys(datos.masas).map(Number), f
         bloques.push(bloque);
       }
       // El freno de carga puede sostener la corona en reposo, nunca impulsarla.
+      // Proyectar también DESPUÉS de aplicar los contactos. El impulso
+      // del último flanco puede cambiar el sentido de la velocidad que
+      // vio el freno. Resolver el impulso total desde el momento sin freno
+      // permite decidir entre adherencia y deslizamiento en cada barrido.
       l = 0;
+      const frenar = () => {
+        const momento = libre[R] * I[R] - l;
+        l = clip(-momento, -h * freno, h * freno);
+        libre[R] = (momento + l) * inv[R];
+      };
+      frenar();
       for (let j = 0; j < 40; j++) {
         const antes = libre[R];
-        const nuevo = clip(l - libre[R] * I[R], -h * freno, h * freno);
-        libre[R] += (nuevo - l) * inv[R];
-        l = nuevo;
         for (const b of bloques) proyectar(b, libre, inv);
+        frenar();
         if (Math.abs(libre[R] - antes) < 1e-10 &&
             bloques.every(b => b.every(f => f.impulso ? Math.abs(holgura(f, libre)) < 1e-8 : holgura(f, libre) >= -1e-8))) break;
       }
