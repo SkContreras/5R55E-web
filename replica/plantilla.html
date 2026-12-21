@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>5R55E · Cuerpo de válvulas</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --accent: #f8bb67;
+        --border: #323d46;
+        --muted: #acb7be;
+        --ink: #edf1f3;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #10171d;
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        overflow: hidden;
+      }
+      button,
+      a {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: #18222a;
+        min-height: 36px;
+        gap: 7px;
+        padding: 7px 12px;
+        font-weight: 550;
+        white-space: nowrap;
+        font-size: 13px;
+      }
+      button:hover {
+        background: #293946;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      button[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #241b10;
+      }
+      header,
+      footer,
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      header,
+      footer {
+        padding: 17px 24px;
+        justify-content: space-between;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        padding-block: 13px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 20px;
+        letter-spacing: -0.4px;
+        line-height: 1.2;
+      }
+      h1 b {
+        font-family: monospace;
+        color: var(--accent);
+        font-size: 21px;
+        letter-spacing: 0.4px;
+        margin-right: 10px;
+      }
+      main {
+        position: relative;
+        min-height: 0;
+        background: radial-gradient(ellipse at 49% 42%, #364754 0, #1c2832 58%, #121b23 100%);
+        isolation: isolate;
+        overflow: hidden;
+      }
+      main::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(#cbe3ff1a 0.85px, transparent 0.9px);
+        background-size: 23px 23px;
+        pointer-events: none;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        cursor: grab;
+        touch-action: none;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        filter: drop-shadow(0 14px 13px #0007);
+      }
+      #stage:active {
+        cursor: grabbing;
+      }
+      #tags {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .tag {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        font:
+          600 12px/1.15 ui-monospace,
+          monospace;
+        padding: 5px 7px;
+        background: #111a20ee;
+        color: var(--accent);
+        border: 1px solid #ffd99c9c;
+        border-radius: 5px;
+        box-shadow: 0 2px 6px #0005;
+      }
+      .tag.dot {
+        border-radius: 50%;
+        min-width: 24px;
+        text-align: center;
+        color: #14222e;
+        background: #ffcc80;
+        padding: 4px;
+      }
+      #actions {
+        position: absolute;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 5px;
+        background: #10171dee;
+        border: 1px solid var(--border);
+        display: flex;
+        gap: 4px;
+        border-radius: 10px;
+      }
+      #actions button {
+        padding-inline: 11px;
+        background-color: transparent;
+        border: 0;
+      }
+      #actions button:hover {
+        background: #2c3b48;
+      }
+      #actions button[aria-pressed="true"] {
+        background: #31404b;
+        color: var(--accent);
+      }
+      #actions .big {
+        font-size: 20px;
+        line-height: 18px;
+        min-width: 36px;
+      }
+      #caption {
+        position: absolute;
+        left: 24px;
+        top: 20px;
+        pointer-events: none;
+        max-width: calc(100% - 42px);
+      }
+      #caption p {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      #caption strong {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      #status {
+        position: absolute;
+        inset: 42% 0 auto;
+        text-align: center;
+        pointer-events: none;
+      }
+      footer strong {
+        color: var(--accent);
+        font-weight: 500;
+      }
+      dialog {
+        max-width: min(545px, 94vw);
+        background: #15212a;
+        color: var(--ink);
+        border: 1px solid #455664;
+        padding: 24px;
+        border-radius: 14px;
+        max-height: 90dvh;
+      }
+      dialog::backdrop {
+        background: #04070bb5;
+        backdrop-filter: blur(3px);
+      }
+      h2 {
+        font-size: 20px;
+        margin-bottom: 14px;
+      }
+      dialog p {
+        margin: 14px 0;
+        color: #c0cbd2;
+      }
+      dialog a {
+        display: block;
+        padding: 10px 0;
+        color: var(--accent);
+        border-top: 1px solid var(--border);
+      }
+      #close {
+        float: right;
+        font-size: 18px;
+      }
+      @media (max-width: 1060px) {
+        header {
+          flex-wrap: wrap;
+          gap: 13px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+        }
+        nav button {
+          flex: 1;
+        }
+        header,
+        footer {
+          padding: 12px 16px;
+        }
+        #caption {
+          left: 16px;
+          top: 14px;
+        }
+      }
+      @media (max-width: 670px) {
+        header {
+          gap: 11px;
+          padding: 11px 10px;
+        }
+        h1 {
+          font-size: 15px;
+        }
+        h1 b {
+          font-size: 17px;
+          margin-right: 6px;
+        }
+        header .row,
+        nav {
+          gap: 4px;
+        }
+        button {
+          padding: 6px 8px;
+          font-size: 12px;
+        }
+        #caption {
+          left: 13px;
+          top: 12px;
+        }
+        #caption p {
+          font-size: 12px;
+        }
+        #caption strong {
+          font-size: 11px;
+        }
+        #actions {
+          gap: 1px;
+          padding: 3px;
+          bottom: 10px;
+        }
+        #actions button {
+          font-size: 12px;
+          padding: 6px 8px;
+        }
+        footer {
+          font-size: 11px;
+          padding: 9px 12px;
+        }
+        .tag {
+          font-size: 10px;
+          padding: 3px 4px;
+        }
+        .tag.dot {
+          min-width: 18px;
+          padding: 2px;
+        }
+        .short {
+          display: none;
+        }
+      }
+      @media (max-width: 390px) {
+        h1 {
+          font-size: 14px;
+        }
+        h1 b {
+          display: block;
+        }
+        button {
+          padding-inline: 6px;
+        }
+        #actions button {
+          padding-inline: 6px;
+        }
+      }
+      @media (max-height: 520px) {
+        header {
+          padding: 5px 10px;
+          gap: 4px;
+        }
+        h1 {
+          font-size: 15px;
+        }
+        nav {
+          width: auto;
+          order: 0;
+        }
+        nav button {
+          padding: 3px 6px;
+        }
+        #caption,
+        footer {
+          display: none;
+        }
+        #actions {
+          bottom: 3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1><b>5R55E</b> Cuerpo de válvulas</h1>
+      <nav aria-label="Vistas del cuerpo">
+        <button data-view="montaje" aria-pressed="true">Montaje</button>
+        <button data-view="canales">Canales</button>
+        <button data-view="placa">Placa</button>
+        <button data-view="despiece">Despiece</button>
+      </nav>
+      <div class="row">
+        <button id="sources">Fuentes</button
+        ><button id="glb" title="Descargar el modelo 3D completo">↓ GLB</button>
+      </div>
+    </header>
+    <main>
+      <div id="stage"><div id="tags"></div></div>
+      <div id="caption" aria-live="polite">
+        <strong id="title">Cara del cárter</strong>
+        <p id="detail"></p>
+      </div>
+      <div id="status">Preparando las superficies…</div>
+      <div id="actions">
+        <button class="big" id="minus" title="Alejar" aria-label="Alejar">−</button>
+        <button class="big" id="plus" title="Acercar" aria-label="Acercar">+</button>
+        <button id="reset">Centrar</button>
+        <button id="turn" title="Girar un cuarto de vuelta">↶ 90°</button>
+        <button id="labels" aria-pressed="false">Rótulos</button>
+      </div>
+    </main>
+    <footer>
+      <span class="short">Arrastra para girar · Rueda para acercar · Mayús y arrastre para desplazar</span>
+      <strong>Referencia visual · Cotas y conductos internos sin verificar</strong>
+    </footer>
+    <dialog id="refs">
+      <button id="close" aria-label="Cerrar">×</button>
+      <h2>Fotografías y planos</h2>
+      <p>
+        La vista de montaje toma como referencia la foto aportada del conjunto instalado. Gira 90° para
+        comparar su orientación. Los enlaces externos requieren conexión.
+      </p>
+      <a href="https://www.alltranz.com.au/media/productimages/43980VBX.jpg"
+        >Alltranz 43980VBX · Fundición y solenoides ↗</a
+      >
+      <a href="https://globaltransmissionparts.com/rebuilt-5r55e-transmission-valve-body/"
+        >Global Transmission Parts FD-3322 · Cara inferior ↗</a
+      >
+      <a href="https://i.ebayimg.com/images/g/H58AAeSwMBNovkQu/s-l1600.jpg"
+        >Placa y ventana del servo · Fotografía de la pieza ↗</a
+      >
+      <a href="https://es.scribd.com/document/409738415/Cuerpo-de-Vlvulas"
+        >Sonnax · Guía C de 2017 en Scribd ↗</a
+      >
+      <a
+        href="https://d2q1ebiag300ih.cloudfront.net/uploads/part/2172/4R44E-5R55E-ZIP-IN_D.pdf?v=1634321166935#page=1"
+        >Sonnax · Guía D de 2021, hojas 1, 8 y 10 del PDF ↗</a
+      >
+      <a href="https://d2q1ebiag300ih.cloudfront.net/uploads/part/2129/37947-13K-IN.pdf"
+        >Sonnax · Cuatro canicas, figura 2 ↗</a
+      >
+      <p>
+        El modelo reúne referencias de la familia 4R/5R. La ubicación de las aberturas es aproximada. Faltan
+        la identificación de la fundición y la placa, la metrología y las pruebas hidráulicas. No usar para
+        fabricar, taladrar o validar una reparación.
+      </p>
+      <p>
+        El GLB incluye las siete capas ensambladas. La escala es orientativa. Los rótulos e indicadores
+        ámbar son ayudas de lectura.
+      </p>
+    </dialog>
+    <!-- SCRIPT -->
+  </body>
+</html>

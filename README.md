@@ -2,6 +2,12 @@
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
+## Réplica visual del cuerpo de válvulas
+
+[Descargar el visor autónomo](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-cuerpo-valvulas/cuerpo-valvulas.html) · [Fotografías y método](docs/replica.md) · [Vista de montaje](docs/replica/vertical.jpg) · [Cara de canales](docs/replica/canales.jpg)
+
+Abre `cuerpo-valvulas.html` para comparar el montaje, los canales, la placa y el despiece o descargar el GLB. La geometría procede de referencias fotográficas de la familia 5R55E. Las dimensiones y las conexiones internas están pendientes de verificación física. La réplica es independiente del simulador y del grafo.
+
 ## Fase 2 · Grafo del circuito hidráulico
 
 [Consultar el modelo y sus límites](docs/fase-2.md) · [Abrir el grafo JSON](docs/circuito.json) · [Ver las pruebas](tests/circuito.test.js)
