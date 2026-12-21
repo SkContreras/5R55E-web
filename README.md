@@ -2,6 +2,12 @@
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
+## Fase 1 · Tablas hidráulicas de la Ranger 2001 4.0 L 4×2
+
+[Consultar las tablas por marcha](docs/fase-1.md) · [Descargar el PDF de diez páginas](docs/fase-1.pdf) · [Revisar las discrepancias](docs/fase-1.md#dudas)
+
+La fase 1 compara ATSG con el manual de servicio Ford 2001. Incluye los mandos del PCM, los elementos aplicados, la presión en cada cámara y los recorridos del aceite con enlaces a las láminas. Los datos pendientes figuran como **sin verificar**. El visor conserva la simulación de la revisión 5 y sus referencias de 1999 hasta la revisión de estas tablas.
+
 ## Fase 0 · Organización del código
 
 La fase 0 conserva la simulación de la revisión 5. La correspondencia entre sus trazos, la asignación de los carretes y las galerías físicas de la 5R55E sigue **sin verificar**. La marcha seleccionada todavía determina las relaciones del tren planetario. Las comprobaciones de esta fase permiten detectar cambios respecto al comportamiento anterior.
