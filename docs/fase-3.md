@@ -1,8 +1,8 @@
 # Fase 3 · Flujo hidráulico en tres dimensiones
 
-[Descargar el visor](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-3/fase-3.html) · [Ver el video](5R55E-flujo.mp4) · [Consultar el grafo](fase-2.md) · [Fotografías y geometría](replica.md)
+[Descargar el visor](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-4/fase-3.html) · [Ver el video](5R55E-flujo.mp4) · [Consultar el grafo](fase-2.md) · [Fotografías y geometría](replica.md)
 
-Guarda `fase-3.html` en el equipo y ábrelo en un navegador con WebGL 2. También puedes abrir `cuerpo-valvulas.html` y pulsar **Flujo 3D**. Los dos archivos funcionan sin red. El visor de despiece de la transmisión completa conserva su simulación R5.
+Guarda `fase-3.html` en el equipo y ábrelo en un navegador con WebGL 2. También puedes abrir `cuerpo-valvulas.html` y pulsar **Flujo 3D**. Los dos archivos funcionan sin red. En **Actuadores** puedes [examinar las carreras y el traslape](fase-4.md). El visor de despiece de la transmisión completa conserva su simulación R5.
 
 ![Circuito de la 5R55E en segunda con los solenoides SSA y SSC activados](fase-3.jpg)
 
@@ -12,7 +12,7 @@ Guarda `fase-3.html` en el equipo y ábrelo en un navegador con WebGL 2. Tambié
 | --- | --- | --- |
 | Selecciona D1 y luego D2 con el carrete 1–2 / 4–5 a la vista | En D1 hay presión en ambas caras del servo delantero. En D2, SSC mueve el carrete y OSR descarga al escape. OSA sigue alimentada y se aplica la banda OD. | [Fase 1.1, cámaras](fase-1.md#camaras) y [pilotos](fase-1.md#alimentacion) |
 | Selecciona D4 y sube TCC de 0 a 100 % | La moduladora invierte el sentido de circulación entre CC/BP y CDC/MOD. Observa las partículas violetas en la rueda de la derecha. | [Convertidor](fase-1.md#convertidor) |
-| En Mandos, despliega la presión de bomba y la temperatura. Cambia de 90 a 15 °C | En el ensayo caliente la lubricación se alimenta desde FRIO. En el frío, el termostato abre la derivación BYPASS. | [Modelo térmico de fase 2](fase-2.md#hipótesis-y-límites) |
+| En Circuito 3D, despliega la presión de bomba y la temperatura. Cambia de 90 a 15 °C | En el ensayo caliente la lubricación se alimenta desde FRIO. En el frío, el termostato abre la derivación BYPASS. | [Modelo térmico de fase 2](fase-2.md#hipótesis-y-límites) |
 | Apaga la bomba | La línea queda a cero, los pistones quedan libres y desaparecen las partículas. Una bobina eléctrica puede seguir accionada. | [Equilibrio](fase-2.md#balance-de-cada-pieza-móvil) |
 | Activa O/D OFF y selecciona C3 | Compara los dos estados de SSD y la alimentación de CCL. La duración real del pulso es desconocida. | [Sobremarcha cancelada](fase-1.md#cancelada) |
 

@@ -2,9 +2,17 @@
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
+## Fase 4 · Actuadores progresivos y traslape
+
+[Descargar el visor autónomo](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-4/fase-4.html) · [Ver tres cambios en video](docs/5R55E-actuadores.mp4) · [Consultar el modelo, las fuentes y los límites](docs/fase-4.md)
+
+Abre `fase-4.html` y pulsa **Repetir**. Compara dos actuadores en corte o en 3D. Arrastra la línea de tiempo para ver cuándo cierran los discos, cómo actúa la palanca del servo y qué elementos comparten carga. También puedes entrar por **Actuadores** desde el circuito. El tiempo y la holgura son ilustrativos.
+
+[![Actuadores del cambio D3 a D4](docs/fase-4.jpg)](docs/fase-4.md)
+
 ## Fase 3 · Circuito hidráulico 3D
 
-[Descargar el visor independiente](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-3/fase-3.html) · [Ver el video](docs/5R55E-flujo.mp4) · [Guía y pruebas](docs/fase-3.md)
+[Descargar el visor independiente](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-4/fase-3.html) · [Ver el video](docs/5R55E-flujo.mp4) · [Guía y pruebas](docs/fase-3.md)
 
 Abre `fase-3.html` o pulsa **Flujo 3D** en `cuerpo-valvulas.html`. Selecciona una marcha, activa la secuencia o cambia los solenoides. Los conductos muestran el sentido de circulación y el inspector amplía la carrera de cada válvula. La animación usa el grafo de fase 2. Las galerías y los tiempos son esquemáticos.
 
@@ -12,7 +20,7 @@ Abre `fase-3.html` o pulsa **Flujo 3D** en `cuerpo-valvulas.html`. Selecciona un
 
 ## Réplica visual del cuerpo de válvulas
 
-[Descargar el visor autónomo](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-3/cuerpo-valvulas.html) · [Fotografías y método](docs/replica.md) · [Vista de montaje](docs/replica/vertical.jpg) · [Cara de canales](docs/replica/canales.jpg)
+[Descargar el visor autónomo](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-4/cuerpo-valvulas.html) · [Fotografías y método](docs/replica.md) · [Vista de montaje](docs/replica/vertical.jpg) · [Cara de canales](docs/replica/canales.jpg)
 
 Abre `cuerpo-valvulas.html` para comparar el montaje, los canales, la placa y el despiece o descargar el GLB. La geometría procede de referencias fotográficas de la familia 5R55E. Las dimensiones y las conexiones internas están pendientes de verificación física. El despiece de la réplica y el visor hidráulico se pueden consultar por separado.
 

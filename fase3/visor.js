@@ -2,6 +2,8 @@ import { crearCircuito } from "../src/circuito.js";
 import { ensayo } from "../src/ordenes.js";
 import { familias, calcular, rutaA, situacion, animado, DURACION } from "./flujo.js";
 import { escena } from "./escena.js";
+import { planificar, muestrear, traslapeInicial } from "../src/actuadores.js";
+import { banco } from "../fase4/panel.js";
 import { ejes } from "./trazado.js";
 
 const $ = (id) => document.getElementById(id);
@@ -39,7 +41,14 @@ const estados = {
   pasante: "Paso libre",
   regulando: "Regulando",
 };
-let marcha = "D2",
+let mecanica = document.body.dataset.inicio === "actuadores";
+let plan,
+  muestra,
+  titulo,
+  ultimo,
+  cargaAnterior,
+  traslape = traslapeInicial;
+let marcha = mecanica ? "D3" : "D2",
   sinOD = false,
   mando = ensayo(marcha),
   seleccion = "v12_45",
@@ -48,6 +57,7 @@ let marcha = "D2",
 let resultado,
   camino = null,
   automatico = false,
+  sentido = 1,
   pausa = false,
   tiempo = 0,
   edad = 0,
@@ -57,6 +67,58 @@ let origen = {},
   carreras = {},
   vista;
 const ids = Object.keys(ejes);
+const cortes = banco(nombres, DURACION, {
+  buscar(t) {
+    secuencia(false);
+    congelar(true);
+    situar(t);
+  },
+  repetir() {
+    secuencia(false);
+    situar(0);
+    congelar(false);
+  },
+  ejemplo(desde, hasta) {
+    secuencia(false);
+    sinOD = desde.startsWith("C");
+    mando = ensayo(desde);
+    marcha = desde;
+    modificado = false;
+    resolver();
+    situar(1);
+    cambiar(hasta);
+  },
+  ajustar(v) {
+    traslape = v;
+    plan = planificar(red, plan.desde, plan.hasta, { traslape, inversion: plan.inversion });
+    cortes.preparar(plan, titulo, true);
+    actualizarPistones();
+  },
+});
+function situar(t) {
+  edad = t * DURACION;
+  actualizarPistones();
+  moverCarretes();
+  informar();
+}
+function actualizarPistones() {
+  muestra = muestrear(plan, edad / DURACION);
+  if (mecanica) cortes.mostrar(muestra);
+  if (trace) {
+    const id = $("destination").value;
+    $("portPsi").textContent = number(muestra.presiones[id] ?? resultado.presiones[id]) + " psi";
+  }
+  const clave = muestra.aplicados.join();
+  if (clave === cargaAnterior) return;
+  cargaAnterior = clave;
+  $("applied").replaceChildren();
+  for (const id of muestra.aplicados.length ? muestra.aplicados : [""]) {
+    const b = document.createElement("span");
+    b.textContent = nombres[id] ?? "Ninguno";
+    if (!id) b.className = "off";
+    $("applied").append(b);
+  }
+}
 function boton(id, text, parent, action) {
   const b = document.createElement("button");
   b.id = id;
@@ -97,6 +159,7 @@ $("piece").value = seleccion;
 
 function secuencia(v) {
   automatico = v;
+  sentido = 1;
   activo($("auto"), v);
   $("auto").lastChild.textContent = v ? "Detener" : "Secuencia";
   proxima = tiempo + 3.7;
@@ -205,16 +268,37 @@ for (const [id, [get, set, unit]] of Object.entries(sliders)) {
     resolver();
   };
 }
-function panel(v) {
+function panel(v, bancoActivo = false) {
+  mecanica = bancoActivo;
+  $("workbench").hidden = !mecanica;
+  $("circuit").hidden = mecanica;
+  $("timing").hidden = !mecanica;
+  $("valve").hidden = mecanica;
+  activo($("panelBench"), mecanica);
+  document.querySelector("h1 span").textContent = mecanica
+    ? "Actuadores y traslape"
+    : "Circuito hidráulico";
+  if (!mecanica && !vista) {
+    vista = escena($("stage"), red, elegir);
+    $("wait").hidden = true;
+  }
+  if (mecanica && plan) {
+    cortes.preparar(plan, titulo);
+    cortes.mostrar(muestra);
+  }
   trace = v;
   filtro = null;
-  activo($("panelControls"), !v);
+  activo($("panelControls"), !v && !mecanica);
   activo($("panelTrace"), v);
   $("controls").hidden = v;
   $("trace").hidden = !v;
   document.querySelector(".rail").scrollTop = 0;
-  actualizarVista();
+  if (resultado) {
+    actualizarVista();
+    avanzar(0);
+  }
 }
+$("panelBench").onclick = () => panel(false, true);
 $("panelControls").onclick = $("clearTrace").onclick = () => panel(false);
 $("panelTrace").onclick = () => panel(true);
 $("destination").onchange = actualizarVista;
@@ -226,7 +310,7 @@ function detalle() {
   const escape = resultado.tramos.find(
     (t) => t.paso.desde === id && t.paso.modo === "retorno" && resultado.abiertos.includes(t.paso),
   );
-  $("portPsi").textContent = number(psi) + " psi";
+  $("portPsi").textContent = number(muestra.presiones[id] ?? psi) + " psi";
   $("portInfo").textContent = ruta.length
     ? "Cárter → " + id
     : escape
@@ -257,11 +341,19 @@ function detalle() {
 function actualizarVista() {
   camino = trace ? detalle() : null;
   for (const k of Object.keys(familias)) activo($("f-" + k), filtro === k);
-  vista.actualizar(
-    resultado,
-    { inicio: origen, filtro, seleccion, ruta: camino, referencia: on($("body")), rotulo: on($("labels")) },
-    edad,
-  );
+  if (!mecanica)
+    vista.actualizar(
+      resultado,
+      {
+        inicio: origen,
+        filtro,
+        seleccion,
+        ruta: camino,
+        referencia: on($("body")),
+        rotulo: on($("labels")),
+      },
+      edad,
+    );
   informar();
 }
 function informar() {
@@ -305,9 +397,32 @@ function informar() {
     $("activity").textContent = "Convertidor sin circulación";
 }
 function resolver() {
+  const interrumpido =
+    ultimo &&
+    edad < DURACION &&
+    muestra &&
+    Object.keys(muestra.presiones).some((k) => muestra.presiones[k] !== resultado.presiones[k]);
+  titulo =
+    !ultimo || ultimo === marcha
+      ? marcha + " · " + (mando.bombaPsi ? "Mandos" : "Descarga")
+      : ultimo + " → " + marcha;
+  if (interrumpido && ultimo !== marcha) titulo += " *";
+  const inversion = (ultimo === "R" && /^[DCM]/.test(marcha)) || (marcha === "R" && /^[DCM]/.test(ultimo));
+  ultimo = marcha;
+  if (mecanica && pausa) congelar(false);
   origen = { ...carreras };
   edad = pausa ? DURACION : 0;
-  resultado = calcular(red, mando, resultado);
+  resultado = calcular(
+    red,
+    mando,
+    resultado && { presiones: { ...resultado.presiones, ...muestra.presiones } },
+  );
+  plan = planificar(red, muestra?.presiones ?? resultado.presiones, resultado.presiones, {
+    traslape,
+    inversion,
+  });
+  if (mecanica) cortes.preparar(plan, titulo);
+  actualizarPistones();
   for (const id of ids) {
     if (origen[id] === undefined || pausa) origen[id] = carreras[id] = resultado.estados[id].carrera;
   }
@@ -327,13 +442,6 @@ function resolver() {
     $(id).value = v;
     $(id).style.setProperty("--p", (100 * v) / Number($(id).max) + "%");
     $(id + "Val").textContent = v + sufijo;
-  }
-  $("applied").replaceChildren();
-  for (const id of resultado.aplicados.length ? resultado.aplicados : [""]) {
-    const b = document.createElement("span");
-    b.textContent = nombres[id] ?? "Ninguno";
-    if (!id) b.className = "off";
-    $("applied").append(b);
   }
   actualizarVista();
   indicador();
@@ -392,27 +500,41 @@ function avanzar(dt) {
     const anterior = edad;
     edad += delta;
     if (automatico && tiempo >= proxima) {
-      const next = (Number(marcha.at(-1)) % (sinOD ? 4 : 5)) + 1;
+      // Al avanzar el reloj de prueba por saltos, completar el cambio
+      // anterior antes de tomar las presiones de la siguiente marcha.
+      if (anterior < DURACION) situar(1);
+      const actual = Number(marcha.at(-1));
+      if (actual === (sinOD ? 4 : 5)) sentido = -1;
+      if (actual === 1) sentido = 1;
+      const next = actual + sentido;
       cambiar((sinOD ? "C" : "D") + next);
       proxima = tiempo + 3.7;
     }
     if (anterior < DURACION && edad >= DURACION) informar();
     if (anterior <= 0.86 || edad === 0) {
-      const v = Math.min(1, edad / 0.85),
-        progress = v * v * (3 - 2 * v);
-      for (const id of ids)
-        carreras[id] = origen[id] + (resultado.estados[id].carrera - origen[id]) * progress;
-      indicador();
+      moverCarretes();
     }
+    if (anterior < DURACION || edad === 0) actualizarPistones();
   }
-  vista.dibujar(tiempo, edad, carreras, !pausa && dt > 0);
+  if (!mecanica) vista.dibujar(tiempo, edad, carreras, !pausa && dt > 0);
+}
+function moverCarretes() {
+  const v = Math.min(1, edad / 0.85),
+    progress = v * v * (3 - 2 * v);
+  for (const id of ids) carreras[id] = origen[id] + (resultado.estados[id].carrera - origen[id]) * progress;
+  indicador();
 }
 function arrancar() {
-  vista = escena($("stage"), red, elegir);
+  panel(false, mecanica);
   botonera();
   resolver();
+  if (mecanica) {
+    situar(1);
+    cambiar("D4");
+    situar(0.32);
+    congelar(true);
+  }
   avanzar(0);
-  $("wait").hidden = true;
   if (location.hash === "#qa") {
     window.hidraulica = {
       avanzar,
@@ -423,9 +545,12 @@ function arrancar() {
         pausa,
         carreras,
         seleccion,
-        ...vista.inspeccion(),
+        ...vista?.inspeccion(),
+        muestra,
+        mecanica,
+        intervalo: plan.intervalo,
         linea: resultado.presiones.LINEA,
-        activos: resultado.aplicados,
+        activos: muestra.aplicados,
         tramos: resultado.tramos.map((t) => situacion(t, edad)),
       }),
     };

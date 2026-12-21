@@ -1,0 +1,50 @@
+<section id="workbench" hidden aria-label="Actuadores y traslape">
+  <div class="row benchTop">
+    <div>
+      <div class="overline">Cambio en estudio</div>
+      <strong id="shiftLabel"></strong>
+    </div>
+    <div class="benchTools">
+      <div class="group">
+        <button id="flat" aria-pressed="true">Corte</button>
+        <button id="solid" aria-pressed="false" title="Actuadores tridimensionales">3D</button>
+      </div>
+      <select id="example" aria-label="Ver un cambio completo">
+        <option value="">Ver otro cambio…</option>
+      </select>
+      <button id="repeat">
+        <svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6" /></svg>Repetir
+      </button>
+    </div>
+  </div>
+  <div id="cuts"></div>
+  <section class="chart">
+    <div class="row chartHead">
+      <div class="group">
+        <button id="loadView" aria-pressed="true">Carga</button>
+        <button id="strokeView" aria-pressed="false">Carrera</button>
+      </div>
+      <strong id="overlap"></strong>
+      <output id="clock"></output>
+    </div>
+    <div id="plotBox">
+      <span>100 %</span><span>0 %</span>
+      <div id="plot">
+        <svg
+          viewBox="0 0 1000 100"
+          preserveAspectRatio="none"
+          aria-label="Evolución relativa de los dos actuadores"
+          role="img"
+        >
+          <g id="curves"></g>
+          <path id="needle" stroke="#eff7ff" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+        </svg>
+        <input type="range" id="seek" min="0" max="1000" step="1" aria-label="Tiempo del cambio" />
+      </div>
+    </div>
+    <div id="scale">
+      <span>0 s</span><span>Arrastra para examinar el cambio</span><span id="endTime"></span>
+    </div>
+  </section>
+  <div id="explain"></div>
+</section>

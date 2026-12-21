@@ -39,7 +39,7 @@
       </div>
     </header>
     <main>
-      <section class="visual" aria-label="Circuito tridimensional">
+      <section id="circuit" class="visual" aria-label="Circuito tridimensional">
         <div class="toolbar">
           <div class="group" id="views">
             <button data-view="3d" aria-pressed="true">
@@ -81,9 +81,11 @@
           <p id="caption">Arrastra para girar · Rueda para acercar · Selecciona un color para aislarlo</p>
         </div>
       </section>
+      <!-- ACTUADORES -->
       <aside>
         <div class="tabs">
-          <button id="panelControls" aria-pressed="true">Mandos</button
+          <button id="panelControls" aria-pressed="true">Circuito 3D</button
+          ><button id="panelBench" aria-pressed="false">Actuadores</button
           ><button id="panelTrace" aria-pressed="false">Recorridos</button>
         </div>
         <div class="rail">
@@ -155,6 +157,22 @@
               <p id="traceNote"></p>
             </section>
           </div>
+          <section id="timing" hidden>
+            <div class="row">
+              <h2>Traslape de carga</h2>
+              <output id="windowVal"></output>
+            </div>
+            <input
+              type="range"
+              id="window"
+              aria-label="Fracción de traslape del cambio"
+              min="0"
+              max="30"
+              step="1"
+              value="12"
+            />
+            <div id="shiftRoles"></div>
+          </section>
           <section id="valve">
             <div class="row">
               <h2>Carrete</h2>
@@ -217,9 +235,29 @@
     </main>
     <dialog id="guide">
       <div class="row">
-        <h2>Cómo leer el circuito</h2>
+        <h2>Guía de la 5R55E</h2>
         <button id="close" aria-label="Cerrar">×</button>
       </div>
+      <h3>Actuadores y traslape</h3>
+      <p>
+        En <b>Actuadores</b>, elige un cambio completo o selecciona una marcha de destino. Arrastra la línea
+        de tiempo para detenerlo y pulsa <b>Repetir</b> para verlo desde el inicio. Los dos selectores sobre
+        los cortes permiten comparar cualquier par de elementos. En <b>3D</b>, gira cada conjunto al
+        arrastrar y haz doble clic para centrarlo.
+      </p>
+      <p>
+        El rojo indica aplicación y el azul, presión opuesta. La fuerza del resorte se expresa por unidad de
+        área de referencia en psi equivalentes. Al cerrar la holgura comienza la carga. El pistón del TCC
+        usa un resorte equivalente en el cálculo y se representa con una cara de fricción.
+      </p>
+      <p>
+        La franja violeta marca el intervalo en que los elementos salientes y entrantes tienen carga. El
+        porcentaje de traslape se puede ajustar en los relevos. Las curvas muestran carrera o carga relativa
+        al máximo individual durante el cambio. Las cargas no miden par. Las holguras están ampliadas y los
+        tiempos son supuestos de estudio. El asterisco junto al cambio indica que se interrumpió la orden
+        anterior. La nueva orden parte de las presiones instantáneas.
+      </p>
+      <h3>Circuito 3D</h3>
       <p>
         Selecciona una marcha o activa <b>Secuencia</b> para recorrer D1–D5. Los puntos blancos siguen el
         sentido del aceite. Las flechas indican la dirección de alimentación. El color identifica la
