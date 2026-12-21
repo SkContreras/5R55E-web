@@ -2,6 +2,36 @@
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
+## Fase 0 · Organización del código
+
+La fase 0 conserva la simulación de la revisión 5. La correspondencia entre sus trazos, la asignación de los carretes y las galerías físicas de la 5R55E sigue **sin verificar**. La marcha seleccionada todavía determina las relaciones del tren planetario. Las comprobaciones de esta fase permiten detectar cambios respecto al comportamiento anterior.
+
+El código editable está en [src/](src/). El archivo `index.html` de la raíz se genera para que el visor siga funcionando por sí solo, sin servidor ni conexión a una CDN.
+
+| Área | Archivos y función |
+| --- | --- |
+| Datos | [datos.js](src/datos.js) reúne referencias, dentados, parámetros, señales y trazos heredados. [fotos.js](src/fotos.js) vincula las fotos con el inventario. |
+| Modelo 3D | [modelo3d.js](src/modelo3d.js) ensambla y posiciona las piezas. Usa [geometria.js](src/geometria.js), [cuerpo-valvulas.js](src/cuerpo-valvulas.js) y las mallas generadas de [alojamientos.js](src/alojamientos.js). |
+| Cinemática | [cinematica.js](src/cinematica.js) calcula las velocidades de Willis, los ángulos, el estacionamiento y las transformaciones de los actuadores. |
+| Hidráulica | [hidraulica.js](src/hidraulica.js) conserva las órdenes, la estimación de caudal y presiones, y las fracciones de carrera de R5. |
+| Interfaz | [ui.js](src/ui.js) conecta los controles y el ciclo de animación. Usa [visor.html](src/visor.html), [estilos.css](src/estilos.css), [escena.js](src/escena.js) y [tornillos.js](src/tornillos.js). |
+| Exportación | [glb.js](src/glb.js) utiliza las mismas funciones de movimiento que el visor para generar las animaciones. |
+
+Los módulos de datos, cinemática e hidráulica se pueden importar en Node sin DOM ni WebGL. El punto de entrada del visor es `src/ui.js`.
+
+### Compilar y comprobar
+
+Para modificar el visor, instala las dependencias con `npm ci`. Se probó con Node.js 24. Si hace falta el navegador de pruebas, instala Chromium con `npx playwright install chromium`. También se admite el ejecutable del sistema mediante la variable `CHROMIUM`.
+
+Después de editar los módulos, ejecuta los siguientes comandos desde la raíz y guarda el HTML generado junto con los cambios en las fuentes.
+
+```sh
+npm run build
+npm test
+```
+
+[El empaquetador](scripts/build.mjs) incluye Three.js r160, su licencia, el código y los estilos en el HTML. `npm test` comprueba que el HTML corresponde a las fuentes y ejecuta las pruebas de ensamble e hidráulica. Para comprobar solo la sincronización se puede usar `npm run check`.
+
 ## Cómo revisar el montaje
 
 - En **Corte** selecciona **Lateral** para seguir la línea de ejes desde la turbina hasta la salida. El corte se suspende al separar el conjunto. **Interior** descubre los subconjuntos completos.
@@ -31,7 +61,9 @@ La comprobación utiliza las mallas completas antes del corte visual. Descarta p
 
 La prueba cubre las posiciones enumeradas. Puede omitir penetraciones entre muestras, defectos internos de una misma pieza y problemas de apoyo o precarga sin cruce de superficies. No verifica de forma continua el movimiento ni las trayectorias de extracción.
 
-## Funcionamiento hidráulico
+## Funcionamiento hidráulico de la revisión 5
+
+La tabla describe el comportamiento heredado del visor. La revisión documental por página y el recorrido válvula por válvula quedan pendientes de la fase 1.
 
 Se tomó como referencia la **Ford Ranger 1999 4.0 L VIN X, 4×2**. Se usaron la [tabla Ford 601][ford601], la [descripción de los elementos de aplicación][fordapply], el [sistema de bomba y filtro][fordpump] y el [manual ATSG, páginas 5–7](https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=7). En marcha bajo tracción, la tabla 601 indica retención por la rueda libre trasera en primera y segunda.
 
@@ -102,7 +134,7 @@ Para validar la equivalencia con una unidad física hacen falta su identificaci�
 
 ## Repetir las pruebas
 
-Se requieren Node.js con Playwright y Chromium, Python 3.10 o posterior y g++ compatible con C++17. La variable `CHROMIUM` permite indicar la ruta del navegador. Desde la raíz del repositorio, ejecuta los siguientes comandos.
+Para ejecutar cada prueba por separado, utiliza los comandos siguientes. La inspección 3D también requiere Python 3.10 o posterior y g++ compatible con C++17.
 
 ```sh
 node tests/ensamble.cjs
@@ -112,9 +144,11 @@ python3 tests/inspeccion.py --csv inspeccion.csv --hilos 3
 
 La primera prueba comprueba el inventario, varios acoplamientos, el cierre axial de los paquetes, las bandas, el bloqueo en P y la ecuación de Willis. Muestrea los perfiles transversales de cada engrane en 100 posiciones de un paso de diente. La segunda comprueba las órdenes eléctricas y los actuadores, los valores de referencia, la conservación del caudal, la descarga, la recuperación a bajas rpm, el motor parado y el convertidor. La tercera ejecuta las 100 comprobaciones geométricas. Para conservar la extracción y los resultados intermedios se puede añadir `--directorio /tmp/5r55e-auditoria`.
 
-Si se modifican las piezas mecanizadas, los siguientes comandos regeneran sus alojamientos en `index.html`. Para este paso se utilizaron NumPy 2.3.5 y manifold3d 4.0.0. Después hay que repetir las pruebas.
+Si se modifican las piezas mecanizadas, los siguientes comandos compilan la geometría base, regeneran `src/alojamientos.js` y actualizan `index.html`. Para este paso se utilizaron NumPy 2.3.5 y manifold3d 4.0.0. Después hay que repetir las pruebas.
 
 ```sh
+npm run build
 RAW=1 node tests/captura.cjs /tmp/5r55e-raw N
 python3 tests/mecanizado.py /tmp/5r55e-raw
+npm run build
 ```

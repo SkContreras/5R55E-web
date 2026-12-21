@@ -1,0 +1,5 @@
+index.html text eol=lf linguist-generated=true
+src/alojamientos.js text eol=lf linguist-generated=true
+src/*.html text eol=lf
+src/*.css text eol=lf
+src/*.js text eol=lf

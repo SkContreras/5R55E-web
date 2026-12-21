@@ -1,4 +1,4 @@
-"""Regenera en index.html los alojamientos de la geometría capturada con RAW=1."""
+"""Regenera en src/alojamientos.js los alojamientos de la geometría capturada con RAW=1."""
 
 import base64
 from collections import defaultdict
@@ -367,46 +367,15 @@ def apply():
     return changed
 
 
-def embed(changed):
-    file = Path(__file__).resolve().parent.parent / "index.html"
-    s = file.read_text()
-    start = s.index("  // ALOJAMIENTOS_INICIO")
-    end = s.index("  // ALOJAMIENTOS_FIN", start)
-    source = (
-        """  // ALOJAMIENTOS_INICIO
-  // Generado por tests/mecanizado.py a partir de los perfiles y los taladros nominales.
-  // Las mallas sustituyen únicamente los detalles que reciben una operación de corte.
-  if (!window.rawStock) {
-    const seats = """
-        + json.dumps(changed, ensure_ascii=False, separators=(",", ":"))
-        + """;
-    for(const part of bt) {
-      if(!Object.hasOwn(seats,part.n))continue;
-      const [count,edits]=seats[part.n];
-      const original=[...part.r.children];
-      if(count!==original.length)throw Error('Regenerar alojamientos de '+part.n);
-      for(const [key,record] of Object.entries(edits)){
-        const mesh=original[+key];
-        if(!record){part.r.remove(mesh);continue}
-        const bin=Uint8Array.from(atob(record),s=>s.charCodeAt(0)).buffer;
-        const n=new DataView(bin).getUint32(0,true);
-        const geo=new zt();
-        geo.setAttribute('position',new st(new Float32Array(bin,4,3*n),3));
-        geo.setIndex(Array.from(new Uint16Array(bin,4+12*n)));
-        mesh.geometry=geo.toNonIndexed();
-        mesh.geometry.computeVertexNormals();
-        mesh.geometry.setAttribute('uv',new st(new Float32Array(mesh.geometry.attributes.position.count*2),2));
-        mesh.position.set(0,0,0);
-        mesh.rotation.set(0,0,0);
-        mesh.scale.setScalar(1);
-      }
-    }
-  }
-"""
+def save_seats(changed):
+    file = Path(__file__).resolve().parent.parent / "src" / "alojamientos.js"
+    data = json.dumps(changed, ensure_ascii=False, indent=2)
+    file.write_text(
+        "// Generado por tests/mecanizado.py\nexport const seats = " + data + ";\n",
+        encoding="utf-8",
     )
-    file.write_text(s[:start] + source + s[end:])
-    print(len(changed), "piezas mecanizadas,", len(source), "bytes")
+    print(len(changed), "piezas mecanizadas. Ejecuta npm run build para actualizar index.html.")
 
 
 if __name__ == "__main__":
-    embed(apply())
+    save_seats(apply())

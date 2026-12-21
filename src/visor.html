@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>5R55E · Despiece y simulador 3D</title>
+    <!-- ESTILOS -->
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M22 3 39 12.5v19L22 41 5 31.5v-19Z M5 12.5 22 22l17-9.5 M22 22v19 M13.5 8 30.5 17.3v8.2" />
+          <path d="m13 22 4 2.3v5L13 27Z" fill="currentColor" />
+        </svg>
+        <div>
+          <h1>5R55E</h1>
+          <small>Ford Ranger 4.0 L · 4×2 · Revisión 5</small>
+        </div>
+      </div>
+      <nav><button id="dis" class="on">Despiece</button><button id="sim">Simulación</button></nav>
+      <div class="row">
+        <button id="plot" title="Longitudes del control principal">Tornillos</button
+        ><button id="export" class="plain" title="Exportar modelo y animaciones GLB">↓ GLB</button
+        ><button id="help">Guía<span class="wide"> y fuentes</span></button>
+      </div>
+    </header>
+    <main>
+      <div id="left">
+        <div id="workspace3d">
+          <div id="stage">
+            <div id="fail" hidden>
+              Se requiere WebGL 2. Abre el archivo descargado en Chrome, Edge o Firefox con la aceleración
+              gráfica activada.
+            </div>
+            <div class="tools">
+              <div class="switch" id="views">
+                <button data-v="cut" class="on">Corte</button><button data-v="inside">Interior</button
+                ><button data-v="full">Exterior</button>
+              </div>
+              <div class="row">
+                <button id="labelButton">Etiquetas</button
+                ><select id="angle" aria-label="Ángulo">
+                  <option value="iso">Perspectiva</option>
+                  <option value="side">Lateral</option>
+                  <option value="bottom">Desde abajo</option>
+                  <option value="top">Desde arriba</option>
+                  <option value="front">Motor</option>
+                  <option value="back">Salida</option>
+                </select>
+              </div>
+            </div>
+            <div class="float">
+              <button id="home" aria-label="Centrar" title="Centrar y ajustar vista">⌖</button
+              ><button id="plus" aria-label="Acercar">+</button
+              ><button id="minus" aria-label="Alejar">−</button>
+            </div>
+            <div id="tags"></div>
+            <div id="kinematics" hidden></div>
+            <div id="inspect" hidden></div>
+            <div class="hint" id="hint">Arrastra para girar · Rueda para acercar · Clic en una pieza</div>
+          </div>
+          <section id="sidePhoto" hidden>
+            <div class="row between">
+              <small class="eyebrow" id="pairType"></small
+              ><button id="closePair" aria-label="Cerrar comparación">Cerrar</button>
+            </div>
+            <h3 id="pairTitle"></h3>
+            <div id="photoCanvas">
+              <span id="photoState" role="status"></span
+              ><img id="photoImage" alt="" referrerpolicy="no-referrer" hidden />
+            </div>
+            <div id="photoAngles" class="row" role="group" aria-label="Otros ángulos de la pieza" hidden></div>
+            <button type="button" id="photoGroup" hidden>Solo pieza</button>
+            <p id="pairNote"></p>
+            <div class="row between">
+              <a id="pairRaw" target="_blank" rel="noopener noreferrer">Ampliar foto ↗</a
+              ><a id="pairSource" target="_blank" rel="noopener noreferrer">Fuente ↗</a>
+            </div>
+          </section>
+        </div>
+        <div class="bottom" id="disBottom">
+          <div class="spread">
+            <label for="explode">Separación</label
+            ><input id="explode" type="range" min="0" max="100" value="0" /><output id="exp">0 %</output
+            ><button id="reset" class="plain" style="font-size: 12px; padding: 7px 11px">Rearmar todo</button>
+          </div>
+          <div class="steps">
+            <button id="back">← Armar</button><button id="next" class="primary">Desarmar →</button
+            ><input type="range" id="progress" min="0" value="0" aria-label="Piezas retiradas" /><button
+              id="play"
+              title="Recorrer de forma automática"
+            >
+              ▶ Auto</button
+            ><button id="end" title="Quitar todas las piezas de la selección">Vaciar</button>
+          </div>
+          <div class="stepInfo"><span id="event"></span><span id="stepCount" class="mono"></span></div>
+        </div>
+        <div class="bottom" id="driveBottom" hidden>
+          <div class="gears" id="gears"></div>
+          <div class="spread">
+            <label for="rpm">Motor</label
+            ><input id="rpm" type="range" min="0" max="4500" step="50" value="1000" /><output
+              id="speedOut"
+            ></output
+            ><button id="pause">Ⅱ Pausa</button><button id="cycle">▶ 1–5</button
+            ><select id="slow" aria-label="Velocidad visual">
+              <option value="0.005">× 1/200</option>
+              <option value="0.01" selected>× 1/100</option>
+              <option value="0.025">× 1/40</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div id="sectionArea">
+          <div class="row between">
+            <label for="section" class="eyebrow">Sección del modelo</label><small id="qty"></small>
+          </div>
+          <select id="section"></select>
+          <p id="warning"></p>
+          <button id="test" hidden></button>
+          <div id="vbLinks" hidden>
+            <a
+              href="https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=58"
+              target="_blank"
+              rel="noopener"
+              >Canicas ↗</a
+            ><a
+              href="https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=111"
+              target="_blank"
+              rel="noopener"
+              >Tornillos ↗</a
+            ><a
+              href="https://www.sonnax.com/tech_resources/1042-ford-4r44e-5r44e-4r55e-5r55e-valve-body-layout"
+              target="_blank"
+              rel="noopener"
+              >Válvulas ↗</a
+            >
+          </div>
+        </div>
+        <div id="assemblyPanel">
+          <div id="detail">
+            <div class="row between">
+              <div class="eyebrow" id="which"></div>
+              <span id="ref" class="mono"></span>
+            </div>
+            <h3 id="name"></h3>
+            <p id="desc"></p>
+            <div id="photoBar">
+              <button id="allPhotos">Fotos de referencia</button>
+              <button id="pairBtn" hidden>Comparar</button
+              ><a id="photoLink" rel="noopener noreferrer" target="_blank" hidden></a>
+              <a id="sourceLink" rel="noopener noreferrer" target="_blank" hidden>Fuente ↗</a>
+              <small id="noPhoto" hidden>Foto pendiente</small>
+            </div>
+            <div class="row" id="act">
+              <button id="solo">Aislar</button><button id="do">Quitar</button
+              ><a id="page" target="_blank" rel="noopener" style="margin-left: auto"></a>
+            </div>
+          </div>
+          <div class="search row">
+            <input
+              id="find"
+              type="search"
+              placeholder="Buscar pieza o referencia…"
+              aria-label="Buscar pieza o referencia"
+            /><button id="csv" class="small" title="Exportar piezas de la sección">↓ CSV</button>
+          </div>
+          <div id="list"></div>
+        </div>
+        <div id="simulation" hidden>
+          <div class="row between">
+            <div class="eyebrow">Transmisión de potencia</div>
+            <button id="train" style="font-size: 12px; padding: 6px 8px">Solo trenes</button>
+          </div>
+          <h2 id="modeTitle"></h2>
+          <p id="driveNote"></p>
+          <div class="metrics">
+            <div class="metric"><small>Relación</small><b id="ratio"></b><small>entrada / salida</small></div>
+            <div class="metric">
+              <small>Salida nominal</small><b id="out"></b><small id="outUnit"></small>
+            </div>
+          </div>
+          <section class="oil" aria-label="Simulación hidráulica">
+            <div class="row between">
+              <span class="eyebrow">Hidráulica · estimación</span>
+              <strong id="oilMode">Regulado</strong>
+            </div>
+            <div class="oilMeters">
+              <div><small>Línea · psi</small><b id="linePressure"></b></div>
+              <div><small>EPC · psi</small><b id="epcPressure"></b></div>
+              <div><small>Bomba · L/min</small><b id="pumpFlow"></b></div>
+            </div>
+            <div class="oilControls">
+              <label for="selector">Selector</label>
+              <select id="selector">
+                <option value="D">D · automática</option>
+                <option value="OFF">D · OD cancelada</option>
+                <option value="M1">1 · manual</option>
+                <option value="M2">2 · manual</option>
+              </select>
+              <label for="load">Demanda EPC</label>
+              <span><input id="load" type="range" min="0" max="100" step="5" value="0"><output id="loadRead"></output></span>
+              <label for="slip">Deslizamiento</label>
+              <span><input id="slip" type="range" min="0" max="100" step="1" value="8"><output id="slipRead"></output></span>
+              <label for="lockup">Bloqueo TCC</label>
+              <label class="oilLock"><input type="checkbox" id="lockup"><span id="tccNote"></span></label>
+            </div>
+            <div class="oilPath">Cárter → filtro → bomba → reguladora → válvula manual <b id="manualRange"></b></div>
+            <div id="chambers"></div>
+            <div class="row between oilActions">
+              <button id="replay">Ver llenado</button>
+              <button id="locateOil">Localizar bomba</button>
+            </div>
+            <p id="oilReference"></p>
+            <details>
+              <summary>Caudales y supuestos</summary>
+              <p id="oilBranches"></p>
+              <p>Las barras indican presión estimada en psi. Pulsa una para localizar su actuador. El llenado se muestra a cámara lenta.</p>
+              <p>La demanda interpola dos puntos de la tabla Ford. El segundo corresponde a plena carga con turbina calada. No es un mapa del PCM. El caudal, la carrera, la respuesta de las cámaras y el deslizamiento son hipótesis de estudio.</p>
+              <p>El mando TCC representa una solicitud de bloqueo completo en D3–D5. La luz TCIL indica cancelación de sobremarcha y es independiente del bloqueo.</p>
+              <a id="oilSource" href="https://charm.li/Ford/1999/Ranger%202WD%20V6-245%204.0L%20VIN%20X%20SFI/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Specifications/Automatic%20Transmission%2FTransaxle/Line%20Pressure%20Chart/" target="_blank" rel="noopener">Tabla de presión Ford · Ranger 1999 ↗</a>
+            </details>
+          </section>
+          <div class="eyebrow">Elementos aplicados</div>
+          <div id="active"></div>
+          <div class="eyebrow">Mandos de cambio · SS1–SS4</div>
+          <div id="solState" class="row"></div>
+          <p id="calc" class="small" style="margin-bottom: 8px"></p>
+          <p id="driveHow"></p>
+          <div id="legend"><b>●</b> En servicio <span style="color: #ffbb62">●</span> Selección</div>
+          <p class="small">
+            Las velocidades del tren se calculan desde la turbina. La hidráulica es un modelo didáctico sin calibración de banco. El ciclo automático es una demostración.
+          </p>
+        </div>
+      </aside>
+    </main>
+    <dialog id="photoDialog" aria-labelledby="photoTitle">
+      <div id="photoHead">
+        <div class="row between">
+          <h2 id="photoTitle">Comparación fotográfica</h2>
+          <button id="closePhotos">Cerrar</button>
+        </div>
+        <p>
+          Pulsa Comparar para ver la pieza 3D junto a la foto del proveedor o del taller. Las imágenes
+          externas requieren internet y pueden cambiar de dirección.
+        </p>
+        <p>
+          <b>Pieza</b> indica una vista individual. <b>Conjunto</b> muestra varias piezas montadas o en un
+          juego. <b>Variante</b> sirve para comparar la forma. Ninguna categoría certifica la aplicación en tu
+          caja.
+        </p>
+        <div class="photoFilters">
+          <input
+            id="photoSearch"
+            type="search"
+            aria-label="Buscar en fotos"
+            placeholder="Nombre, número o referencia…"
+          />
+          <select id="grade" aria-label="Tipo de foto">
+            <option value="">Toda la evidencia</option>
+          </select>
+          <select id="zone" aria-label="Sección de fotos">
+            <option value="">Todas las secciones</option>
+          </select>
+        </div>
+        <small id="photoCount" aria-live="polite"></small>
+      </div>
+      <div id="photosList"></div>
+    </dialog>
+    <dialog id="boltDialog">
+      <div class="row between">
+        <div>
+          <div class="eyebrow">Control principal · vista inferior</div>
+          <h2>Plano de 28 tornillos</h2>
+        </div>
+        <button id="closePlot">Cerrar</button>
+      </div>
+      <div class="row between small" style="margin: 12px 0 0">
+        <span>← Motor</span><span>Elige una posición o longitud</span><span>Salida →</span>
+      </div>
+      <svg
+        id="drawing"
+        viewBox="100 205 566 392"
+        xmlns="http://www.w3.org/2000/svg"
+        role="group"
+        aria-label="Mapa de tornillos de la transmisión"
+      ></svg>
+      <div id="boltKey"></div>
+      <div class="row between" style="margin: 14px 0">
+        <p id="chosen"></p>
+        <button id="goToBolt" class="primary">Localizar en 3D</button>
+      </div>
+      <p class="attention">
+        Los números identifican posiciones en la figura de Sonnax. Mide desde debajo de la cabeza hasta la
+        punta. Este croquis es aproximado. Verifica la placa y el plano original antes de instalar.
+      </p>
+      <a id="original" target="_blank" rel="noopener">Abrir figura de Sonnax · página 8 del PDF ↗</a>
+    </dialog>
+    <dialog id="guide">
+      <div class="row between">
+        <h2>Guía de taller 3D</h2>
+        <button id="close">Cerrar</button>
+      </div>
+      <h3>Cómo usar el modelo</h3>
+      <p>
+        Elige una sección y gira el modelo arrastrando. Usa la rueda del ratón o dos dedos para el zoom. Con
+        el botón derecho puedes desplazarlo. La mira centra el conjunto. Selecciona una pieza y pulsa Aislar
+        para estudiarla, incluso si ya la retiraste.
+      </p>
+      <p>
+        Desarmar y Armar avanzan de pieza en pieza. Auto sigue la última dirección elegida. Vaciar prepara el
+        armado desde cero. La barra de separación abre el despiece sin quitar piezas. Al cambiar de sección se
+        conservan las piezas retiradas. Rearmar todo restablece todas las secciones. Con CSV puedes descargar
+        la lista de la sección para marcar lo que encuentres físicamente en tu mesa de trabajo.
+      </p>
+      <p>
+        Simulación muestra la caja armada temporalmente. Elige P, R, N o una de las cinco marchas en D. El
+        control de rpm ajusta la velocidad del motor. El deslizamiento determina las rpm de turbina. El ciclo 1–5 recorre las marchas cada cuatro
+        segundos. Pulsa un elemento aplicado para localizarlo. Solo trenes coloca los tres planetarios de
+        frente para comparar las rpm del solar, la corona y el portaplanetas. Los signos negativos indican
+        giro contrario. Los puntos de color permiten seguir el giro de los tres trenes. Los botones SS1 a SS4 muestran
+        los mandos de referencia y abren la zona de los solenoides. Vuelve a Despiece para recuperar tu
+        progreso.
+      </p>
+      <h3>Comparación con fotos reales</h3>
+      <p>
+        En Despiece pulsa Fotos de referencia, o selecciona una pieza y pulsa Comparar. Filtra por sección y
+        fuente. Comparar carga la imagen externa y encuadra el modelo. Cuando la referencia incluye varias piezas, Solo pieza permite ver la seleccionada. Pulsa Ampliar foto o Fuente para abrir una
+        pestaña. La ficha y la comparación escrita se conservan sin conexión.
+      </p>
+      <p>
+        La revisión 5 presenta varias fotos del conjunto de sobremarcha, la bomba, la flecha de salida,
+        los planetarios, la camisa y los tambores de directa y reversa. Usa los botones Foto 1, 2 y 3 para
+        comparar ambas caras y el perfil. Las fotos de catálogo pueden corresponder a distintas variantes.
+      </p>
+      <h3>Alcance y límites</h3>
+      <p class="attention">
+        Referencia educativa de la Ford 5R55E. Confirma el modelo y la calibración en la placa de tu
+        transmisión. La fundición RFXL2P-7006-AB por sí sola no certifica la variante. Se ilustran la
+        extensión 4×2 y cinco pares de directa.
+      </p>
+      <p>
+        El aro dentado de 138 dientes y diámetro nominal de 11.655 pulgadas fija la escala de referencia del
+        GLB. También se usaron medidas nominales de catálogos y proporciones de fotografías y dibujos de servicio.
+        La hélice, la corrección de perfil de OD y las carreras se aproximaron para visualizar el engrane. No se midió una transmisión
+        física. Tornillos muestra la cara inferior, con el motor a la izquierda. La numeración de 1 a 28 sigue
+        el plano de Sonnax. Los números de tres dígitos son índices del visor. Los códigos de las fichas son
+        referencias base o de conjunto del manual. No equivalen necesariamente al número comercial de la
+        pieza. El visor no contiene el inventario OEM completo.
+      </p>
+      <p>
+        Los trayectos de extracción, engranes, cantidad de dientes, alojamientos, resortes, retenedores y
+        conductos son aproximados. El convertidor se abre virtualmente. El orden es didáctico y puede
+        atravesar otras piezas. Para montar, medir, ajustar o apretar utiliza el manual específico de la
+        unidad. No coloques canicas ni tornillos guiándote por las coordenadas 3D.
+      </p>
+      <p>
+        La hidráulica sigue las combinaciones de bandas y embragues de Ford para la Ranger 4.0 de 1999.
+        SS1–SS4 siguen la tabla de ATSG, página 7. El selector 2 manual emplea la relación de tercera.
+        OD cancelada limita el ciclo a cuarta y activa la retención en cuarta. Para la rueda libre trasera
+        en segunda se sigue el cuadro ATSG. La transmisión física y su calibración pueden variar.
+      </p>
+      <p>
+        Motor a cero detiene la bomba y libera los actuadores hidráulicos. La uña de P permanece mecánica.
+        A 1000 rpm y demanda cero se usan los puntos medios de presión Ford. El resto son estimaciones de
+        un circuito agrupado con regulador y cámaras de llenado. Las rampas no reproducen la estrategia
+        del PCM ni predicen el par o el tiempo real del cambio. El botón Ver llenado reinicia las cámaras
+        para observar su aplicación y descarga. El GLB exporta solo los ocho estados básicos en régimen estable.
+      </p>
+      <h3>Fuentes técnicas en línea</h3>
+      <div id="sources"></div>
+      <h3>Referencias visuales y de taller</h3>
+      <p>
+        Los catálogos compartidos pueden mostrar variantes y herramientas de prueba. Las experiencias en foros
+        aportan contexto de desmontaje.
+      </p>
+      <a target="_blank" rel="noopener" href="https://wittrans.com/catalogs/2018-WIT-Automatic.pdf#page=412"
+        >WIT · Despiece de familia ↗</a
+      >
+      <a
+        target="_blank"
+        rel="noopener"
+        href="https://www.explorerforum.com/forums/threads/5r55e-rebuild-diy-diary.428970/page-2"
+        >Explorer Forum · Reconstrucción ↗</a
+      >
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=qKWfchkzzMo"
+        >Transmisiones Orion · Ensamble ↗</a
+      >
+      <p class="small">
+        El visor funciona sin conexión. Las fuentes enlazadas requieren internet. El GLB conserva geometría,
+        nombres y animaciones. Los controles y las fichas pertenecen al HTML. Motor gráfico Three.js r160,
+        licencia MIT incluida.
+      </p>
+    </dialog>
+    <!-- VISOR -->
+  </body>
+</html>
