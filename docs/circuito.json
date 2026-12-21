@@ -1,0 +1,1853 @@
+{
+  "version": 1,
+  "aplicacion": "Ranger 2001 4.0 SOHC 4×2 · 5R55E",
+  "referencia": "docs/fase-1.md",
+  "calibrado": false,
+  "unidades": {
+    "presion": "psi",
+    "carrera": "fracción 0–1",
+    "fuerzaPorArea": "psi",
+    "volumen": "ml"
+  },
+  "hipotesis": [
+    "Los resortes, áreas relativas y fuerzas de bobina son ilustrativos.",
+    "Los acumuladores son capacidades equivalentes, sin ubicación física confirmada.",
+    "C1–C4 son reconstrucciones. En C3 debe compararse SSD activo e inactivo.",
+    "Las fuentes identifican funciones y conexiones, no verifican los coeficientes."
+  ],
+  "nodos": {
+    "CARTER": {
+      "tipo": "deposito"
+    },
+    "ESC": {
+      "tipo": "retorno"
+    },
+    "ASP": {
+      "tipo": "conducto"
+    },
+    "BOMBA": {
+      "tipo": "conducto"
+    },
+    "LINEA": {
+      "tipo": "conducto"
+    },
+    "EPC": {
+      "tipo": "conducto"
+    },
+    "REF": {
+      "tipo": "conducto"
+    },
+    "EPCB": {
+      "tipo": "conducto"
+    },
+    "SOL2": {
+      "tipo": "conducto"
+    },
+    "SSA": {
+      "tipo": "conducto"
+    },
+    "SSB": {
+      "tipo": "conducto"
+    },
+    "SSC": {
+      "tipo": "conducto"
+    },
+    "SSD": {
+      "tipo": "conducto"
+    },
+    "R": {
+      "tipo": "conducto"
+    },
+    "D/2/1": {
+      "tipo": "conducto"
+    },
+    "2/1": {
+      "tipo": "conducto"
+    },
+    "MAN1": {
+      "tipo": "conducto"
+    },
+    "CF/2/1": {
+      "tipo": "conducto"
+    },
+    "CF_OR": {
+      "tipo": "conducto"
+    },
+    "CF/D/2/1": {
+      "tipo": "conducto"
+    },
+    "D_SERVO": {
+      "tipo": "camara"
+    },
+    "EXT": {
+      "tipo": "conducto"
+    },
+    "2/1/R": {
+      "tipo": "conducto"
+    },
+    "SSA/2/1/R": {
+      "tipo": "conducto"
+    },
+    "CR/R": {
+      "tipo": "conducto"
+    },
+    "CR_OR": {
+      "tipo": "conducto"
+    },
+    "D3": {
+      "tipo": "conducto"
+    },
+    "CF_34": {
+      "tipo": "conducto"
+    },
+    "CF_3_4": {
+      "tipo": "conducto"
+    },
+    "HC_APPL_REL": {
+      "tipo": "conducto"
+    },
+    "ISA": {
+      "tipo": "camara"
+    },
+    "CF_23": {
+      "tipo": "conducto"
+    },
+    "R/1": {
+      "tipo": "conducto"
+    },
+    "CR/R/1": {
+      "tipo": "camara"
+    },
+    "MAN1_KD": {
+      "tipo": "conducto"
+    },
+    "ISR": {
+      "tipo": "camara"
+    },
+    "MAN1_T": {
+      "tipo": "conducto"
+    },
+    "HC_T": {
+      "tipo": "conducto"
+    },
+    "HC_REL": {
+      "tipo": "conducto"
+    },
+    "OSR_SEL": {
+      "tipo": "conducto"
+    },
+    "OSR": {
+      "tipo": "camara"
+    },
+    "M/CCLEX": {
+      "tipo": "conducto"
+    },
+    "2/1/CCLEX": {
+      "tipo": "conducto"
+    },
+    "CCL_OR": {
+      "tipo": "conducto"
+    },
+    "CCL": {
+      "tipo": "camara"
+    },
+    "SOL1": {
+      "tipo": "conducto"
+    },
+    "CC_PRE": {
+      "tipo": "conducto"
+    },
+    "CC": {
+      "tipo": "conducto"
+    },
+    "P_TCC": {
+      "tipo": "conducto"
+    },
+    "CC/BP": {
+      "tipo": "camara"
+    },
+    "CDC/MOD": {
+      "tipo": "camara"
+    },
+    "COOLER": {
+      "tipo": "conducto"
+    },
+    "CC/ACC": {
+      "tipo": "conducto"
+    },
+    "BYPASS": {
+      "tipo": "conducto"
+    },
+    "OSA_OR": {
+      "tipo": "conducto"
+    },
+    "OSA": {
+      "tipo": "camara"
+    },
+    "LUBE": {
+      "tipo": "conducto"
+    },
+    "FRIO": {
+      "tipo": "conducto"
+    },
+    "DELANTERA": {
+      "tipo": "conducto"
+    },
+    "CENTRAL": {
+      "tipo": "conducto"
+    },
+    "TRASERA": {
+      "tipo": "conducto"
+    },
+    "BUJE": {
+      "tipo": "conducto"
+    },
+    "FWD": {
+      "tipo": "camara"
+    },
+    "DIR": {
+      "tipo": "camara"
+    }
+  },
+  "componentes": {
+    "retorno": {
+      "tipo": "conducto",
+      "nombre": "Drenaje al cárter",
+      "fuentes": [
+        "F97"
+      ]
+    },
+    "filtro": {
+      "tipo": "filtro",
+      "nombre": "Filtro de aspiración",
+      "fuentes": [
+        "Bomba",
+        "A6"
+      ]
+    },
+    "bomba": {
+      "tipo": "bomba",
+      "nombre": "Bomba de engranes y media luna",
+      "fuentes": [
+        "Bomba",
+        "F97"
+      ]
+    },
+    "principal": {
+      "tipo": "reguladora",
+      "nombre": "Reguladora principal",
+      "fuentes": [
+        "F97",
+        "F103",
+        "F109",
+        "MC2"
+      ],
+      "pilotos": {
+        "EPCB": -1.5,
+        "R": -0.25
+      },
+      "resorte": {
+        "precarga": 60,
+        "rigidez": 4
+      },
+      "entrada": "BOMBA"
+    },
+    "EPC": {
+      "tipo": "reguladora",
+      "nombre": "Solenoide de fuerza variable",
+      "fuentes": [
+        "A22",
+        "PCM",
+        "F109"
+      ],
+      "pilotos": {},
+      "resorte": {
+        "precarga": 0,
+        "rigidez": 0.5
+      },
+      "entrada": "LINEA",
+      "bobina": {
+        "senal": "EPC",
+        "fuerza": -135
+      }
+    },
+    "refuerzo": {
+      "tipo": "valvula",
+      "nombre": "Refuerzo EPC",
+      "fuentes": [
+        "MC2",
+        "F109"
+      ],
+      "pilotos": {
+        "EPC": 1
+      },
+      "resorte": {
+        "precarga": 1,
+        "rigidez": 4
+      },
+      "umbral": 0.5
+    },
+    "limiteEPC": {
+      "tipo": "reguladora",
+      "nombre": "Limitadora EPC",
+      "fuentes": [
+        "A54",
+        "A58",
+        "F109"
+      ],
+      "pilotos": {},
+      "resorte": {
+        "precarga": 132,
+        "rigidez": 2
+      },
+      "entrada": "REF"
+    },
+    "regSol": {
+      "tipo": "reguladora",
+      "nombre": "Reguladora de solenoides",
+      "fuentes": [
+        "Det01",
+        "F97"
+      ],
+      "pilotos": {},
+      "resorte": {
+        "precarga": 48,
+        "rigidez": 3
+      },
+      "entrada": "LINEA"
+    },
+    "SSA": {
+      "tipo": "valvula",
+      "nombre": "Solenoide SSA",
+      "fuentes": [
+        "A22",
+        "Det02"
+      ],
+      "pilotos": {
+        "SOL2": -0.08
+      },
+      "resorte": {
+        "precarga": 3,
+        "rigidez": 8
+      },
+      "umbral": 0.5,
+      "bobina": {
+        "senal": "SSA",
+        "fuerza": 19
+      }
+    },
+    "SSB": {
+      "tipo": "valvula",
+      "nombre": "Solenoide SSB",
+      "fuentes": [
+        "A22",
+        "Det03"
+      ],
+      "pilotos": {
+        "SOL2": -0.08
+      },
+      "resorte": {
+        "precarga": 3,
+        "rigidez": 8
+      },
+      "umbral": 0.5,
+      "bobina": {
+        "senal": "SSB",
+        "fuerza": 19
+      }
+    },
+    "SSC": {
+      "tipo": "valvula",
+      "nombre": "Solenoide SSC",
+      "fuentes": [
+        "A22",
+        "Det04"
+      ],
+      "pilotos": {
+        "SOL2": -0.08
+      },
+      "resorte": {
+        "precarga": 3,
+        "rigidez": 8
+      },
+      "umbral": 0.5,
+      "bobina": {
+        "senal": "SSC",
+        "fuerza": 19
+      }
+    },
+    "SSD": {
+      "tipo": "valvula",
+      "nombre": "Solenoide SSD",
+      "fuentes": [
+        "A22",
+        "Det05"
+      ],
+      "pilotos": {
+        "SOL2": -0.08
+      },
+      "resorte": {
+        "precarga": 3,
+        "rigidez": 8
+      },
+      "umbral": 0.5,
+      "bobina": {
+        "senal": "SSD",
+        "fuerza": 19
+      }
+    },
+    "manual": {
+      "tipo": "manual",
+      "nombre": "Distribuidor de la palanca",
+      "fuentes": [
+        "A5",
+        "F97",
+        "F103",
+        "F109",
+        "F137",
+        "F143"
+      ],
+      "posiciones": [
+        "P",
+        "R",
+        "N",
+        "D",
+        "M2",
+        "M1"
+      ]
+    },
+    "modAvance": {
+      "tipo": "valvula",
+      "nombre": "Moduladora de avance",
+      "fuentes": [
+        "Det08",
+        "F109"
+      ],
+      "pilotos": {
+        "D/2/1": 1,
+        "EPCB": -0.2
+      },
+      "resorte": {
+        "precarga": 10,
+        "rigidez": 18
+      },
+      "umbral": 0.5
+    },
+    "oFWD": {
+      "tipo": "orificio",
+      "nombre": "Restricción CF/2/1 → CF_OR",
+      "fuentes": [
+        "Det08"
+      ],
+      "areaMm2": null
+    },
+    "acople": {
+      "tipo": "valvula",
+      "nombre": "Control de acoplamiento de avance",
+      "fuentes": [
+        "Det08",
+        "F109"
+      ],
+      "pilotos": {
+        "D/2/1": 1,
+        "CF_OR": 0.25
+      },
+      "resorte": {
+        "precarga": 10,
+        "rigidez": 18
+      },
+      "umbral": 0.5
+    },
+    "oExtension": {
+      "tipo": "orificio",
+      "nombre": "Restricción D/2/1 → EXT",
+      "fuentes": [
+        "Det08",
+        "A54"
+      ],
+      "areaMm2": null
+    },
+    "A": {
+      "tipo": "canica",
+      "nombre": "Selectora A",
+      "fuentes": [
+        "Det07",
+        "F137",
+        "F143",
+        "A54"
+      ],
+      "izquierda": "R",
+      "derecha": "2/1"
+    },
+    "C": {
+      "tipo": "canica",
+      "nombre": "Selectora C",
+      "fuentes": [
+        "Det02",
+        "Det07",
+        "A54"
+      ],
+      "izquierda": "SSA",
+      "derecha": "2/1/R"
+    },
+    "modReversa": {
+      "tipo": "valvula",
+      "nombre": "Moduladora de reversa",
+      "fuentes": [
+        "Det07",
+        "F103"
+      ],
+      "pilotos": {
+        "R": 1,
+        "SSA": 0.1,
+        "EPC": -0.2
+      },
+      "resorte": {
+        "precarga": 10,
+        "rigidez": 18
+      },
+      "umbral": 0.5
+    },
+    "oR": {
+      "tipo": "orificio",
+      "nombre": "Restricción CR/R → CR_OR",
+      "fuentes": [
+        "Det07"
+      ],
+      "areaMm2": null
+    },
+    "B": {
+      "tipo": "canica",
+      "nombre": "Retención del paso de reversa",
+      "fuentes": [
+        "Det07",
+        "A54"
+      ],
+      "entrada": "CR_OR",
+      "salida": "CR/R",
+      "diferencialPsi": 0
+    },
+    "v34": {
+      "tipo": "valvula",
+      "nombre": "Cambio 3–4",
+      "fuentes": [
+        "Det02",
+        "Det07",
+        "Det11",
+        "Det12"
+      ],
+      "pilotos": {
+        "SSA/2/1/R": 1,
+        "EPC": -0.08
+      },
+      "resorte": {
+        "precarga": 10,
+        "rigidez": 18
+      },
+      "umbral": 0.5
+    },
+    "v23": {
+      "tipo": "valvula",
+      "nombre": "Cambio 2–3",
+      "fuentes": [
+        "Det03",
+        "Det07",
+        "Det10",
+        "Det11",
+        "Det12",
+        "Det14"
+      ],
+      "pilotos": {
+        "SSB": 1,
+        "EPC": -0.09,
+        "2/1": 0.02,
+        "HC_REL": -0.01
+      },
+      "resorte": {
+        "precarga": 10,
+        "rigidez": 18
+      },
+      "umbral": 0.5
+    },
+    "kd43": {
+      "tipo": "valvula",
+      "nombre": "Reducción forzada 4–3",
+      "fuentes": [
+        "Det02",
+        "Det11",
+        "Det14"
+      ],
+      "pilotos": {
+        "SSA/2/1/R": 1,
+        "MAN1": 0.5,
+        "D3": -0.05
+      },
+      "resorte": {
+        "precarga": 10,
+        "rigidez": 18
+      },
+      "umbral": 0.5
+    },
+    "temporizadora": {
+      "tipo": "valvula",
+      "nombre": "Temporizadora de manual 1",
+      "fuentes": [
+        "Det03",
+        "Det11",
+        "Det14"
+      ],
+      "pilotos": {
+        "MAN1_KD": 1,
+        "SSB": -1
+      },
+      "resorte": {
+        "precarga": 10,
+        "rigidez": 18
+      },
+      "umbral": 0.5
+    },
+    "E": {
+      "tipo": "canica",
+      "nombre": "Selectora E",
+      "fuentes": [
+        "Det07",
+        "Det14",
+        "A54"
+      ],
+      "izquierda": "R",
+      "derecha": "MAN1_T"
+    },
+    "td43": {
+      "tipo": "valvula",
+      "nombre": "Reducción por demanda 4–3",
+      "fuentes": [
+        "Det04",
+        "Det11",
+        "F103",
+        "F131"
+      ],
+      "pilotos": {
+        "SSC": 1,
+        "HC_APPL_REL": -0.04
+      },
+      "resorte": {
+        "precarga": 10,
+        "rigidez": 18
+      },
+      "umbral": 0.5
+    },
+    "selectora": {
+      "tipo": "selectora",
+      "nombre": "Selectora selectora",
+      "fuentes": [
+        "Det05",
+        "Det13"
+      ],
+      "izquierda": "SSD",
+      "derecha": "SSA"
+    },
+    "v12_45": {
+      "tipo": "valvula",
+      "nombre": "Cambio 1–2 / 4–5",
+      "fuentes": [
+        "Det04",
+        "Det05",
+        "Det09",
+        "Det12",
+        "Det13",
+        "FDON"
+      ],
+      "pilotos": {
+        "SSC": 1,
+        "OSR_SEL": -0.1,
+        "SSD": -0.8,
+        "2/1": -0.3
+      },
+      "resorte": {
+        "precarga": 10,
+        "rigidez": 18
+      },
+      "umbral": 0.5
+    },
+    "retencion": {
+      "tipo": "valvula",
+      "nombre": "Reguladora de retención",
+      "fuentes": [
+        "Det05",
+        "Det13",
+        "F125",
+        "F137",
+        "F143",
+        "CCL"
+      ],
+      "pilotos": {
+        "SSD": 1,
+        "2/1/CCLEX": 0.2
+      },
+      "resorte": {
+        "precarga": 10,
+        "rigidez": 18
+      },
+      "umbral": 0.5
+    },
+    "oCCL": {
+      "tipo": "orificio",
+      "nombre": "Restricción CCL_OR → CCL",
+      "fuentes": [
+        "Det13"
+      ],
+      "areaMm2": null
+    },
+    "regTCC": {
+      "tipo": "reguladora",
+      "nombre": "Reguladora de carga del convertidor",
+      "fuentes": [
+        "F97",
+        "Det06",
+        "MC2"
+      ],
+      "pilotos": {},
+      "resorte": {
+        "precarga": 65,
+        "rigidez": 3
+      },
+      "entrada": "LINEA"
+    },
+    "alivioCC": {
+      "tipo": "reguladora",
+      "nombre": "Alivio del convertidor",
+      "fuentes": [
+        "Det06",
+        "A58"
+      ],
+      "pilotos": {},
+      "resorte": {
+        "precarga": 66,
+        "rigidez": 2
+      },
+      "entrada": "CC_PRE"
+    },
+    "TCC": {
+      "tipo": "valvula",
+      "nombre": "Solenoide PWM del convertidor",
+      "fuentes": [
+        "A6",
+        "A22",
+        "Det06"
+      ],
+      "pilotos": {
+        "SOL1": -0.05
+      },
+      "resorte": {
+        "precarga": 1,
+        "rigidez": 14
+      },
+      "umbral": 0.5,
+      "bobina": {
+        "senal": "TCC",
+        "fuerza": 18
+      }
+    },
+    "modTCC": {
+      "tipo": "valvula",
+      "nombre": "Moduladora del convertidor",
+      "fuentes": [
+        "F109",
+        "Det06",
+        "Det14"
+      ],
+      "pilotos": {
+        "P_TCC": 1,
+        "R/1": -0.55
+      },
+      "resorte": {
+        "precarga": 10,
+        "rigidez": 18
+      },
+      "umbral": 0.5
+    },
+    "convertidor": {
+      "tipo": "convertidor",
+      "nombre": "Circulación por el convertidor",
+      "fuentes": [
+        "Det06",
+        "F109"
+      ],
+      "fraccionRetorno": 0.2
+    },
+    "oCooler": {
+      "tipo": "orificio",
+      "nombre": "Restricción COOLER → CC/ACC",
+      "fuentes": [
+        "Det06"
+      ],
+      "areaMm2": null
+    },
+    "limiteCooler": {
+      "tipo": "reguladora",
+      "nombre": "Limitadora del enfriador",
+      "fuentes": [
+        "Det06",
+        "Det09",
+        "Det12"
+      ],
+      "pilotos": {},
+      "resorte": {
+        "precarga": 45,
+        "rigidez": 3
+      },
+      "entrada": "CC/ACC"
+    },
+    "oOSA": {
+      "tipo": "orificio",
+      "nombre": "Restricción OSA_OR → OSA",
+      "fuentes": [
+        "Det09",
+        "Det12"
+      ],
+      "areaMm2": null
+    },
+    "termostato": {
+      "tipo": "valvula",
+      "nombre": "Derivación termostática",
+      "fuentes": [
+        "Det06",
+        "F109"
+      ],
+      "pilotos": {
+        "BYPASS": 0.03
+      },
+      "resorte": {
+        "precarga": 12,
+        "rigidez": 15
+      },
+      "umbral": 0.5,
+      "termico": {
+        "referenciaC": 40,
+        "fuerzaPorC": 0.5
+      }
+    },
+    "enfriador": {
+      "tipo": "enfriador",
+      "nombre": "Enfriador de aceite",
+      "fuentes": [
+        "F109",
+        "Det06"
+      ]
+    },
+    "lubricacion": {
+      "tipo": "conducto",
+      "nombre": "Lubricación y retorno",
+      "fuentes": [
+        "F109",
+        "Det08"
+      ]
+    },
+    "ramales": {
+      "tipo": "conducto",
+      "nombre": "Conductos de aplicación",
+      "fuentes": [
+        "Det08",
+        "Det11"
+      ]
+    },
+    "fwd": {
+      "tipo": "piston",
+      "nombre": "Embrague de avance",
+      "fuentes": [
+        "FWD",
+        "Det08"
+      ],
+      "pilotos": {
+        "FWD": 1
+      },
+      "resorte": {
+        "precarga": 6,
+        "rigidez": 22
+      }
+    },
+    "direct": {
+      "tipo": "piston",
+      "nombre": "Embrague directo",
+      "fuentes": [
+        "DIR",
+        "Det11"
+      ],
+      "pilotos": {
+        "DIR": 1
+      },
+      "resorte": {
+        "precarga": 6,
+        "rigidez": 22
+      }
+    },
+    "coast": {
+      "tipo": "piston",
+      "nombre": "Embrague de retención",
+      "fuentes": [
+        "CCL",
+        "Det13"
+      ],
+      "pilotos": {
+        "CCL": 1
+      },
+      "resorte": {
+        "precarga": 6,
+        "rigidez": 22
+      }
+    },
+    "od": {
+      "tipo": "piston",
+      "nombre": "Servo delantero",
+      "fuentes": [
+        "F109",
+        "F113",
+        "Det09"
+      ],
+      "pilotos": {
+        "OSA": 1,
+        "OSR": -1.2
+      },
+      "resorte": {
+        "precarga": 6,
+        "rigidez": 22
+      }
+    },
+    "int": {
+      "tipo": "piston",
+      "nombre": "Servo intermedio",
+      "fuentes": [
+        "F119",
+        "F125",
+        "Det11"
+      ],
+      "pilotos": {
+        "ISA": 1,
+        "ISR": -1.2
+      },
+      "resorte": {
+        "precarga": 6,
+        "rigidez": 22
+      }
+    },
+    "low": {
+      "tipo": "piston",
+      "nombre": "Servo de baja y reversa",
+      "fuentes": [
+        "Det07",
+        "Det14"
+      ],
+      "pilotos": {
+        "CR/R/1": 1,
+        "D_SERVO": -0.4
+      },
+      "resorte": {
+        "precarga": 6,
+        "rigidez": 22
+      }
+    },
+    "tcc": {
+      "tipo": "piston",
+      "nombre": "Pistón de bloqueo",
+      "fuentes": [
+        "F109",
+        "Det06"
+      ],
+      "pilotos": {
+        "CDC/MOD": 1,
+        "CC/BP": -1
+      },
+      "resorte": {
+        "precarga": 6,
+        "rigidez": 22
+      }
+    },
+    "accFWD": {
+      "tipo": "acumulador",
+      "nombre": "Acumulación equivalente FWD",
+      "fuentes": [
+        "Det08"
+      ],
+      "pilotos": {
+        "FWD": 1
+      },
+      "resorte": {
+        "precarga": 12,
+        "rigidez": 135
+      },
+      "equivalente": true,
+      "capacidadMl": 4
+    },
+    "accISA": {
+      "tipo": "acumulador",
+      "nombre": "Acumulación equivalente ISA",
+      "fuentes": [
+        "Det10"
+      ],
+      "pilotos": {
+        "ISA": 1
+      },
+      "resorte": {
+        "precarga": 12,
+        "rigidez": 135
+      },
+      "equivalente": true,
+      "capacidadMl": 4
+    }
+  },
+  "pasos": [
+    {
+      "via": "retorno",
+      "desde": "ESC",
+      "hasta": "CARTER",
+      "posicion": "*",
+      "modo": "retorno",
+      "inferido": false
+    },
+    {
+      "via": "filtro",
+      "desde": "CARTER",
+      "hasta": "ASP",
+      "posicion": "*",
+      "modo": "aspiracion",
+      "inferido": false
+    },
+    {
+      "via": "bomba",
+      "desde": "ASP",
+      "hasta": "BOMBA",
+      "posicion": "*",
+      "modo": "bomba",
+      "inferido": false
+    },
+    {
+      "via": "principal",
+      "desde": "BOMBA",
+      "hasta": "LINEA",
+      "posicion": "*",
+      "modo": "regulado",
+      "inferido": false
+    },
+    {
+      "via": "principal",
+      "desde": "BOMBA",
+      "hasta": "ASP",
+      "posicion": "regulando",
+      "modo": "retorno",
+      "inferido": false
+    },
+    {
+      "via": "EPC",
+      "desde": "LINEA",
+      "hasta": "EPC",
+      "posicion": "*",
+      "modo": "regulado",
+      "inferido": false
+    },
+    {
+      "via": "refuerzo",
+      "desde": "EPC",
+      "hasta": "REF",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": true
+    },
+    {
+      "via": "limiteEPC",
+      "desde": "REF",
+      "hasta": "EPCB",
+      "posicion": "*",
+      "modo": "regulado",
+      "inferido": false
+    },
+    {
+      "via": "limiteEPC",
+      "desde": "REF",
+      "hasta": "ESC",
+      "posicion": "regulando",
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "regSol",
+      "desde": "LINEA",
+      "hasta": "SOL2",
+      "posicion": "*",
+      "modo": "regulado",
+      "inferido": false
+    },
+    {
+      "via": "SSA",
+      "desde": "SOL2",
+      "hasta": "SSA",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "SSA",
+      "desde": "SSA",
+      "hasta": "ESC",
+      "posicion": "reposo",
+      "modo": "retorno",
+      "inferido": false
+    },
+    {
+      "via": "SSB",
+      "desde": "SOL2",
+      "hasta": "SSB",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "SSB",
+      "desde": "SSB",
+      "hasta": "ESC",
+      "posicion": "reposo",
+      "modo": "retorno",
+      "inferido": false
+    },
+    {
+      "via": "SSC",
+      "desde": "SOL2",
+      "hasta": "SSC",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "SSC",
+      "desde": "SSC",
+      "hasta": "ESC",
+      "posicion": "reposo",
+      "modo": "retorno",
+      "inferido": false
+    },
+    {
+      "via": "SSD",
+      "desde": "SOL2",
+      "hasta": "SSD",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "SSD",
+      "desde": "SSD",
+      "hasta": "ESC",
+      "posicion": "reposo",
+      "modo": "retorno",
+      "inferido": false
+    },
+    {
+      "via": "manual",
+      "desde": "LINEA",
+      "hasta": "R",
+      "posicion": [
+        "R"
+      ],
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "manual",
+      "desde": "R",
+      "hasta": "ESC",
+      "posicion": [
+        "P",
+        "N",
+        "D",
+        "M2",
+        "M1"
+      ],
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "manual",
+      "desde": "LINEA",
+      "hasta": "D/2/1",
+      "posicion": [
+        "D",
+        "M2",
+        "M1"
+      ],
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "manual",
+      "desde": "D/2/1",
+      "hasta": "ESC",
+      "posicion": [
+        "P",
+        "R",
+        "N"
+      ],
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "manual",
+      "desde": "LINEA",
+      "hasta": "2/1",
+      "posicion": [
+        "M2",
+        "M1"
+      ],
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "manual",
+      "desde": "2/1",
+      "hasta": "ESC",
+      "posicion": [
+        "P",
+        "R",
+        "N",
+        "D"
+      ],
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "manual",
+      "desde": "LINEA",
+      "hasta": "MAN1",
+      "posicion": [
+        "M1"
+      ],
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "manual",
+      "desde": "MAN1",
+      "hasta": "ESC",
+      "posicion": [
+        "P",
+        "R",
+        "N",
+        "D",
+        "M2"
+      ],
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "modAvance",
+      "desde": "D/2/1",
+      "hasta": "CF/2/1",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "oFWD",
+      "desde": "CF/2/1",
+      "hasta": "CF_OR",
+      "posicion": "*",
+      "modo": "restriccion",
+      "inferido": false
+    },
+    {
+      "via": "acople",
+      "desde": "CF_OR",
+      "hasta": "CF/D/2/1",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "acople",
+      "desde": "D/2/1",
+      "hasta": "D_SERVO",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "acople",
+      "desde": "CF/D/2/1",
+      "hasta": "ESC",
+      "posicion": "reposo",
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "oExtension",
+      "desde": "D/2/1",
+      "hasta": "EXT",
+      "posicion": "*",
+      "modo": "restriccion",
+      "inferido": false
+    },
+    {
+      "via": "A",
+      "desde": "R",
+      "hasta": "2/1/R",
+      "posicion": "izquierda",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "A",
+      "desde": "2/1",
+      "hasta": "2/1/R",
+      "posicion": "derecha",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "C",
+      "desde": "SSA",
+      "hasta": "SSA/2/1/R",
+      "posicion": "izquierda",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "C",
+      "desde": "2/1/R",
+      "hasta": "SSA/2/1/R",
+      "posicion": "derecha",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "modReversa",
+      "desde": "R",
+      "hasta": "CR/R",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "modReversa",
+      "desde": "CR/R",
+      "hasta": "ESC",
+      "posicion": "reposo",
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "oR",
+      "desde": "CR/R",
+      "hasta": "CR_OR",
+      "posicion": "*",
+      "modo": "restriccion",
+      "inferido": false
+    },
+    {
+      "via": "B",
+      "desde": "CR_OR",
+      "hasta": "CR/R",
+      "posicion": "abierta",
+      "modo": "paso",
+      "inferido": true
+    },
+    {
+      "via": "v34",
+      "desde": "D/2/1",
+      "hasta": "D3",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "v34",
+      "desde": "CR_OR",
+      "hasta": "D3",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "v34",
+      "desde": "CF/2/1",
+      "hasta": "CF_34",
+      "posicion": "*",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "v34",
+      "desde": "CF/2/1",
+      "hasta": "CF_3_4",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "v23",
+      "desde": "D3",
+      "hasta": "HC_APPL_REL",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "v23",
+      "desde": "CF_34",
+      "hasta": "ISA",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "v23",
+      "desde": "CF_3_4",
+      "hasta": "ISA",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "v23",
+      "desde": "CF_34",
+      "hasta": "CF_23",
+      "posicion": "*",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "v23",
+      "desde": "R/1",
+      "hasta": "CR/R/1",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "v23",
+      "desde": "HC_APPL_REL",
+      "hasta": "ESC",
+      "posicion": "accionada",
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "v23",
+      "desde": "CR/R/1",
+      "hasta": "ESC",
+      "posicion": "accionada",
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "kd43",
+      "desde": "MAN1",
+      "hasta": "MAN1_KD",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "kd43",
+      "desde": "D3",
+      "hasta": "ISR",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "temporizadora",
+      "desde": "MAN1_KD",
+      "hasta": "MAN1_T",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "temporizadora",
+      "desde": "D3",
+      "hasta": "HC_T",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "E",
+      "desde": "R",
+      "hasta": "R/1",
+      "posicion": "izquierda",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "E",
+      "desde": "MAN1_T",
+      "hasta": "R/1",
+      "posicion": "derecha",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "td43",
+      "desde": "HC_APPL_REL",
+      "hasta": "ISR",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "td43",
+      "desde": "HC_T",
+      "hasta": "HC_REL",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "selectora",
+      "desde": "SSD",
+      "hasta": "OSR_SEL",
+      "posicion": "izquierda",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "selectora",
+      "desde": "SSA",
+      "hasta": "OSR_SEL",
+      "posicion": "derecha",
+      "modo": "paso",
+      "inferido": true
+    },
+    {
+      "via": "v12_45",
+      "desde": "LINEA",
+      "hasta": "OSR",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "v12_45",
+      "desde": "OSR",
+      "hasta": "ESC",
+      "posicion": "accionada",
+      "modo": "retorno",
+      "inferido": false
+    },
+    {
+      "via": "v12_45",
+      "desde": "LINEA",
+      "hasta": "M/CCLEX",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "v12_45",
+      "desde": "2/1",
+      "hasta": "2/1/CCLEX",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "retencion",
+      "desde": "M/CCLEX",
+      "hasta": "CCL_OR",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": true
+    },
+    {
+      "via": "retencion",
+      "desde": "CCL_OR",
+      "hasta": "ESC",
+      "posicion": "reposo",
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "oCCL",
+      "desde": "CCL_OR",
+      "hasta": "CCL",
+      "posicion": "*",
+      "modo": "restriccion",
+      "inferido": false
+    },
+    {
+      "via": "retencion",
+      "desde": "SOL2",
+      "hasta": "SOL1",
+      "posicion": "*",
+      "modo": "paso",
+      "inferido": true
+    },
+    {
+      "via": "regTCC",
+      "desde": "LINEA",
+      "hasta": "CC_PRE",
+      "posicion": "*",
+      "modo": "regulado",
+      "inferido": false
+    },
+    {
+      "via": "alivioCC",
+      "desde": "CC_PRE",
+      "hasta": "CC",
+      "posicion": "*",
+      "modo": "regulado",
+      "inferido": false
+    },
+    {
+      "via": "alivioCC",
+      "desde": "CC_PRE",
+      "hasta": "ESC",
+      "posicion": "regulando",
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "TCC",
+      "desde": "SOL1",
+      "hasta": "P_TCC",
+      "posicion": "*",
+      "modo": "dosificado",
+      "inferido": false
+    },
+    {
+      "via": "modTCC",
+      "desde": "CC",
+      "hasta": "CC/BP",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": true
+    },
+    {
+      "via": "modTCC",
+      "desde": "CDC/MOD",
+      "hasta": "COOLER",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": true
+    },
+    {
+      "via": "modTCC",
+      "desde": "CC",
+      "hasta": "CDC/MOD",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "modTCC",
+      "desde": "CC/BP",
+      "hasta": "COOLER",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "convertidor",
+      "desde": "CC/BP",
+      "hasta": "CDC/MOD",
+      "posicion": "*",
+      "modo": "circulacion",
+      "inferido": false
+    },
+    {
+      "via": "convertidor",
+      "desde": "CDC/MOD",
+      "hasta": "CC/BP",
+      "posicion": "*",
+      "modo": "circulacion",
+      "inferido": false
+    },
+    {
+      "via": "modTCC",
+      "desde": "CC",
+      "hasta": "CC/ACC",
+      "posicion": "*",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "oCooler",
+      "desde": "COOLER",
+      "hasta": "CC/ACC",
+      "posicion": "*",
+      "modo": "restriccion",
+      "inferido": false
+    },
+    {
+      "via": "limiteCooler",
+      "desde": "CC/ACC",
+      "hasta": "BYPASS",
+      "posicion": "*",
+      "modo": "regulado",
+      "inferido": false
+    },
+    {
+      "via": "limiteCooler",
+      "desde": "CF_23",
+      "hasta": "OSA_OR",
+      "posicion": "*",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "oOSA",
+      "desde": "OSA_OR",
+      "hasta": "OSA",
+      "posicion": "*",
+      "modo": "restriccion",
+      "inferido": false
+    },
+    {
+      "via": "termostato",
+      "desde": "BYPASS",
+      "hasta": "LUBE",
+      "posicion": "reposo",
+      "modo": "paso",
+      "inferido": true
+    },
+    {
+      "via": "enfriador",
+      "desde": "COOLER",
+      "hasta": "FRIO",
+      "posicion": "*",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "termostato",
+      "desde": "FRIO",
+      "hasta": "LUBE",
+      "posicion": "accionada",
+      "modo": "paso",
+      "inferido": true
+    },
+    {
+      "via": "lubricacion",
+      "desde": "LUBE",
+      "hasta": "DELANTERA",
+      "posicion": "*",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "lubricacion",
+      "desde": "DELANTERA",
+      "hasta": "ESC",
+      "posicion": "*",
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "lubricacion",
+      "desde": "LUBE",
+      "hasta": "CENTRAL",
+      "posicion": "*",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "lubricacion",
+      "desde": "CENTRAL",
+      "hasta": "ESC",
+      "posicion": "*",
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "lubricacion",
+      "desde": "LUBE",
+      "hasta": "TRASERA",
+      "posicion": "*",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "lubricacion",
+      "desde": "TRASERA",
+      "hasta": "ESC",
+      "posicion": "*",
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "lubricacion",
+      "desde": "LUBE",
+      "hasta": "BUJE",
+      "posicion": "*",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "lubricacion",
+      "desde": "BUJE",
+      "hasta": "ESC",
+      "posicion": "*",
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "lubricacion",
+      "desde": "EXT",
+      "hasta": "ESC",
+      "posicion": "*",
+      "modo": "retorno",
+      "inferido": true
+    },
+    {
+      "via": "ramales",
+      "desde": "CF/D/2/1",
+      "hasta": "FWD",
+      "posicion": "*",
+      "modo": "paso",
+      "inferido": false
+    },
+    {
+      "via": "ramales",
+      "desde": "HC_APPL_REL",
+      "hasta": "DIR",
+      "posicion": "*",
+      "modo": "paso",
+      "inferido": false
+    }
+  ],
+  "fuentes": {
+    "A22": "https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=22",
+    "A5": "https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=5",
+    "A54": "https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=54",
+    "A58": "https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=58",
+    "A6": "https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=6",
+    "Bomba": "https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/5R44E%20and%205R55E%20Automatic%20Transmission/Hydraulic%20System%2C%20Brakes/Fluid%20Pump/",
+    "CCL": "https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/5R44E%20and%205R55E%20Automatic%20Transmission/Apply%20Components/Clutch-Coast/",
+    "DIR": "https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/5R44E%20and%205R55E%20Automatic%20Transmission/Apply%20Components/Clutch-Direct/",
+    "Det01": "https://charm.li/images/DM05Q313/ford20/538940611/",
+    "Det02": "https://charm.li/images/DM05Q313/ford20/539150121/",
+    "Det03": "https://charm.li/images/DM05Q313/ford20/539326914/",
+    "Det04": "https://charm.li/images/DM05Q313/ford20/539495752/",
+    "Det05": "https://charm.li/images/DM05Q313/ford20/539623189/",
+    "Det06": "https://charm.li/images/DM05Q313/ford20/539787688/",
+    "Det07": "https://charm.li/images/DM05Q313/ford20/540012725/",
+    "Det08": "https://charm.li/images/DM05Q313/ford20/540323658/",
+    "Det09": "https://charm.li/images/DM05Q313/ford20/540555107/",
+    "Det10": "https://charm.li/images/DM05Q313/ford20/540748873/",
+    "Det11": "https://charm.li/images/DM05Q313/ford20/540909481/",
+    "Det12": "https://charm.li/images/DM05Q313/ford20/541161492/",
+    "Det13": "https://charm.li/images/DM05Q313/ford20/541337808/",
+    "Det14": "https://charm.li/images/DM05Q313/ford20/541535414/",
+    "F103": "https://charm.li/images/DM05Q313/ford20/543824342/",
+    "F109": "https://charm.li/images/DM05Q313/ford20/545261798/",
+    "F113": "https://charm.li/images/DM05Q313/ford20/545960108/",
+    "F119": "https://charm.li/images/DM05Q313/ford20/547356872/",
+    "F125": "https://charm.li/images/DM05Q313/ford20/548761409/",
+    "F131": "https://charm.li/images/DM05Q313/ford20/550179807/",
+    "F137": "https://charm.li/images/DM05Q313/ford20/551694924/",
+    "F143": "https://charm.li/images/DM05Q313/ford20/553261441/",
+    "F97": "https://charm.li/images/DM05Q313/ford20/542428360/",
+    "FDON": "https://charm.li/images/DM05Q313/ford20/500090287/",
+    "FWD": "https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/5R44E%20and%205R55E%20Automatic%20Transmission/Apply%20Components/Clutch-Forward/",
+    "MC2": "https://charm.li/images/DM05Q313/ford20/458682605/",
+    "PCM": "https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/5R44E%20and%205R55E%20Automatic%20Transmission/Transmission%20Electronic%20Control%20System/"
+  }
+}

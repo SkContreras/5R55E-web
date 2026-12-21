@@ -2,6 +2,12 @@
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
+## Fase 2 · Grafo del circuito hidráulico
+
+[Consultar el modelo y sus límites](docs/fase-2.md) · [Abrir el grafo JSON](docs/circuito.json) · [Ver las pruebas](tests/circuito.test.js)
+
+El nuevo módulo calcula el equilibrio de las válvulas y los pistones a partir de la palanca, la presión de bomba, los solenoides y los resortes. Para seguir el aceite hasta el servo delantero en segunda, ejecute `node scripts/circuito.mjs D2 OSA`. El grafo se prueba por separado del visor 3D. Las capacidades equivalentes y los parámetros mecánicos son ilustrativos.
+
 ## Fase 1.1 · Verificación hidráulica de la Ranger 2001 4.0 L 4×2
 
 [Consultar las tablas por marcha](docs/fase-1.md) · [Descargar el PDF de 14 páginas](docs/fase-1.pdf) · [Revisar las decisiones y límites](docs/fase-1.md#dudas)
@@ -36,7 +42,7 @@ npm run build
 npm test
 ```
 
-[El empaquetador](scripts/build.mjs) incluye Three.js r160, su licencia, el código y los estilos en el HTML. `npm test` comprueba que el HTML corresponde a las fuentes y ejecuta las pruebas de ensamble e hidráulica. Para comprobar solo la sincronización se puede usar `npm run check`.
+[El empaquetador](scripts/build.mjs) incluye Three.js r160, su licencia, el código y los estilos en el HTML. `npm test` comprueba que el HTML corresponde a las fuentes y ejecuta las pruebas del grafo, de ensamble y de hidráulica. Para comprobar solo la sincronización se puede usar `npm run check`.
 
 ## Cómo revisar el montaje
 

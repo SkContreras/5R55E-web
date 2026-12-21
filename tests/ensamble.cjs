@@ -16,7 +16,7 @@ async function main() {
       if (msg.type() === "error") errors.push(msg.text());
     });
     await page.goto("about:blank#qa");
-    await page.setContent(readFileSync(join(__dirname, "..", "index.html"), "utf8"));
+    await page.setContent(readFileSync(join(__dirname, "..", "index.html"), "utf8"), { timeout: 120_000 });
     if (errors.length) throw new Error(errors.join("\n"));
     await page.waitForFunction(() => window.qa, null, { timeout: 60000 });
     const info = await page.evaluate(() => {

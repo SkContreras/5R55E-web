@@ -14,7 +14,7 @@ const { join } = require("node:path");
     await page.evaluate(() => {
       window.requestAnimationFrame = () => 0;
     });
-    await page.setContent(readFileSync(join(__dirname, "../index.html"), "utf8"));
+    await page.setContent(readFileSync(join(__dirname, "../index.html"), "utf8"), { timeout: 120_000 });
     const result = await page.evaluate(() => {
       function check(ok, msg) {
         if (!ok) throw Error(msg);

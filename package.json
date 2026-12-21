@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
-    "test": "npm run check && node tests/ensamble.cjs && node tests/hidraulica.cjs"
+    "test:circuito": "node --test tests/circuito.test.js",
+    "test": "npm run check && npm run test:circuito && node tests/ensamble.cjs && node tests/hidraulica.cjs"
   },
   "dependencies": {
     "three": "0.160.0"
