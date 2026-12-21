@@ -2,11 +2,11 @@
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
-## Fase 1 · Tablas hidráulicas de la Ranger 2001 4.0 L 4×2
+## Fase 1.1 · Verificación hidráulica de la Ranger 2001 4.0 L 4×2
 
-[Consultar las tablas por marcha](docs/fase-1.md) · [Descargar el PDF de diez páginas](docs/fase-1.pdf) · [Revisar las discrepancias](docs/fase-1.md#dudas)
+[Consultar las tablas por marcha](docs/fase-1.md) · [Descargar el PDF de 14 páginas](docs/fase-1.pdf) · [Revisar las decisiones y límites](docs/fase-1.md#dudas)
 
-La fase 1 compara ATSG con el manual de servicio Ford 2001. Incluye los mandos del PCM, los elementos aplicados, la presión en cada cámara y los recorridos del aceite con enlaces a las láminas. Los datos pendientes figuran como **sin verificar**. El visor conserva la simulación de la revisión 5 y sus referencias de 1999 hasta la revisión de estas tablas.
+La revisión contrasta el manual de servicio Ford 2001, la guía de la Ranger y ATSG. Distingue los dos sentidos de circulación del TCC y documenta las órdenes, las cámaras y los recorridos de 14 estados. Los circuitos con sobremarcha cancelada se identifican como reconstrucciones. La placa de la unidad, la calibración y la presión real de retención siguen pendientes de comprobación. El visor conserva la simulación de la revisión 5 y sus referencias de 1999.
 
 ## Fase 0 · Organización del código
 
@@ -69,7 +69,7 @@ La prueba cubre las posiciones enumeradas. Puede omitir penetraciones entre mues
 
 ## Funcionamiento hidráulico de la revisión 5
 
-La tabla describe el comportamiento heredado del visor. La revisión documental por página y el recorrido válvula por válvula quedan pendientes de la fase 1.
+La tabla describe el comportamiento heredado del visor. La [revisión de los recorridos para 2001](docs/fase-1.md#avance) se mantiene separada del comportamiento del visor.
 
 Se tomó como referencia la **Ford Ranger 1999 4.0 L VIN X, 4×2**. Se usaron la [tabla Ford 601][ford601], la [descripción de los elementos de aplicación][fordapply], el [sistema de bomba y filtro][fordpump] y el [manual ATSG, páginas 5–7](https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=7). En marcha bajo tracción, la tabla 601 indica retención por la rueda libre trasera en primera y segunda.
 
