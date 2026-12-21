@@ -1,0 +1,72 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gris:#9eb0c2;--menta:#62e2ca;--linea:#2b3b4b;--oro:#ffc078}
+body{margin:0;background:#0a111a;color:#f0f6fa;font:14px/1.43 system-ui,sans-serif}
+header,main,footer{max-width:1480px;margin:auto;padding:0 clamp(14px,3vw,46px)}
+header,header div,.superior,.barra,.cam,label,.datos,.sat{display:flex;align-items:center;gap:9px}
+header,.superior,label{justify-content:space-between}
+header{height:66px;border-bottom:1px solid var(--linea);color:var(--gris)}
+header strong{color:var(--menta);font-size:20px;letter-spacing:1px;padding-right:14px;border-right:1px solid var(--linea)}
+a{color:var(--gris);text-decoration:none}
+a:hover{color:white}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(308px,27%);gap:18px;padding-top:20px}
+#zona,aside{background:#101b27;border:1px solid var(--linea);border-radius:16px;min-width:0}
+#zona{display:flex;flex-direction:column;overflow:hidden}
+aside{padding:22px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.65px;font-weight:650}
+h2{font-size:16px;margin-bottom:14px;letter-spacing:-.2px}
+small{font-size:11px;letter-spacing:1.7px;color:var(--menta);font-weight:700}
+button,select{border:1px solid #3b4a5c;background:#172635;border-radius:7px;cursor:pointer;color:#d8e2ed;padding:9px 13px;font:600 13px system-ui;white-space:nowrap}
+button:hover,select:hover{background:#23384d}
+button[aria-pressed=true]{background:#173837;color:var(--menta);border-color:#2f8377}
+.principal{background:var(--menta);color:#082622;border:0;min-width:88px}
+.principal:hover{background:#9af3e0}
+.superior{padding:18px 21px;flex-wrap:wrap}
+#lienzo{position:relative;flex:1;min-height:415px;background:radial-gradient(ellipse at 50% 42%,#25394b,#0a131f 77%);border-block:1px solid var(--linea)}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none}
+.cam,#estado,.pie{position:absolute;z-index:1}
+.cam{right:14px;top:13px;gap:5px}
+.cam button{padding:7px 9px;font-weight:500}
+#estado{top:17px;left:20px;font-size:12px;color:var(--oro);background:#101b27cf;padding:4px 8px;border-radius:6px;pointer-events:none}
+.pie{bottom:10px;width:100%;text-align:center;font-size:12px;color:var(--gris);pointer-events:none}
+#lecturas,#leyenda{padding:15px 20px 18px}
+.datos{justify-content:space-around;margin-bottom:15px;font-size:12px;color:var(--gris)}
+.datos div{width:33%}
+.datos div+div{padding-left:18px;border-left:1px solid var(--linea)}
+.datos b{display:block;font-weight:600;font-variant-numeric:tabular-nums;font-size:clamp(16px,1.6vw,23px);color:#fff}
+#rpmC{color:var(--menta)}#rpmR{color:#8ac6ff}#rpmS{color:var(--oro)}
+.barra{flex-wrap:wrap;gap:6px}output{font:600 14px ui-monospace,monospace;color:#e9f4ff}
+.barra output{margin-left:auto}
+progress{display:block;width:100%;height:6px;accent-color:var(--menta);margin-top:13px}
+label{font-size:14px}
+input[type=range]{width:100%;margin:11px 0 19px;height:7px}
+input{accent-color:var(--menta);cursor:pointer}
+.check{justify-content:flex-start}
+input[type=checkbox]{width:16px;height:16px;margin:3px 0}
+hr{border:0;border-top:1px solid var(--linea);margin:20px 0}
+.sat{margin-bottom:11px}
+.sat button{flex:1}
+[data-id][aria-pressed=false]{text-decoration:line-through;color:#95a1ad}
+p,footer{color:var(--gris);font-size:13px;line-height:1.5}
+p{margin:10px 0 18px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--gris)}
+td,th{padding:6px 0;border-bottom:1px solid var(--linea)}
+td:first-child,th:first-child{text-align:left}
+.activo{color:var(--menta)}
+i{display:inline-block;width:8px;height:8px;background:var(--menta);border-radius:50%}
+.nota{padding:12px 14px;border-left:2px solid #647f9a;background:#172635;font-size:13px;color:#bed0e3;border-radius:3px 6px 6px 3px}
+#veredicto{font-size:20px;color:var(--oro);font-weight:600}
+#modo{width:100%;margin:8px 0}
+#resultado{margin-bottom:20px}
+footer{padding-block:13px 18px;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:900px){main{grid-template-columns:1fr}#lienzo{min-height:min(68vw,490px)}}
+@media(max-width:580px){
+header{height:55px}header span{display:none}main{padding-top:12px;gap:12px}header strong{border:0}
+#lienzo{min-height:94vw}.superior{padding:12px 14px}
+#estado{left:8px;top:12px;font-size:11px}.cam{top:8px;right:8px}.cam button{font-size:11px}
+#lecturas,#leyenda{padding:13px 11px}.pie{font-size:10px}.datos{gap:2px}.datos div+div{padding-left:8px}.datos b{font-size:14px}
+.barra output{margin-top:5px}button,select{padding:9px;font-size:12px}
+aside{padding:17px}
+}

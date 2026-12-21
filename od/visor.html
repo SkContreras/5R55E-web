@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planetario OD · Banco de contacto 5R55E</title>
+<!-- ESTILOS -->
+</head>
+<body>
+<header><div><strong>5R55E</strong><span>Banco de sobremarcha</span></div><a href="index.html">‹ Ensamble completo</a></header>
+<main>
+<section id="zona">
+  <div class="superior">
+    <div><small>266 – 271 &nbsp; / &nbsp; OD</small><h1>Planetario de sobremarcha</h1></div>
+    <div class="vistas"><button id="giro" aria-pressed="true">Contacto</button><button id="armar" aria-pressed="false">Armado</button></div>
+  </div>
+  <div id="lienzo">
+    <div class="cam"><button id="centrar">Centrar</button><button id="corte" aria-pressed="true">Corte</button></div>
+    <div id="estado"></div>
+    <div class="pie">Arrastra para girar · Rueda o dos dedos para acercar</div>
+  </div>
+  <div id="lecturas">
+    <div class="datos"><div>Porta 267<b id="rpmC"></b></div><div>Corona 266<b id="rpmR"></b></div><div>Solar 271<b id="rpmS"></b></div></div>
+    <div class="barra">
+      <button class="principal" id="inicio">Pausa</button>
+      <button id="paso">+ 0,05 ms</button><button id="reiniciar">Reiniciar</button>
+      <select id="vel" aria-label="Escala del reloj"><option value="200">1/200 ×</option><option value="40" selected>1/40 ×</option><option value="10">1/10 ×</option></select>
+      <output id="tiempo">0,00 ms</output>
+    </div>
+    <progress id="reloj" value="0" max="5000" aria-label="Duración del ensayo"></progress>
+  </div>
+  <div id="leyenda" hidden></div>
+</section>
+<aside>
+  <section id="mandos">
+    <h2>Condiciones del ensayo</h2>
+    <label for="par">Par en el porta <output id="parVal"></output></label>
+    <input type="range" id="par" min="-2" max="2" step="0.1" value="1">
+    <label for="freno">Carga en la corona <output id="frenoVal"></output></label>
+    <input type="range" id="freno" min="0" max="2" step="0.1" value="0.4">
+    <label class="check"><input type="checkbox" checked id="fijo">Solar sujeto al banco</label>
+    <hr>
+    <h2>Satélites instalados</h2>
+    <div class="sat"><button data-id="268" aria-pressed="true">268</button><button data-id="269" aria-pressed="true">269</button><button data-id="270" aria-pressed="true">270</button></div>
+    <p>Quita o coloca un satélite para repetir desde reposo. Los pernos se consideran ideales.</p>
+    <h2>Contactos en los flancos</h2>
+    <table><thead><tr><th>Pieza</th><th>rpm</th><th>Solar</th><th>Corona</th></tr></thead><tbody id="flancos"></tbody></table>
+    <p><i></i> Par sobre el satélite en N·m. El signo indica sentido. Un guion indica un flanco sin carga.</p>
+    <div class="nota">Conjunto prearmado · ensayo de 250 ms. Masas y cargas estimadas. El banco calcula el giro a partir del par y del contacto entre las mallas.</div>
+  </section>
+  <section id="montaje" hidden>
+    <h2>Comprobación del armado</h2>
+    <div id="veredicto"></div>
+    <p>Selecciona el satélite para ver su enlace con el porta o inspeccionar la interferencia al entrar axialmente.</p>
+    <div class="sat"><button data-ver="268" aria-pressed="true">268</button><button data-ver="269">269</button><button data-ver="270">270</button></div>
+    <label for="modo">Inspección geométrica</label>
+    <select id="modo"><option value="lazo">Enlace con el porta 267</option><option value="solar">Inserción frente al solar 271</option><option value="porta">Choque con el porta 267</option><option value="aro">Inserción de la corona 266</option></select>
+    <p id="explica"></p><div class="nota" id="resultado"></div>
+    <h2>Posición final</h2>
+    <p id="base"></p>
+    <p>Las maniobras se muestran en posiciones de inspección. El ensayo de giro presupone que las piezas ya están en su asiento.</p>
+  </section>
+</aside>
+</main>
+<footer>Medido en el modelo digital · Escala y perfil estimados · Sin validación de fabricación</footer>
+<!-- VISOR -->
+</body>
+</html>

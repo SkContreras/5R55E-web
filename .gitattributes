@@ -6,3 +6,5 @@ src/*.js text eol=lf
 docs/*.pdf binary
 fase-3.html text eol=lf linguist-generated=true
 cuerpo-valvulas.html text eol=lf linguist-generated=true
+od.html text eol=lf linguist-generated=true
+od/mapa.json text eol=lf linguist-generated=true

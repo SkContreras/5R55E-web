@@ -2,6 +2,12 @@
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
+## Fase 6 · Banco de sobremarcha OD
+
+[Descargar el ensayo 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-od/od.html) · [Consultar método, resultados y límites](docs/od.md) · [Ver 720 comprobaciones de malla](docs/od-contactos.csv)
+
+Abre `od.html` sin conexión. En **Armado** inspecciona el enlace de cada satélite con el porta 267. Las seis piezas rígidas no se pueden ensamblar por separado con el porta actual. En **Contacto** ensaya el conjunto prearmado, aplica par al porta y varía la carga de la corona. Puedes soltar el solar, retirar satélites y avanzar 0,05 ms por paso. El giro de este banco aislado se calcula con los contactos de los flancos. El ensamble general conserva la simulación de la fase 5.
+
 ## Fase 5 · Cinemática y convertidor con TCC
 
 [Descargar visor de fase 5](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-5/fase-5.html) · [Ver video](docs/5R55E-cinematica.mp4) · [Guía y supuestos](docs/fase-5.md) · [Descargar ensamble 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-5/index.html)
