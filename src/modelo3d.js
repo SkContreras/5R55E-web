@@ -237,7 +237,7 @@ function converterWheel(name, x, side, material) {
 const turbine = converterWheel("Turbina", -5.139, -1, "bronze");
 addRing(turbine, 0.232, 0.131, 0.223, "bright", -0.271);
 radialPattern(8, 0.317, (y, z) => addRing(turbine, 0.035, 0, 0.052, "dark", -0.197, y, z));
-let stator = axialPart(1, "Estator con rueda libre", "7902 · conjunto", -5.075, { cut: true });
+let stator = axialPart(1, "Estator con rueda libre", "7902 · conjunto", -5.075, { cut: true, rot: "stator" });
 addRing(stator, 0.365, 0.185, 0.237, "dark");
 addRing(stator, 0.736, 0.698, 0.106, "al");
 radialPattern(18, 0.529, (y, z, a) => {

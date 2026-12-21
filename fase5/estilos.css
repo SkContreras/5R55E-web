@@ -1,0 +1,283 @@
+.tabs {
+  grid-template-columns: 1.04fr 1.1fr 1.12fr 0.63fr;
+  gap: 4px;
+  padding: 0 8px;
+}
+.tabs button {
+  font-size: clamp(11px, 0.93vw, 13px);
+}
+#actTcc,
+#rpmLegend,
+.drive #cuts,
+.drive .benchTools .group,
+.drive .chartHead .group {
+  display: none;
+}
+.drive #actTcc,
+.drive #rpmLegend {
+  display: flex;
+}
+#workbench.drive {
+  grid-template-rows: auto minmax(364px, 1fr) clamp(156px, 21vh, 222px) auto;
+}
+#driveline {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+}
+#resumen {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid #35536a;
+  background: linear-gradient(110deg, #182d40, #152537 50%, #113445);
+  padding: 12px 0;
+  border-radius: 11px;
+}
+#resumen div {
+  padding: 0 clamp(11px, 1.5vw, 28px);
+}
+#resumen div + div {
+  border-left: 1px solid #34516a;
+}
+#resumen span {
+  display: block;
+  font-size: clamp(11px, 0.95vw, 14px);
+  color: #b0c8da;
+  margin-bottom: 3px;
+}
+#resumen strong {
+  font: 600 clamp(16px, 1.68vw, 30px) var(--mono);
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+#rotEntrada {
+  color: #ffcc84;
+}
+#rotSalida,
+#estadoTcc {
+  color: #7ee8f4;
+}
+#planetarios {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 0.92vw, 20px);
+}
+#planetarios article {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: auto 1fr auto;
+  gap: 4px;
+  padding: 12px 4px 7px;
+  background: radial-gradient(ellipse at 50% 42%, #243e55, #101e2e 77%);
+  border: 1px solid #30485e;
+  border-radius: 12px;
+}
+#planetarios h3 {
+  font-size: clamp(12px, 1.08vw, 18px);
+  font-weight: 600;
+  text-align: center;
+  color: #ddebf7;
+}
+#planetarios .ruedas {
+  position: relative;
+  min-height: 0;
+}
+#planetarios .ruedas svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  stroke: none;
+  stroke-width: 1;
+  fill: none;
+}
+.valores {
+  padding: 0 7%;
+  font-size: clamp(11px, 0.98vw, 16px);
+  color: #afc1d4;
+}
+.valores div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 0;
+}
+.valores div + div {
+  border-top: 1px solid #26394b;
+}
+.valores div:before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffbd72;
+}
+.valores div:nth-child(2):before {
+  background: #61d7ef;
+}
+.valores div:nth-child(3):before,
+#planetarios article:first-of-type .valores div:nth-child(4):before {
+  background: #7ed6b6;
+}
+.valores div:nth-child(4):before,
+#planetarios article:first-of-type .valores div:nth-child(3):before {
+  background: #9db4ce;
+}
+.valores output {
+  margin-left: auto;
+  font: 600 1.03em var(--mono);
+  color: #e9f3fd;
+}
+#estadoTren {
+  font-size: 13px;
+  color: #b9c9d9;
+  padding: 0 3px;
+}
+#estadoTren b {
+  color: #97ecd0;
+  font-weight: 550;
+}
+#rpmLegend {
+  align-items: center;
+  gap: 13px;
+  font-size: 12px;
+}
+#rpmLegend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#rpmLegend span:before {
+  content: "";
+  width: 18px;
+  border-top: 3px solid #ffbd72;
+}
+#rpmLegend span + span:before {
+  border-top: 3px dashed #60e2e8;
+}
+#rpmLegend small {
+  color: #a5bcd3;
+}
+#converter .slider {
+  grid-template-columns: 50px minmax(50px, 1fr) 72px;
+}
+#converter .slider output {
+  white-space: nowrap;
+}
+#converter .row:first-child {
+  margin-bottom: 7px;
+}
+.convDato {
+  font-size: 12px;
+  color: #adc3d4;
+  margin-top: 6px;
+}
+.convDato b {
+  font: 600 13px var(--mono);
+  color: #d0e7fa;
+}
+@media (min-width: 861px) and (max-width: 1070px) {
+  .drive .benchTools > * {
+    padding: 5px;
+    font-size: 11px;
+  }
+  #rpmLegend {
+    gap: 7px;
+    font-size: 11px;
+  }
+  #rpmLegend small {
+    display: none;
+  }
+  #resumen strong {
+    font-size: 15px;
+  }
+  .drive #overlap {
+    font-size: 11px;
+  }
+  .drive #clock {
+    font-size: 12px;
+  }
+}
+@media (max-width: 860px) {
+  #workbench.drive {
+    grid-template-rows: auto auto 168px auto;
+  }
+  #planetarios .ruedas {
+    aspect-ratio: 1;
+  }
+  .drive .benchTop {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 685px) {
+  #planetarios,
+  #resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #resumen {
+    row-gap: 8px;
+  }
+  #resumen div:nth-child(3) {
+    border-left: 0;
+  }
+  #planetarios article {
+    padding: 7px 4px;
+  }
+  #planetarios .ruedas {
+    width: 100%;
+    max-height: 180px;
+  }
+  #estadoTren,
+  #rpmLegend {
+    font-size: 11px;
+  }
+  .drive #actTcc,
+  .drive #repeat,
+  .drive #example {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .drive .benchTools {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .drive #example {
+    flex: 1;
+    min-width: 66px;
+  }
+  #driveline {
+    gap: 9px;
+  }
+  .valores div {
+    padding: 1.5px 0;
+  }
+}
+@media (min-height: 930px) and (min-width: 861px) {
+  .valores div {
+    padding: 5px 0;
+  }
+  #resumen {
+    padding-block: 16px;
+  }
+}
+@media (max-height: 780px) and (min-width: 861px) {
+  #workbench.drive {
+    padding: 12px;
+    gap: 10px;
+    grid-template-rows: auto minmax(332px, 1fr) 145px auto;
+  }
+  #driveline {
+    gap: 7px;
+  }
+  #resumen {
+    padding-block: 7px;
+  }
+  .valores div {
+    padding-block: 1px;
+  }
+  #planetarios article {
+    padding-block: 6px;
+  }
+}

@@ -3,6 +3,7 @@ import { ensayo } from "../src/ordenes.js";
 import { familias, calcular, rutaA, situacion, animado, DURACION } from "./flujo.js";
 import { escena } from "./escena.js";
 import { planificar, muestrear, traslapeInicial } from "../src/actuadores.js";
+import { tablero } from "../fase5/tablero.js";
 import { banco } from "../fase4/panel.js";
 import { ejes } from "./trazado.js";
 
@@ -41,7 +42,15 @@ const estados = {
   pasante: "Paso libre",
   regulando: "Regulando",
 };
-let mecanica = document.body.dataset.inicio === "actuadores";
+let potencia = document.body.dataset.inicio === "tren";
+let mecanica = potencia || document.body.dataset.inicio === "actuadores";
+let motor = Number($("motor").value);
+const tren = tablero(DURACION, () => ({
+  motor,
+  deslizamiento: Number($("libre").value) / 100,
+  estacionamiento: mando.palanca === "P",
+  aceite: mando.bombaPsi > 0 && motor > 0,
+}));
 let plan,
   muestra,
   titulo,
@@ -68,6 +77,7 @@ let origen = {},
   vista;
 const ids = Object.keys(ejes);
 const cortes = banco(nombres, DURACION, {
+  tren,
   buscar(t) {
     secuencia(false);
     congelar(true);
@@ -196,6 +206,11 @@ $("auto").onclick = () => {
   if (automatico) return secuencia(false);
   if (pausa) congelar(false);
   if (!mando.bombaPsi) mando.bombaPsi = 350;
+  if (!motor) {
+    motor = 1800;
+    $("motor").value = motor;
+    lecturasMotor();
+  }
   secuencia(true);
   cambiar(sinOD ? "C1" : "D1");
 };
@@ -207,7 +222,12 @@ $("odOff").onclick = () => {
 };
 $("pump").onclick = () => {
   secuencia(false);
-  mando.bombaPsi = mando.bombaPsi ? 0 : 350;
+  if (!motor) {
+    motor = 1800;
+    $("motor").value = motor;
+    lecturasMotor();
+    mando.bombaPsi = 350;
+  } else mando.bombaPsi = mando.bombaPsi ? 0 : 350;
   resolver();
 };
 $("restore").onclick = () => {
@@ -268,16 +288,45 @@ for (const [id, [get, set, unit]] of Object.entries(sliders)) {
     resolver();
   };
 }
-function panel(v, bancoActivo = false) {
+function lecturasMotor() {
+  for (const k of ["motor", "libre"]) {
+    const el = $(k);
+    el.style.setProperty("--p", (100 * el.value) / el.max + "%");
+    $(k + "Val").textContent = el.value + (k === "motor" ? " rpm" : " %");
+  }
+}
+for (const k of ["motor", "libre"])
+  $(k).oninput = () => {
+    const anterior = motor;
+    motor = Number($("motor").value);
+    lecturasMotor();
+    if (Boolean(motor) !== Boolean(anterior)) resolver();
+    else {
+      tren.preparar(plan);
+      tren.mostrar(muestra);
+    }
+  };
+$("actTcc").onclick = () => {
+  $("tcc").value = Number($("tcc").value) > 0 ? 0 : 100;
+  $("tcc").dispatchEvent(new Event("input"));
+};
+function panel(v, bancoActivo = false, verTren = false) {
+  potencia = verTren;
+  $("driveline").hidden = $("converter").hidden = !potencia;
+  $("workbench").classList.toggle("drive", potencia);
+  activo($("panelDrive"), potencia);
+  lecturasMotor();
   mecanica = bancoActivo;
   $("workbench").hidden = !mecanica;
   $("circuit").hidden = mecanica;
   $("timing").hidden = !mecanica;
   $("valve").hidden = mecanica;
-  activo($("panelBench"), mecanica);
-  document.querySelector("h1 span").textContent = mecanica
-    ? "Actuadores y traslape"
-    : "Circuito hidráulico";
+  activo($("panelBench"), mecanica && !potencia);
+  document.querySelector("h1 span").textContent = potencia
+    ? "Cinemática y convertidor"
+    : mecanica
+      ? "Actuadores y traslape"
+      : "Circuito hidráulico";
   if (!mecanica && !vista) {
     vista = escena($("stage"), red, elegir);
     $("wait").hidden = true;
@@ -298,6 +347,7 @@ function panel(v, bancoActivo = false) {
     avanzar(0);
   }
 }
+$("panelDrive").onclick = () => panel(false, true, true);
 $("panelBench").onclick = () => panel(false, true);
 $("panelControls").onclick = $("clearTrace").onclick = () => panel(false);
 $("panelTrace").onclick = () => panel(true);
@@ -365,10 +415,10 @@ function informar() {
   );
   const mov = active.filter((t) => animado(situacion(t, edad)));
   const count = mov.length;
-  $("feedback").classList.toggle("stopped", pausa || !mando.bombaPsi || count === 0);
+  $("feedback").classList.toggle("stopped", pausa || !mando.bombaPsi || !motor || count === 0);
   const texto = pausa
     ? "En pausa"
-    : !mando.bombaPsi
+    : !mando.bombaPsi || !motor
       ? "Bomba detenida"
       : mov.some((t) => t.estado === "descarga")
         ? "Descarga"
@@ -388,7 +438,7 @@ function informar() {
       : resultado.estados.modTCC.posicion === "accionada"
         ? "CDC/MOD → CC/BP"
         : "CC/BP → CDC/MOD";
-  if (!mando.bombaPsi) $("activity").textContent = "Sin circulación";
+  if (!mando.bombaPsi || !motor) $("activity").textContent = "Sin circulación";
   else if (
     !automatico &&
     !modificado &&
@@ -414,7 +464,7 @@ function resolver() {
   edad = pausa ? DURACION : 0;
   resultado = calcular(
     red,
-    mando,
+    motor ? mando : { ...mando, bombaPsi: 0 },
     resultado && { presiones: { ...resultado.presiones, ...muestra.presiones } },
   );
   plan = planificar(red, muestra?.presiones ?? resultado.presiones, resultado.presiones, {
@@ -430,7 +480,7 @@ function resolver() {
   $("line").textContent = number(resultado.presiones.LINEA);
   $("piece").value = seleccion;
   activo($("odOff"), sinOD);
-  activo($("pump"), mando.bombaPsi > 0);
+  activo($("pump"), mando.bombaPsi > 0 && motor > 0);
   $("caseHint").hidden = !sinOD;
   $("caseHint").textContent =
     marcha === "C3"
@@ -515,6 +565,7 @@ function avanzar(dt) {
       moverCarretes();
     }
     if (anterior < DURACION || edad === 0) actualizarPistones();
+    if (potencia && edad > DURACION) tren.continuar(Math.min(edad - DURACION, delta));
   }
   if (!mecanica) vista.dibujar(tiempo, edad, carreras, !pausa && dt > 0);
 }
@@ -525,14 +576,14 @@ function moverCarretes() {
   indicador();
 }
 function arrancar() {
-  panel(false, mecanica);
+  panel(false, mecanica, potencia);
   botonera();
   resolver();
   if (mecanica) {
     situar(1);
     cambiar("D4");
-    situar(0.32);
-    congelar(true);
+    situar(potencia ? 1 : 0.32);
+    congelar(!potencia);
   }
   avanzar(0);
   if (location.hash === "#qa") {
@@ -548,6 +599,7 @@ function arrancar() {
         ...vista?.inspeccion(),
         muestra,
         mecanica,
+        potencia: tren.resolver(muestra),
         intervalo: plan.intervalo,
         linea: resultado.presiones.LINEA,
         activos: muestra.aplicados,

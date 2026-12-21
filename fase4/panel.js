@@ -24,7 +24,7 @@ const opciones = [
   "C2 C3",
   "C3 C4",
 ];
-export function banco(nombres, duracion, { buscar, ejemplo, repetir, ajustar }) {
+export function banco(nombres, duracion, { buscar, ejemplo, repetir, ajustar, tren }) {
   const modelos = [];
   let solido = false;
   let plan,
@@ -137,6 +137,9 @@ export function banco(nombres, duracion, { buscar, ejemplo, repetir, ajustar }) 
     trazar();
   }
   function trazar() {
+    if (!$("driveline").hidden) return tren.preparar(plan);
+    $("escalaAlta").textContent = "100 %";
+    $("escalaBaja").textContent = "0 %";
     $("loadView").setAttribute("aria-pressed", !carrera);
     $("strokeView").setAttribute("aria-pressed", carrera);
     const muestras = Array.from({ length: 101 }, (_, i) => muestrear(plan, i / 100).piezas);
@@ -193,6 +196,7 @@ export function banco(nombres, duracion, { buscar, ejemplo, repetir, ajustar }) 
     $("clock").textContent = decimal(m.t * duracion, 3) + " s";
     $("needle").setAttribute("d", "M" + m.t * 1000 + " 0v100");
     $("overlap").classList.toggle("active", m.simultaneo);
+    if (!$("driveline").hidden) return tren.mostrar(m);
     seleccion.forEach((id, i) => {
       const s = m.piezas[id];
       const [a, b] = plan.piezas[id].puertos;

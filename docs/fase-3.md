@@ -1,6 +1,6 @@
 # Fase 3 · Flujo hidráulico en tres dimensiones
 
-[Descargar el visor](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-4/fase-3.html) · [Ver el video](5R55E-flujo.mp4) · [Consultar el grafo](fase-2.md) · [Fotografías y geometría](replica.md)
+[Descargar el visor](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-5/fase-3.html) · [Ver el video](5R55E-flujo.mp4) · [Consultar el grafo](fase-2.md) · [Fotografías y geometría](replica.md)
 
 Guarda `fase-3.html` en el equipo y ábrelo en un navegador con WebGL 2. También puedes abrir `cuerpo-valvulas.html` y pulsar **Flujo 3D**. Los dos archivos funcionan sin red. En **Actuadores** puedes [examinar las carreras y el traslape](fase-4.md). El visor de despiece de la transmisión completa conserva su simulación R5.
 
@@ -18,7 +18,7 @@ Guarda `fase-3.html` en el equipo y ábrelo en un navegador con WebGL 2. Tambié
 
 **Secuencia** recorre D1–D5 o C1–C4 con sobremarcha cancelada. Se usan las [órdenes de ensayo](../src/ordenes.js) de la fase 2. Al cambiar de marcha se cargan las órdenes de esa marcha. M2 y M1 corresponden a posiciones físicas de palanca. En ensayo manual, la marcha marcada es el punto de partida. Los solenoides, la presión de bomba y la temperatura determinan la respuesta calculada.
 
-**Recorridos** permite elegir un puerto y ver una ruta alimentada desde el cárter, con la presión calculada en el extremo. Si varias ramas alimentan un puerto, se muestra una de las rutas más cortas. Un asterisco identifica conexiones inferidas en el grafo. Los retornos no se emplean como atajos para reconstruir la alimentación.
+**Rutas** permite elegir un puerto y ver una ruta alimentada desde el cárter, con la presión calculada en el extremo. Si varias ramas alimentan un puerto, se muestra una de las rutas más cortas. Un asterisco identifica conexiones inferidas en el grafo. Los retornos no se emplean como atajos para reconstruir la alimentación.
 
 [Vista en planta y recorrido de OSA](fase-3-recorrido.jpg) · [Vista en móvil](fase-3-movil.jpg)
 

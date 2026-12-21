@@ -12,7 +12,7 @@ import {
   trains,
   twoDigits,
 } from "./datos.js";
-import { actuator, indexParking, integrateAngles, speedsForGear } from "./cinematica.js";
+import { actuator, indexParking, integrateAngles } from "./cinematica.js";
 import { allParts, toothProfile } from "./geometria.js";
 import {
   applyPose,
@@ -43,7 +43,7 @@ import {
   stage,
   vec3,
 } from "./escena.js";
-import { command, emptyPressure, isActive, oilState, ports, travelFraction } from "./hidraulica.js";
+import { command, emptyPressure, isActive, oilState, ports } from "./hidraulica.js";
 import { exportGLB } from "./glb.js";
 import { initBoltPlan } from "./tornillos.js";
 
@@ -357,10 +357,10 @@ function showOil() {
     " a descarga.";
   byId("loadRead").textContent = byId("load").value + " %";
   byId("slipRead").textContent = Math.round((1 - (engine ? oil.turbine / engine : 1)) * 100) + " %";
-  byId("slip").disabled = travelFraction("tcc", oil) === 1;
+  byId("slip").disabled = oil.tren.convertidor.bloqueo === 1;
   byId("lockup").disabled = !(moving && !cmd.manual && +cmd.gear >= 3);
   byId("load").disabled = !moving && cmd.gear !== "R";
-  byId("tccNote").textContent = cmd.routes.tcc ? "PWM solicitado" : "Sin bloqueo";
+  byId("tccNote").textContent = oil.tren.convertidor.estado + " · " + Math.round(oil.tren.convertidor.bloqueo * 100) + " %";
   for (const key of ports) {
     const row = byId("ch-" + key);
     row.children[1].value = p[key];
@@ -410,7 +410,6 @@ function listedParts() {
     ? allParts.filter((i) => i.s === 8 && (i.tool || i.travel === "rear"))
     : sectionParts(sectionId);
 }
-let ratios = speedsForGear("1");
 refreshOil();
 
 const cameraViews = {
@@ -869,7 +868,7 @@ function renderLabels() {
     }
 }
 function renderSimulation() {
-  let [i, e, , n, s] = gearInfo[selectedGear];
+  let [i, , , n, s] = gearInfo[selectedGear];
   const t = oil.applied;
   if (oil.cmd.manual) {
     i = oil.cmd.range === "M1" ? "Primera manual" : "Selector 2 · manual";
@@ -881,53 +880,48 @@ function renderSimulation() {
   } else if (oil.cmd.selector === "OFF" && selectedGear === "4") {
     n = "Con la sobremarcha cancelada, SS4 aplica el embrague de retención para dar freno motor en cuarta.";
   }
-  if (!oil.pump)
-    n =
-      selectedGear === "P"
-        ? "Bomba parada. La uña de estacionamiento sigue bloqueando la salida."
-        : "Sin caudal de bomba. Los embragues y las bandas se liberan.";
-  else if (!oil.power)
-    n = oil.waiting
-      ? "Se descargan los elementos salientes antes de alimentar el nuevo circuito."
-      : "Esperando presión suficiente para aplicar los elementos seleccionados.";
-  else if (oil.cmd.routes.tcc)
-    s = "Con el TCC aplicado, la cubierta y la turbina giran a la misma velocidad.";
+  const { rpm, convertidor, estado, relacion, resbala, conflicto } = oil.tren;
+  if (conflicto) n = "Los contactos impiden el giro de la turbina.";
+  else if (
+    !oil.settled ||
+    resbala ||
+    !oil.pump ||
+    (!relacion && oil.cmd.range !== "N" && !oil.cmd.estacionamiento)
+  ) {
+    n = estado + " · " + (t.map((k) => elementNames[k]).join(", ") || "Sin elementos aplicados");
+    s = "Las velocidades corresponden a los contactos actuales.";
+  }
+  if (convertidor.bloqueo === 1) s = "El pistón TCC une la cubierta a la turbina.";
   showOil();
-  ((byId("modeTitle").textContent = i),
-    (byId("driveNote").textContent = n),
-    (byId("driveHow").textContent = s),
-    (byId("ratio").textContent = e ? Math.abs(e).toFixed(2) + " : 1" : "—"));
-  let r = oil.power ? Math.round(oil.turbine) : 0;
-  ((byId("out").textContent = e ? Math.round(r / e) : selectedGear === "N" ? "Libre" : "0"),
-    (byId("outUnit").textContent =
-      selectedGear === "N"
-        ? "sin tracción"
-        : selectedGear === "P"
-          ? "rpm · fija"
-          : e < 0
-            ? "rpm · inversa"
-            : "rpm · avance"),
-    (byId("speedOut").textContent = oil.engine + " rpm"),
-    (byId("calc").textContent = e
-      ? "Con el dentado de estudio la salida gira a " +
-        Math.round(ratios.out * r) +
-        " rpm. El indicador superior usa la relación nominal."
-      : "Salida sin tracción."),
-    (byId("kinematics").innerHTML = ["o", "f", "b"]
-      .map(
-        (o, l) =>
-          "<div><b>" +
-          ["OD", "Avance", "Baja / R"][l] +
-          "</b><span>Solar " +
-          Math.round(ratios[o + "s"] * r) +
-          "</span><span>Corona " +
-          Math.round(ratios[o + "r"] * r) +
-          "</span><span>Porta " +
-          Math.round(ratios[o + "c"] * r) +
-          "</span></div>",
-      )
-      .join("")));
-  byId("calc").textContent = "Turbina " + Math.round(oil.turbine) + " rpm · " + byId("calc").textContent;
+  byId("modeTitle").textContent = "Orden · " + i;
+  byId("driveNote").textContent = n;
+  byId("driveHow").textContent = s;
+  byId("ratio").textContent = relacion && !resbala ? relacion.toFixed(3).replace(".",",") + " ∶ 1" : "—";
+  byId("out").textContent = Math.round(rpm.out);
+  byId("outUnit").textContent = "rpm · " + estado.toLowerCase();
+  byId("speedOut").textContent = oil.engine + " rpm";
+  byId("calc").textContent =
+    "Turbina " +
+    Math.round(rpm.in) +
+    " rpm · Estator " +
+    Math.round(rpm.stator) +
+    " rpm · Diferencia " +
+    Math.round(convertidor.diferencia) +
+    " rpm";
+  byId("kinematics").innerHTML = ["o", "f", "b"]
+    .map(
+      (o, l) =>
+        "<div><b>" +
+        ["OD", "Avance", "Baja / R"][l] +
+        "</b><span>Solar " +
+        Math.round(rpm[o + "s"]) +
+        "</span><span>Corona " +
+        Math.round(rpm[o + "r"]) +
+        "</span><span>Porta " +
+        Math.round(rpm[o + "c"]) +
+        "</span></div>",
+    )
+    .join("");
   let a = oil.cmd.bits;
   ((byId("solState").innerHTML = a
     .split("")
@@ -955,10 +949,9 @@ function shift(i, e = false, animate = false) {
     i = i === "M1" ? "1" : i === "M2" ? "3" : "4";
   }
   i = command(i, byId("selector").value).gear;
-  if (i === "P") indexParking(angles, ratios);
+  if (i === "P") indexParking(angles, oil.tren.v);
   (e || (cycling = false),
     (selectedGear = i),
-    (ratios = speedsForGear(i)),
     refreshOil(animate && running ? 0.001 : 0),
     (shiftTime = performance.now()),
     (selected = null),
@@ -1235,7 +1228,7 @@ window.addEventListener("keydown", (i) => {
       (stepAssembly(i.key === "ArrowRight" ? 1 : -1, true), i.preventDefault()));
 });
 
-// Paso de la simulación heredada. La marcha seleccionada todavía determina las relaciones.
+// Volver a resolver el tren en cada paso de presión, incluso durante la descarga.
 function tick(seconds) {
   if (filling && seconds > 0) {
     const previous = oil.applied.join();
@@ -1247,7 +1240,7 @@ function tick(seconds) {
       paintTime = 0;
     }
   }
-  integrateAngles(angles, ratios, oil, seconds, +byId("slow").value);
+  integrateAngles(angles, oil.tren.rpm, seconds, +byId("slow").value);
   applyPose(angles, oil, trainsOnly);
 }
 
@@ -1342,7 +1335,7 @@ location.hash === "#qa" &&
     model: modelRoot,
     renderer,
     all: assembly,
-    speeds: speedsForGear,
+    speeds: () => oil.tren.v,
     oilState,
     command,
     pressureSpec,

@@ -9,6 +9,7 @@
         <button id="flat" aria-pressed="true">Corte</button>
         <button id="solid" aria-pressed="false" title="Actuadores tridimensionales">3D</button>
       </div>
+      <button id="actTcc">Aplicar TCC</button>
       <select id="example" aria-label="Ver un cambio completo">
         <option value="">Ver otro cambio…</option>
       </select>
@@ -18,17 +19,19 @@
     </div>
   </div>
   <div id="cuts"></div>
+  <!-- TRENES -->
   <section class="chart">
     <div class="row chartHead">
       <div class="group">
         <button id="loadView" aria-pressed="true">Carga</button>
         <button id="strokeView" aria-pressed="false">Carrera</button>
       </div>
+      <div id="rpmLegend"><span>Turbina</span><span>Salida</span><small>rpm</small></div>
       <strong id="overlap"></strong>
       <output id="clock"></output>
     </div>
     <div id="plotBox">
-      <span>100 %</span><span>0 %</span>
+      <span id="escalaAlta">100 %</span><span id="escalaBaja">0 %</span>
       <div id="plot">
         <svg
           viewBox="0 0 1000 100"

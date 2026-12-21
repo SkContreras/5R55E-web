@@ -10,7 +10,8 @@
     "build:flujo": "node fase3/compilar.mjs && node replica/compilar.mjs",
     "check:flujo": "node fase3/compilar.mjs --check && node replica/compilar.mjs --check",
     "test:flujo": "npm run check:flujo && node --test tests/flujo.test.js tests/replica.test.js tests/circuito.test.js && node tests/visor-flujo.cjs",
-    "test:actuadores": "npm run check:flujo && node --test tests/actuadores.test.js && node tests/visor-actuadores.cjs"
+    "test:actuadores": "npm run check:flujo && node --test tests/actuadores.test.js && node tests/visor-actuadores.cjs",
+    "test:potencia": "npm run check:flujo && node --test tests/potencia.test.js && node tests/visor-potencia.cjs"
   },
   "dependencies": {
     "three": "0.160.0"

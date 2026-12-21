@@ -86,7 +86,8 @@
         <div class="tabs">
           <button id="panelControls" aria-pressed="true">Circuito 3D</button
           ><button id="panelBench" aria-pressed="false">Actuadores</button
-          ><button id="panelTrace" aria-pressed="false">Recorridos</button>
+          ><button id="panelDrive" aria-pressed="false">Tren + TCC</button
+          ><button id="panelTrace" aria-pressed="false">Rutas</button>
         </div>
         <div class="rail">
           <div id="controls">
@@ -157,6 +158,33 @@
               <p id="traceNote"></p>
             </section>
           </div>
+          <section id="converter" hidden>
+            <div class="row">
+              <h2>Convertidor</h2>
+              <output id="estadoTcc"></output>
+            </div>
+            <label class="slider"
+              >Motor<input
+                id="motor"
+                aria-label="Régimen del motor"
+                type="range"
+                min="0"
+                max="4500"
+                step="50"
+                value="1800" /><output id="motorVal"></output
+            ></label>
+            <label class="slider"
+              >Desliz.<input
+                id="libre"
+                aria-label="Deslizamiento con TCC abierto"
+                type="range"
+                min="0"
+                max="100"
+                value="12" /><output id="libreVal"></output
+            ></label>
+            <div class="row convDato"><span>Diferencia de giro</span><b id="restaTcc"></b></div>
+            <div class="row convDato"><span>Multiplicación estimada</span><b id="ganancia"></b></div>
+          </section>
           <section id="timing" hidden>
             <div class="row">
               <h2>Traslape de carga</h2>
@@ -238,6 +266,21 @@
         <h2>Guía de la 5R55E</h2>
         <button id="close" aria-label="Cerrar">×</button>
       </div>
+      <h3>Tren + TCC</h3>
+      <p>
+        Selecciona D2 y espera a que termine el cambio. Desactiva SSC. La orden sigue en D2, pero la banda
+        OD se libera y aparece la relación de primera. Restablecer recupera los mandos.
+      </p>
+      <p>
+        En D4 prueba <b>Aplicar TCC</b>. La franja verde del convertidor indica la carga de bloqueo. El
+        mando Desliz. fija la pérdida de giro con el TCC abierto. Al bloquear, impulsor y turbina giran
+        juntos. El tope del pistón sin carga todavía permite deslizamiento.
+      </p>
+      <p>
+        Las marcas indican el sentido de giro a escala reducida. El dentado determina la relación entre
+        turbina y salida. Durante una aplicación parcial se muestra Variable. La franja violeta señala el
+        traslape. Las velocidades transitorias y la multiplicación de par son aproximaciones didácticas.
+      </p>
       <h3>Actuadores y traslape</h3>
       <p>
         En <b>Actuadores</b>, elige un cambio completo o selecciona una marcha de destino. Arrastra la línea
@@ -266,8 +309,8 @@
       <h3>Una prueba de primera a segunda</h3>
       <p>
         Elige D1 y el carrete <b>Cambio 1–2 / 4–5</b>. Pasa a D2 y observa cómo SSC mueve el carrete y abre
-        el escape de OSR. La presión en OSA aplica la banda de sobremarcha. En <b>Recorridos</b> puedes
-        seguir cualquiera de los puertos desde el cárter.
+        el escape de OSR. La presión en OSA aplica la banda de sobremarcha. En <b>Rutas</b> puedes seguir
+        cualquiera de los puertos desde el cárter.
       </p>
       <h3>Mandos y observación</h3>
       <p>

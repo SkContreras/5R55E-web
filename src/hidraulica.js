@@ -1,3 +1,4 @@
+import { resolverPotencia } from "./potencia.js";
 import { chambers, pressureSpec, shiftSignals } from "./datos.js";
 
 // Estimación de la revisión 5. La correspondencia con las galerías físicas está sin verificar.
@@ -33,10 +34,7 @@ function command(gear, selector = "D", lock = false) {
     low: range === "R" || range === "M1",
     tcc: lock && forward && !manual && +gear >= 3,
   };
-  const passive = gear === "P" ? ["park"] : [];
-  if ((forward || gear === "R") && !ss3) passive.push("ofree");
-  if (gear === "1" || gear === "2") passive.push("bfree");
-  return { gear, range, bits, routes, passive, manual, selector };
+  return { gear, range, bits, routes, estacionamiento: gear === "P", manual, selector };
 }
 function supply(cmd, rpm, load, prime = 1) {
   const spec = pressureSpec[cmd.range] || pressureSpec[cmd.range === "P" ? "N" : "D"];
@@ -130,14 +128,30 @@ function oilState(cmd, rpm, load, slip, previous = null, dt = 0) {
   result.cmd = cmd;
   result.source = source;
   result.engine = rpm;
+  // Adaptador de las siete cámaras del ensamble R5. La presión al tope
+  // supera los 38 psi de precarga y carrera de esta revisión.
+  result.piezas = Object.fromEntries(
+    ports.map((key) => [
+      key,
+      {
+        carrera: travelFraction(key, result),
+        carga: Math.max(0, result.p[key] - 38),
+      },
+    ]),
+  );
+  result.tren = resolverPotencia(result.piezas, {
+    motor: rpm,
+    deslizamiento: slip,
+    estacionamiento: cmd.estacionamiento,
+    aceite: result.pump > 0,
+  });
+  result.turbine = result.tren.convertidor.turbina;
+  result.applied = ports.filter((key) => result.piezas[key].carga > 0).concat(result.tren.pasivos);
+  // power es la disponibilidad hidráulica de R5. No condiciona el giro.
   result.power =
     rpm > 0 &&
     !result.waiting &&
-    ports.every((key) => key === "tcc" || !cmd.routes[key] || travelFraction(key, result) === 1);
-  result.turbine = rpm * (1 - clamp01(slip) * (1 - travelFraction("tcc", result)));
-  result.applied = ports
-    .filter((key) => travelFraction(key, result) === 1)
-    .concat(cmd.passive.filter((key) => key === "park" || result.power));
+    ports.every((key) => key === "tcc" || !cmd.routes[key] || result.piezas[key].carga > 0);
   result.settled = ports.every(
     (key) => Math.abs(result.p[key] - (cmd.routes[key] ? result.line : 0)) < 0.001,
   );

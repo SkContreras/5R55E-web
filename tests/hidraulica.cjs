@@ -3,7 +3,8 @@ const { existsSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 (async () => {
   const browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined),
+    executablePath:
+      process.env.CHROMIUM || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined),
     args: ["--enable-unsafe-swiftshader"],
   });
   try {
@@ -59,7 +60,8 @@ const { join } = require("node:path");
           near(stall.line, gear === "R" ? 316 : 245.5, "Referencia a plena carga");
           near(stall.epc, 123, "Referencia EPC");
         }
-        for (const key in cmd.routes) near(idle.p[key], cmd.routes[key] ? idle.line : 0, "Alimentación " + key);
+        for (const key in cmd.routes)
+          near(idle.p[key], cmd.routes[key] ? idle.line : 0, "Alimentación " + key);
         return cmd;
       });
       check(qa.command("5", "OFF").gear === "4", "Inhibir OD");
@@ -113,13 +115,16 @@ const { join } = require("node:path");
         qa.tick(0.05);
         check(qa.oil().cmd.bits === bits, "Mandos del visor");
         for (const p of qa.master) {
-          if (p.travel === "band") near(p.r.scale.y, roles.split(" ").includes(p.role) ? p.appliedScale : 1, p.n);
-          if (p.travel === "clutch") near(p.r.position.x, roles.split(" ").includes(p.role) ? 0.018 : 0, p.n);
+          if (p.travel === "band")
+            near(p.r.scale.y, roles.split(" ").includes(p.role) ? p.appliedScale : 1, p.n);
+          if (p.travel === "clutch")
+            near(p.r.position.x, roles.split(" ").includes(p.role) ? 0.018 : 0, p.n);
         }
       }
       input("selector", "D");
       qa.shift("4");
       input("slip", 100);
+      check(qa.oil().tren.rpm.engine === 1000 && qa.oil().tren.rpm.out === 0, "Calado sin bloquear motor");
       const first = { ...qa.turn() };
       qa.tick(0.11);
       near(qa.turn().in, first.in, "Turbina inmóvil");
@@ -127,6 +132,8 @@ const { join } = require("node:path");
       input("lockup", true);
       qa.tick(0);
       near(qa.oil().turbine, 1000, "TCC");
+      near(qa.oil().tren.rpm.out, 1000, "Cuarta con TCC");
+      near(qa.oil().tren.rpm.stator, 1000, "Estator libre en acoplamiento");
       near(qa.master.find((p) => p.role === "tcc").r.position.x, -0.009, "Pistón de bloqueo");
       input("rpm", 0);
       qa.tick(0);
@@ -140,6 +147,18 @@ const { join } = require("node:path");
       check(qa.oil().p.od > 0 && qa.oil().p.od < 95, "Carga gradual del servo");
       for (let i = 0; i < 50; i++) qa.tick(0.1);
       check(qa.oil().settled, "Fin de llenado");
+      // Conservar la orden mientras se descarga la cámara del servo OD.
+      const original = qa.command("2");
+      const falla = qa.oilState({ ...original, routes: { ...original.routes, od: false } }, 1000, 0, 0);
+      near(falla.tren.rpm.out, (1000 * 19) / 47, "La misma orden sin OD da reducción de primera");
+      qa.shift("2");
+      const primeraLectura = qa.oil().tren.rpm.out;
+      $("gears").querySelector('[data-gear="3"]').click();
+      check(qa.oil().cmd.gear === "3", "Orden de tercera");
+      near(qa.oil().tren.rpm.out, primeraLectura, "La orden no adelanta la relación");
+      for (let i = 0; i < 50; i++) qa.tick(0.1);
+      near(qa.oil().tren.rpm.out, (920 * 19) / 28, "Aplicación física de la intermedia");
+      near(Number($("out").textContent), Math.round((920 * 19) / 28), "Salida calculada en pantalla");
       return { combinaciones: cases.length, transiciones: cases.length ** 2 };
     });
     if (errors.length) throw Error(errors.join("\n"));

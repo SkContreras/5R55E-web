@@ -177,9 +177,9 @@
           <h2 id="modeTitle"></h2>
           <p id="driveNote"></p>
           <div class="metrics">
-            <div class="metric"><small>Relación</small><b id="ratio"></b><small>entrada / salida</small></div>
+            <div class="metric"><small>Relación</small><b id="ratio"></b><small>turbina / salida</small></div>
             <div class="metric">
-              <small>Salida nominal</small><b id="out"></b><small id="outUnit"></small>
+              <small>Salida calculada</small><b id="out"></b><small id="outUnit"></small>
             </div>
           </div>
           <section class="oil" aria-label="Simulación hidráulica">
@@ -202,7 +202,7 @@
               </select>
               <label for="load">Demanda EPC</label>
               <span><input id="load" type="range" min="0" max="100" step="5" value="0"><output id="loadRead"></output></span>
-              <label for="slip">Deslizamiento</label>
+              <label for="slip">Desliz. abierto</label>
               <span><input id="slip" type="range" min="0" max="100" step="1" value="8"><output id="slipRead"></output></span>
               <label for="lockup">Bloqueo TCC</label>
               <label class="oilLock"><input type="checkbox" id="lockup"><span id="tccNote"></span></label>
@@ -317,7 +317,7 @@
       </p>
       <p>
         Simulación muestra la caja armada temporalmente. Elige P, R, N o una de las cinco marchas en D. El
-        control de rpm ajusta la velocidad del motor. El deslizamiento determina las rpm de turbina. El ciclo 1–5 recorre las marchas cada cuatro
+        control de rpm ajusta la velocidad del motor. El deslizamiento abierto y la carga real del TCC determinan las rpm de turbina. Los contactos del tren fijan la relación mediante Willis. El ciclo 1–5 recorre las marchas cada cuatro
         segundos. Pulsa un elemento aplicado para localizarlo. Solo trenes coloca los tres planetarios de
         frente para comparar las rpm del solar, la corona y el portaplanetas. Los signos negativos indican
         giro contrario. Los puntos de color permiten seguir el giro de los tres trenes. Los botones SS1 a SS4 muestran

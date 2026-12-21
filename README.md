@@ -2,9 +2,17 @@
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
+## Fase 5 · Cinemática y convertidor con TCC
+
+[Descargar visor de fase 5](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-5/fase-5.html) · [Ver video](docs/5R55E-cinematica.mp4) · [Guía y supuestos](docs/fase-5.md) · [Descargar ensamble 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-5/index.html)
+
+Abre `fase-5.html` y selecciona D2. Una vez estabilizada, desactiva SSC para liberar la banda de sobremarcha. La salida adopta la reducción de primera aunque D2 siga seleccionada. En D4 pulsa **Aplicar TCC** y observa la sincronización entre el impulsor y la turbina. La ecuación de Willis se resuelve con los contactos instantáneos de los actuadores.
+
+[![Trenes planetarios de la 5R55E](docs/fase-5.jpg)](docs/fase-5.md)
+
 ## Fase 4 · Actuadores progresivos y traslape
 
-[Descargar el visor autónomo](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-4/fase-4.html) · [Ver tres cambios en video](docs/5R55E-actuadores.mp4) · [Consultar el modelo, las fuentes y los límites](docs/fase-4.md)
+[Descargar el visor autónomo](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-5/fase-4.html) · [Ver tres cambios en video](docs/5R55E-actuadores.mp4) · [Consultar el modelo, las fuentes y los límites](docs/fase-4.md)
 
 Abre `fase-4.html` y pulsa **Repetir**. Compara dos actuadores en corte o en 3D. Arrastra la línea de tiempo para ver cuándo cierran los discos, cómo actúa la palanca del servo y qué elementos comparten carga. También puedes entrar por **Actuadores** desde el circuito. El tiempo y la holgura son ilustrativos.
 
@@ -12,7 +20,7 @@ Abre `fase-4.html` y pulsa **Repetir**. Compara dos actuadores en corte o en 3D.
 
 ## Fase 3 · Circuito hidráulico 3D
 
-[Descargar el visor independiente](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-4/fase-3.html) · [Ver el video](docs/5R55E-flujo.mp4) · [Guía y pruebas](docs/fase-3.md)
+[Descargar el visor independiente](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-5/fase-3.html) · [Ver el video](docs/5R55E-flujo.mp4) · [Guía y pruebas](docs/fase-3.md)
 
 Abre `fase-3.html` o pulsa **Flujo 3D** en `cuerpo-valvulas.html`. Selecciona una marcha, activa la secuencia o cambia los solenoides. Los conductos muestran el sentido de circulación y el inspector amplía la carrera de cada válvula. La animación usa el grafo de fase 2. Las galerías y los tiempos son esquemáticos.
 
@@ -20,7 +28,7 @@ Abre `fase-3.html` o pulsa **Flujo 3D** en `cuerpo-valvulas.html`. Selecciona un
 
 ## Réplica visual del cuerpo de válvulas
 
-[Descargar el visor autónomo](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-4/cuerpo-valvulas.html) · [Fotografías y método](docs/replica.md) · [Vista de montaje](docs/replica/vertical.jpg) · [Cara de canales](docs/replica/canales.jpg)
+[Descargar el visor autónomo](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-5/cuerpo-valvulas.html) · [Fotografías y método](docs/replica.md) · [Vista de montaje](docs/replica/vertical.jpg) · [Cara de canales](docs/replica/canales.jpg)
 
 Abre `cuerpo-valvulas.html` para comparar el montaje, los canales, la placa y el despiece o descargar el GLB. La geometría procede de referencias fotográficas de la familia 5R55E. Las dimensiones y las conexiones internas están pendientes de verificación física. El despiece de la réplica y el visor hidráulico se pueden consultar por separado.
 
@@ -38,7 +46,7 @@ La revisión contrasta el manual de servicio Ford 2001, la guía de la Ranger y 
 
 ## Fase 0 · Organización del código
 
-La fase 0 conserva la simulación de la revisión 5. La correspondencia entre sus trazos, la asignación de los carretes y las galerías físicas de la 5R55E sigue **sin verificar**. La marcha seleccionada todavía determina las relaciones del tren planetario. Las comprobaciones de esta fase permiten detectar cambios respecto al comportamiento anterior.
+La fase 0 conserva la simulación de la revisión 5. La correspondencia entre sus trazos, la asignación de los carretes y las galerías físicas de la 5R55E sigue **sin verificar**. La fase 5 sustituye la selección directa de relaciones por el cálculo a partir de las cargas. Las comprobaciones de esta fase permiten detectar cambios respecto al comportamiento anterior.
 
 El código editable está en [src/](src/). El archivo `index.html` de la raíz se genera para que el visor siga funcionando por sí solo, sin servidor ni conexión a una CDN.
 
@@ -46,7 +54,7 @@ El código editable está en [src/](src/). El archivo `index.html` de la raíz s
 | --- | --- |
 | Datos | [datos.js](src/datos.js) reúne referencias, dentados, parámetros, señales y trazos heredados. [fotos.js](src/fotos.js) vincula las fotos con el inventario. |
 | Modelo 3D | [modelo3d.js](src/modelo3d.js) ensambla y posiciona las piezas. Usa [geometria.js](src/geometria.js), [cuerpo-valvulas.js](src/cuerpo-valvulas.js) y las mallas generadas de [alojamientos.js](src/alojamientos.js). |
-| Cinemática | [cinematica.js](src/cinematica.js) calcula las velocidades de Willis, los ángulos, el estacionamiento y las transformaciones de los actuadores. |
+| Cinemática | [potencia.js](src/potencia.js) resuelve el convertidor y las velocidades de Willis. [cinematica.js](src/cinematica.js) integra los ángulos y posiciona los actuadores. |
 | Hidráulica | [hidraulica.js](src/hidraulica.js) conserva las órdenes, la estimación de caudal y presiones, y las fracciones de carrera de R5. |
 | Interfaz | [ui.js](src/ui.js) conecta los controles y el ciclo de animación. Usa [visor.html](src/visor.html), [estilos.css](src/estilos.css), [escena.js](src/escena.js) y [tornillos.js](src/tornillos.js). |
 | Exportación | [glb.js](src/glb.js) utiliza las mismas funciones de movimiento que el visor para generar las animaciones. |
@@ -115,7 +123,7 @@ Se tomó como referencia la **Ford Ranger 1999 4.0 L VIN X, 4×2**. Se usaron la
 | 1 manual | Avance, retención y banda de baja/reversa | 1001 |
 | 2 manual | Avance, retención y banda intermedia. Usa la relación de tercera | 1101 |
 
-Cada dígito indica la orden a un solenoide de cambio, con 1 para activado. La válvula manual distingue P, R, N y D aunque coincidan las órdenes eléctricas. El bloqueo del convertidor (TCC) se puede solicitar por separado en tercera, cuarta y quinta automáticas. La demostración representa el bloqueo completo.
+Cada dígito indica la orden a un solenoide de cambio, con 1 para activado. La válvula manual distingue P, R, N y D aunque coincidan las órdenes eléctricas. El bloqueo del convertidor (TCC) se puede solicitar por separado en tercera, cuarta y quinta automáticas. El bloqueo progresa con la carga del pistón.
 
 ### Presiones de referencia
 
@@ -160,7 +168,7 @@ El modelo reparte el caudal entre convertidor, refrigeración y engrase, llenado
 
 ## Alcance y validación pendiente
 
-Las dimensiones de catálogo y las fotografías ayudan a identificar la variante y reconstruir su geometría. Hay piezas compartidas con otras transmisiones. Las relaciones de giro se calculan a partir del dentado ilustrado. La relación nominal publicada aparece por separado. En segunda, con la turbina a 1500 rpm, la relación nominal de 1,87 da 802 rpm y el dentado ilustrado da 809 rpm.
+Las dimensiones de catálogo y las fotografías ayudan a identificar la variante y reconstruir su geometría. Hay piezas compartidas con otras transmisiones. Las relaciones de giro se calculan a partir del dentado ilustrado. El indicador de salida usa la relación calculada. En segunda, con la turbina a 1500 rpm, la relación nominal de 1,87 da 802 rpm y el dentado ilustrado da 809 rpm.
 
 La red hidráulica agrupa conductos y cámaras. Quedan fuera la geometría completa de las galerías, los mapas del módulo de control, la modulación real del TCC, la temperatura y fugas del fluido, el desgaste, la deformación y la transmisión de par bajo carga. El deslizamiento se introduce manualmente. Los tiempos de llenado son ilustrativos.
 

@@ -1,18 +1,18 @@
 import { AnimationClip, Group, Quaternion, QuaternionKeyframeTrack, VectorKeyframeTrack } from "three";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { TAU, gearKeys, mmPerUnit } from "./datos.js";
-import { actuator, orbitOf, speedsForGear } from "./cinematica.js";
+import { actuator, orbitOf } from "./cinematica.js";
 import { axisX, makeMaterial } from "./escena.js";
 import { command, oilState, spoolFraction } from "./hidraulica.js";
 import { fullOffsets, inventory } from "./modelo3d.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 
 function gearAnimation(i) {
-  let e = speedsForGear(i),
-    t = [],
+  let t = [],
     n = new Quaternion();
   const cmd = command(i);
   const pressure = oilState(cmd, 1000, 0, 0);
+  const e = pressure.tren.rpm;
   for (let s of inventory) {
     let r = spoolFraction(s, pressure);
     if (s.travel) {
@@ -30,7 +30,7 @@ function gearAnimation(i) {
       l = [],
       c = orbitOf(s);
     for (let h = 0; h <= 80; h++) {
-      let u = (h * TAU) / 40;
+      let u = (h * TAU) / (40 * pressure.engine);
       (a.push(h * 0.05),
         o.push(...n.setFromAxisAngle(axisX, e[s.rot] * u).toArray()),
         c &&

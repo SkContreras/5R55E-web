@@ -126,7 +126,7 @@ async function main() {
       for (const gear of ["1", "2", "3", "4", "5", "R", "N", "P"]) {
         qa.shift(gear);
         qa.tick(0.17);
-        const v = qa.speeds(gear);
+        const v = qa.speeds();
         if (expected[gear]) check(Math.abs(1 / v.out - expected[gear]) < 0.02, "Relación " + gear);
         else near(v.out, 0, gear);
         near(v.br, v.fc, "Salida compartida");

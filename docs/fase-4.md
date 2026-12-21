@@ -1,6 +1,6 @@
 # Fase 4 · Actuadores progresivos y traslape
 
-[Descargar el visor autónomo](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-4/fase-4.html) · [Ver tres cambios en video](5R55E-actuadores.mp4) · [Cámaras por marcha](fase-1.md#camaras) · [Grafo hidráulico](fase-2.md)
+[Descargar el visor autónomo](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-fase-5/fase-4.html) · [Ver tres cambios en video](5R55E-actuadores.mp4) · [Cámaras por marcha](fase-1.md#camaras) · [Grafo hidráulico](fase-2.md)
 
 ## Observar el cambio de tercera a cuarta
 
@@ -16,7 +16,7 @@ Abre `fase-4.html` sin conexión. El visor se detiene en D3 → D4, mientras el 
 
 ![Conjuntos giratorios en tres dimensiones](fase-4-3d.jpg)
 
-**Ver otro cambio** inicia un ejemplo desde la marcha estabilizada. Los botones de marcha toman como punto de partida las presiones actuales. Un asterisco junto a la transición indica que la orden anterior se interrumpió. **Secuencia** sube y baja por D1–D5 o C1–C4. **Circuito 3D** y **Recorridos** conservan el mismo reloj y los mandos. En Recorridos, las rutas indican la conexión solicitada y la lectura de una cámara indica su presión instantánea.
+**Ver otro cambio** inicia un ejemplo desde la marcha estabilizada. Los botones de marcha toman como punto de partida las presiones actuales. Un asterisco junto a la transición indica que la orden anterior se interrumpió. **Secuencia** sube y baja por D1–D5 o C1–C4. **Circuito 3D** y **Rutas** conservan el mismo reloj y los mandos. En Rutas, las rutas indican la conexión solicitada y la lectura de una cámara indica su presión instantánea.
 
 ## Aplicación, liberación y traslape
 

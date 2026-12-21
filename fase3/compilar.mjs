@@ -14,9 +14,15 @@ const bundle = await build({
   minify: true,
 });
 const license = await read("../node_modules/three/LICENSE");
-const css = (await read("estilos.css")) + "\n" + (await read("../fase4/estilos.css"));
+const css =
+  (await read("estilos.css")) +
+  "\n" +
+  (await read("../fase4/estilos.css")) +
+  "\n" +
+  (await read("../fase5/estilos.css"));
 const html = (await read("plantilla.html"))
   .replace("<!-- ACTUADORES -->", await read("../fase4/panel.html"))
+  .replace("<!-- TRENES -->", await read("../fase5/panel.html"))
   .replace("<!-- CSS -->", () => "<style>" + css + "</style>")
   .replace(
     "<!-- JS -->",
@@ -30,9 +36,13 @@ const html = (await read("plantilla.html"))
 const banco = html
   .replace("<body>", '<body data-inicio="actuadores">')
   .replace("5R55E · Circuito hidráulico 3D", "5R55E · Actuadores y traslape");
+const tren = html
+  .replace("<body>", '<body data-inicio="tren">')
+  .replace("5R55E · Circuito hidráulico 3D", "5R55E · Cinemática y convertidor");
 for (const [output, contenido] of [
   ["../fase-3.html", html],
   ["../fase-4.html", banco],
+  ["../fase-5.html", tren],
 ]) {
   if (process.argv.includes("--check")) {
     if (contenido !== (await read(output)))
