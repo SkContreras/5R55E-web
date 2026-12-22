@@ -5,8 +5,9 @@ import { trains } from "../src/datos.js";
 import { execFileSync } from "node:child_process";
 import { localizar } from "../od/vecinas.mjs";
 export const claves=["o","f","b"];
-export async function conjuntos(dir){
+export async function conjuntos(dir,captura){
   const inv=await inventario();
+  if(captura)captura.inv=inv;
   const datos={};
   for(const k of [...claves,"ejes"]){
     const lista=inv.filter(p=>k==="ejes"?[228,274,357,368,371,382,386].includes(+p.number):p.train?.key===k);

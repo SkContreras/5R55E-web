@@ -1,11 +1,15 @@
 import {escena} from "./escena.js";
-import {prepararBanco,banco,dt,utiles,inicial} from "./mecanica.js";
+import {prepararBanco,banco,dt} from "./mecanica.js";
 
+import {mandoInicial,desmontables} from "./friccion.js";
 const $=id=>document.getElementById(id);
 const datos=prepararBanco(JSON.parse($("modelo").textContent));
 const vista=escena(datos,$("lienzo"));
 const nombres={o:"OD",f:"Avance",b:"Baja / reversa"};
-const numero=(n,k=1)=>n.toFixed(k).replace(".",",").replace("-","−");
+const numero=(n,k=1)=>{
+  const valor=n.toFixed(k);
+  return (+valor===0?Math.abs(n).toFixed(k):valor).replace(".",",").replace("-","−");
+};
 const rpm=w=>numero(w*30/Math.PI);
 const marca=(id,valor)=>$(id).setAttribute("aria-pressed",String(valor));
 const lista=id=>[...$(id).querySelectorAll("input")];
@@ -18,8 +22,20 @@ function casilla(contenedor,texto,valor,activo){
   l.append(i," "+texto);
   $(contenedor).append(l);
 }
-for(const [k,a,b,n] of utiles)casilla("utiles",n+" · "+a+(b?"–"+b:""),k,inicial.includes(k));
-for(const {a,b,tipo,hi,lo} of datos.enlaces){
+const etiquetas={coast:"Retención",direct:"Directa",fwd:"Avance",od:"Banda OD",int:"Intermedia",low:"Baja",ofree:"Libre OD",bfree:"Libre trasera"};
+const g=datos.mandos;
+for(const k of ["SSA","SSB","SSC","SSD"])casilla("bobinas",k,k,!!mandoInicial.solenoides[k]);
+for(const i of desmontables(g)){
+  const p=g.partes.find(p=>p.id===i);
+  $("retirar").add(new Option(i+" · "+p.nombre,i));
+}
+for(const [k,p] of Object.entries(g.ruedas))casilla("invertir","Invertir "+etiquetas[k]+" · "+p.i,p.i,false);
+function mando(){
+  const solenoides={EPC:+$("epc").value,TCC:0};
+  for(const i of lista("bobinas"))solenoides[i.value]=+i.checked;
+  return {...mandoInicial,palanca:$("palanca").value,solenoides};
+}
+for(const {a,b,tipo="flancos",hi,lo} of [...datos.enlaces,...g.inspeccion.enlaces]){
   const nombre=a+"–"+b;
   const p=document.createElement("small");
   p.textContent=nombre+" · "+(tipo==="flancos"?"juego "+numero((hi-lo)*180/Math.PI,3)+"°":
@@ -31,16 +47,17 @@ function arrancar(){
   $("inicio").textContent="Iniciar";
   $("error").hidden=true;
   const modo=$("modo").value,conjunto=modo==="conjunto";
-  const fijar=lista("utiles").filter(i=>i.checked).map(i=>i.value);
+  const invertidas=lista("invertir").filter(i=>i.checked).map(i=>+i.value);
   const ausentes=lista("satelites").filter(i=>i.checked).map(i=>+i.value);
-  s=banco(datos,{modo,fijar,ausentes,par:+$("par").value,carga:+$("carga").value});
+  if(conjunto&&+$("retirar").value)ausentes.push(+$("retirar").value);
+  s=banco(datos,{modo,mando:mando(),invertidas,mu:+$("mu").value,perfiles:!!+$("perfiles").value,ausentes,par:+$("par").value,carga:+$("carga").value});
   ref={x:0,y:0,ms:0};
   tomas.clear();$("intervalos").replaceChildren();
   $("apoyo").textContent=conjunto?"Entrada por el porta OD. Carga viscosa en la flecha de salida.":
-    modo==="b"?"Porta 374 fijo. Par al solar 381.":"Solar "+(modo==="o"?271:367)+" fijo. Par a "+s.entrada+".";
-  $("red").hidden=!conjunto;
+    "Freno auxiliar de 1 N·m en "+({b:374,o:271,f:367})[modo]+". Par a "+s.entrada+".";
+  $("red").hidden=$("mediciones").hidden=!conjunto;
   $("estado").textContent=s.estrias.length+" uniones por flancos · solar doble 7D063 en tres secciones.";
-  $("aviso").textContent="Geometría estimada. Los juegos se miden sobre las mallas del banco.";
+  $("aviso").textContent=conjunto&&!s.periferia.perfiles?"Acoples originales. Los pares 263–271 y 354–274 giran sin tocar flancos.":"Geometría estimada. El banco parte con la presión estabilizada. El armado completo sigue pendiente.";
   $("ent").textContent=s.entrada;$("sal").textContent=s.salida;
   pintar();
 }
@@ -61,7 +78,9 @@ function pintar(){
   const {q,w,entrada:x,salida:y,pasos}=s;
   const v=montaje?(ruta.k??$("tren").value):$("vista").value;
   $("rotulos").hidden=v!=="tres";
-  $("interior").parentElement.hidden=v==="linea";
+  $("interior").parentElement.hidden=v==="linea"||!!g.bandas[v]||!!g.ruedas[v];
+  $("corte").textContent=g.paquetes[v]?"Ocultar tambor y cubo":"Ocultar mejillas";
+  $("pie").hidden=montaje||!!etiquetas[v];
   vista.actualizar(s,v,$("interior").checked&&v!=="linea",montaje?ruta:null,+$("cursor").value);
   if(montaje){
     const t=+$("cursor").value;
@@ -70,13 +89,13 @@ function pintar(){
     $("detalle").textContent=ruta.moviles?.[0]?.[0]==="T"?"Conformado estimado de ambos extremos a volumen constante.":
       ruta.punto&&Math.abs(t-ruta.t)<1e-8?
       "Cruce medido en X, Y, Z = ("+ruta.punto.map(n=>numero(n,3)).join(" · ")+") mm. La marca señala dónde se cruzan las superficies.":
-      "Desplazamiento respecto al asiento "+numero(Math.hypot(...d),3)+" mm · giro "+numero(d[0]*(ruta.helice??ruta.pendiente)*180/Math.PI,2)+"°";
+      "Desplazamiento respecto al asiento "+numero(Math.hypot(...d),3)+" mm · giro "+numero(d[0]*(ruta.helice??ruta.pendiente??0)*180/Math.PI,2)+"°";
     return;
   }
   $("tiempo").textContent=numero(pasos*dt*1000,2)+" ms";
   $("progreso").value=pasos;
   $("rpmE").textContent=rpm(w[x])+" rpm";$("rpmS").textContent=rpm(w[y])+" rpm";
-  $("cuenta").textContent=s.contactos.filter(f=>f.impulso>0).length;
+  $("cuenta").textContent=s.contactos.filter(f=>!f.cara&&f.impulso>0).length;
   const dx=q[x]-(ref?.x??0),dy=q[y]-(ref?.y??0);
   $("rel").textContent=dy?numero(dx/dy,4):"—";
   $("desde").textContent="· desde "+ref.ms+" ms";
@@ -85,6 +104,17 @@ function pintar(){
     const t=tomas.get(e.a);
     return e.a+"–"+e.b+" "+(t?numero(t,2)+" ms":"sin carga");
   }).join(" · ");
+  $("friccion").replaceChildren();
+  if(s.periferia)for(const e of Object.values(s.periferia.elementos)){
+    const fila=$("friccion").insertRow(),boton=document.createElement("button");
+    boton.textContent=etiquetas[e.id];
+    boton.onclick=()=>{$("vista").value=e.id;pintar();};
+    fila.insertCell().append(boton);
+    fila.className=e.estado;
+    for(const dato of [e.psi==null?"—":numero(e.psi),numero(e.holgura,3),numero(e.par,3),
+        numero(-e.neg)+" / "+numero(e.pos),rpm(e.deslizamiento),numero(e.calor,5),e.estado])
+      fila.insertCell().textContent=dato;
+  }
   $("rpm").replaceChildren();
   for(const k of Object.keys(nombres)){
     const ids=datos[k].partes.map(p=>p.id);
@@ -133,7 +163,16 @@ $("inicio").onclick=()=>{
 };
 $("paso").onclick=()=>{pausa();avanzar(1);pausa();};
 $("reiniciar").onclick=arrancar;
-$("ajustes").onchange=e=>e.target.id==="modo"?cambiarModo():arrancar();
+$("ajustes").onchange=e=>{
+  if(e.target.closest("#senales")&&s.pasos&&s.pasos<tMax){
+    try{
+      s.periferia.actualizar(mando());
+      $("aviso").textContent="Cambio de señales a los "+numero(s.pasos*dt*1000,2)+" ms. Se conservan los giros y el calor acumulado.";
+      $("error").hidden=true;
+    }catch(error){pausa();$("error").hidden=false;$("error").textContent=error.message;}
+  }else if(e.target.id==="modo")cambiarModo();
+  else arrancar();
+};
 $("vista").onchange=$("interior").onchange=pintar;
 $("centrar").onclick=vista.centrar;
 const rutas=()=>datos.rutas.filter(r=>datos[$("tren").value].partes.some(p=>p.id===parseInt(String(r.a).replace(/^\D/,""))));
@@ -180,12 +219,28 @@ $("reproducir").onclick=()=>{
   }
   animacion=requestAnimationFrame(cuadroPaso);
 };
+const {fallos,rutas:total}=g.inspeccion;
+for(const [i,r] of fallos.entries())$("obstaculo").add(new Option(r.a+" → "+r.b+" · "+(r.dx<0?"−X":"+X")+" · "+(r.estado===1?"cruce":"duda"),i));
+$("resumenMontaje").textContent=(total-fallos.length)+" de "+total+" barridos libres. Se ensayaron ambos sentidos en las parejas externas.";
+function bloqueo(){
+  const r=fallos[+$("obstaculo").value];
+  ruta={...r,k:"linea",d:[r.dx,0,0],punto:r.estado===1?r.punto:null};
+  $("titulo").textContent=r.a+" → "+r.b+" · "+(etiquetas[r.etapa]??"Pareja");
+  $("resultado").textContent=r.estado===1?"Interferencia":"Sin resolver";
+  $("resultado").style.color="var(--ambar)";
+  $("testigo").hidden=!ruta.punto;
+  $("cursor").disabled=false;
+  ir();
+}
+$("obstaculo").onchange=bloqueo;
 function analisis(){
   pararPaso();
   const plan=$("analisis").value==="secuencia";
   $("plan").hidden=!plan;
-  $("alternativas").hidden=plan;
-  if(plan)etapa();else opciones();
+  const fallos=$("analisis").value==="friccion";
+  $("alternativas").hidden=plan||fallos;
+  $("bloqueos").hidden=!fallos;
+  if(plan)etapa();else if(fallos)bloqueo();else opciones();
 }
 $("analisis").onchange=analisis;
 function ir(){

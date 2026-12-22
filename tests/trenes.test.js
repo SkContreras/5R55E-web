@@ -1,3 +1,4 @@
+import {comprobarGiro} from "../trenes/validacion.mjs";
 import {perfiles} from "./perfiles-trenes.mjs";
 import {continuidad} from "../trenes/medicion.mjs";
 import {comprobarMejillas} from "./mejillas.mjs";
@@ -5,6 +6,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {readFileSync} from "node:fs";
 import {prepararBanco,banco,dt} from "../trenes/mecanica.js";
+import {ensayo} from "../src/ordenes.js";
 import {proyectar} from "../trenes/proyeccion.js";
 
 const leer=r=>readFileSync(r,"utf8");
@@ -108,6 +110,10 @@ for(const modo of ["f","b"])test("Contacto en ambos sentidos y pérdida de trans
   for(let i=0;i<240;i++){
     s.avanzar();
     for(const f of s.contactos){
+      if(f.tipo==="freno auxiliar"){
+        assert.ok(Math.abs(f.impulso)<=dt);
+        continue;
+      }
       assert.ok(f.impulso>=0&&f.cerca&&f.punto);
       recibidos.add(f.a);
     }
@@ -129,11 +135,16 @@ test("Un solo sistema de 31 piezas con juegos, apoyos y contactos de los tres tr
   const s=banco(datos);
   assert.equal(s.ids.length,31);
   assert.equal(s.dentados.length,30);
-  assert.equal(s.estrias.length,7);
+  assert.equal(s.estrias.length,7+33);
   const apoyos=new Set(),estrias=new Set();
-  for(let i=0;i<1200;i++){
+  for(let i=0;i<2000;i++){
     s.avanzar();
     for(const f of s.contactos){
+      if(f.cara){
+        assert.ok(f.impulso>=f.min-1e-12&&f.impulso<=f.max+1e-12);
+        assert.ok(f.impulso*(s.w[f.a]-s.w[f.z])<=1e-12);
+        continue;
+      }
       assert.ok(f.impulso>=0);
       if(f.c)apoyos.add(f.c);else estrias.add(f.a);
     }
@@ -143,7 +154,14 @@ test("Un solo sistema de 31 piezas con juegos, apoyos y contactos de los tres tr
     }
   }
   assert.equal(apoyos.size,3);
-  assert.equal(estrias.size,7);
+  // Verificar cada contacto a lo largo de los ensayos completos. A los
+  // 100 ms el porta trasero puede estar todavía dentro de su juego.
+  const rear=s.estrias.find(e=>e.a===374);
+  if(!estrias.has(374)){
+    const angulo=s.q[rear.a]-s.q[rear.b];
+    assert.ok(angulo>rear.lo&&angulo<rear.hi);
+  }
+  assert.ok(estrias.size>7);
   assert.ok(s.w[228]>0&&s.energia>0&&s.trabajo>=s.energia);
   assert.ok(s.error<1e-8);
   assert.equal(s.grupo[367],s.grupo[371]);
@@ -153,21 +171,160 @@ test("Un solo sistema de 31 piezas con juegos, apoyos y contactos de los tres tr
   for(const {a,b} of s.estrias)assert.notEqual(s.grupo[a],s.grupo[b]);
   const abierto=banco(datos,{ausentes:[268,269,270]}).avanzar(s.pasos);
   assert.ok(abierto.w[267]>0);
-  assert.equal(abierto.w[266],0);
-  assert.equal(abierto.w[228],0);
+  assert.ok(abierto.periferia.elementos.ofree.par>0);
+  assert.ok(abierto.w[266]>0&&abierto.w[228]>0);
+  // 273 sigue en su sitio. Si llega a acuñar, ofrece otro camino
+  // de transmisión aunque falten todos los satélites de OD.
+  assert.notEqual(abierto.w[228],s.w[228]);
+  const aislado=banco(datos,{ausentes:[268,269,270,273]}).avanzar(s.pasos);
+  assert.equal(aislado.w[266],0);
+  assert.equal(aislado.w[228],0);
+});
+test("Tomas de las siete estrías centrales en el barrido de 200 ms",()=>{
+  const trazas=["transitorio","reversa","retencion"].map(k=>leer("docs/trenes-"+k+".csv")).join("\n");
+  for(const {a,b} of datos.enlaces.filter(e=>e.tipo==="flancos")){
+    assert.ok(trazas.includes(a+"-"+b),"Sin impulso medido en "+a+"-"+b);
+  }
 });
 test("Medición independiente de triángulos en las poses de control",()=>{
   const filas=leer("docs/trenes-giro.csv").trim().split("\n").slice(1);
-  assert.equal(filas.length,37*465+6*378+40*36);
+  assert.equal(filas.length,43*465+6*378+40*36);
+  comprobarGiro(filas,datos.mandos.ruedas);
   const tipos=new Set();
   for(const fila of filas){
-    const [,n,ms,,,tipo,impulso,cruce,d]=fila.split(",");
+    const [nombre,n,ms,a,b,tipo,impulso,cruce,d]=fila.split(",");
     assert.ok(Math.abs(+ms-n*dt*1000)<1e-10);
     assert.equal(cruce,"0");
-    if(+impulso>0){
+    if(tipo==="fricción"){
+      assert.deepEqual([a,b],["267","274"]);
+      const e=leer("docs/friccion-ensayos.csv").split("\n").find(f=>f.startsWith(nombre+","+ms+",ofree,"));
+      const campos=e.split(",");
+      // Residuo de la integración de holgura, en mm.
+      assert.ok(Math.abs(+campos[5])<=Number.EPSILON);
+      assert.ok(Math.abs(+campos[9]*dt-impulso)<1e-12);
+    }else if(+impulso>0){
       tipos.add(tipo);
       assert.ok(d!==""&&+d<=1e-4);
     }
   }
   assert.deepEqual(tipos,new Set(["diente","estría"]));
+});
+test("El proyector permite adherencia o saturación en ambos sentidos y liberación unilateral",()=>{
+  for(const [v,min,max,par] of [[3,-2,1,-2],[-3,-2,1,1],[1,-2,1,-1],[2,0,1,0],[-1,-2,0,0]]){
+    const f={b:0,n:[1],min,max,impulso:0};
+    const {x}=proyectar([f],[v]);
+    assert.equal(f.impulso,par);
+    assert.equal(x[0],v+par);
+    assert.ok(f.impulso*x[0]<=0);
+  }
+  // Un apoyo empuja un disco ya en adherencia hasta su límite.
+  const caras=[{n:[1,0],b:0,min:-1,max:1,impulso:0},{n:[-1,1],b:0,impulso:0}];
+  const {x}=proyectar(caras,[.5,-4]);
+  assert.equal(caras[0].impulso,1);
+  assert.ok(Math.abs(x[1]-x[0])<1e-10);
+});
+test("Cierre medido, pérdida de una pasta, resorte, bomba y dos acoples estimados",()=>{
+  const {paquetes,inspeccion}=datos.mandos;
+  const s=banco(datos);
+  const e=s.periferia.elementos;
+  assert.equal(inspeccion.poses,12931);
+  assert.deepEqual(inspeccion.cruces,[]);
+  assert.ok(inspeccion.fallos.some(r=>r.estado===1&&r.a===291&&r.b===317));
+  assert.equal(inspeccion.rutas,leer("docs/friccion-montaje.csv").trim().split("\n").length-1);
+  assert.ok(inspeccion.enlaces.every(r=>!r.cruce&&r.lo<0&&r.hi>0&&r.hi<2*Math.PI));
+  assert.equal(s.rotores.length,64);
+  for(const [k,n] of [["fwd",12],["direct",10],["coast",4]]){
+    assert.equal(e[k].caras.length,n);
+    assert.ok(e[k].caras.every(c=>c.r>0));
+    assert.ok(paquetes[k].juego>.018*datos.mandos.mmPerUnit);
+  }
+  assert.equal(e.fwd.holgura,0);
+  assert.ok(e.fwd.fuerza>0);
+  const roto=banco(datos,{ausentes:[331]});
+  assert.ok(roto.periferia.elementos.fwd.holgura>0);
+  assert.ok(!roto.rotores.includes(331));
+  assert.equal(roto.periferia.elementos.fwd.pos,0);
+  const menos=banco(datos,{ausentes:[336]}).periferia.elementos.fwd;
+  assert.ok(menos.fuerza>e.fwd.fuerza);
+  assert.equal(menos.resortes,e.fwd.resortes-1);
+  assert.equal(banco(datos,{perfiles:false}).estrias.length,s.estrias.length-2);
+  for(const opciones of [{mando:{...ensayo("D2"),bombaPsi:0}},{mu:0}]){
+    for(const m of Object.values(banco(datos,opciones).periferia.elementos)){
+      if(m.tipo!=="rueda"||opciones.mu===0)assert.ok(!m.pos&&!m.neg);
+    }
+  }
+});
+test("El relevo de presiones preserva el estado angular y descarga los elementos",()=>{
+  const s=banco(datos).avanzar(2),q=s.q.slice(),w=s.w.slice(),p=s.periferia;
+  const a=p.elementos.od;
+  const previo=a.psi;
+  p.actualizar(ensayo("D3"));
+  let parcial=false;
+  for(let j=0;j<2000;j++){
+    p.preparar();
+    if(a.psi<previo&&a.psi>0)parcial=true;
+  }
+  assert.ok(parcial);
+  assert.equal(a.fuerza,0);
+  assert.ok(p.elementos.int.fuerza>0);
+  assert.deepEqual(s.q,q);
+  assert.deepEqual(s.w,w);
+});
+test("Ruedas libres con holgura, sentido de acuñamiento y capacidad finita",()=>{
+  // Ensayo de componente. Un impulso de prueba sobre una inercia unitaria
+  // excita ambos sentidos. Sólo la proyección determina la reacción.
+  for(const [id,r] of Object.entries(datos.mandos.ruedas))for(const signo of [-1,1]){
+    const p=banco(datos,{invertidas:signo<0?[r.i]:[]}).periferia;
+    const e=p.elementos[id],c=e.caras[0],w=new Float64Array(400);
+    const probar=v=>{
+      p.preparar();
+      const f={n:[1],min:dt*c.min,max:dt*c.max,b:c.hueco,impulso:0,cara:c};
+      const {x,activas}=proyectar([f],[v]);
+      w[c.a]=x[0];
+      p.registrar(w,activas);
+    };
+    probar(-signo);
+    assert.equal(e.par,0);
+    assert.ok(e.holgura>0);
+    probar(-signo*(1+e.juego/(dt*e.pendiente)));
+    assert.ok(e.par*signo>0&&e.holgura===0);
+    assert.ok(e.calor>0);
+    probar(-signo*dt*e.limite/2);
+    assert.ok(e.par*signo>0&&Math.abs(w[c.a])<1e-10);
+    probar(signo);
+    assert.equal(e.par,0);
+    assert.ok(e.holgura>0);
+  }
+});
+test("El calor procede del trabajo de deslizamiento con par de entrada y baja fricción",()=>{
+  const s=banco(datos,{par:40,mu:.01});
+  for(let j=0;j<400;j++){
+    s.avanzar();
+    for(const e of Object.values(s.periferia.elementos)){
+      assert.ok(e.potencia>=-1e-7);
+      assert.ok(e.par<=e.pos+1e-9&&-e.par<=e.neg+1e-9);
+    }
+  }
+  const e=s.periferia.elementos;
+  assert.ok(e.fwd.calor>0&&e.od.calor>0);
+  const calor=Object.values(e).reduce((v,a)=>v+a.calor,0);
+  assert.ok(s.trabajo>=s.energia+calor-1e-9);
+});
+test("Las pestañas tocan su seguro y las caras contiguas se alcanzan sin atravesarse",()=>{
+  const filas=leer("docs/friccion-cierre.csv").trim().split("\n").slice(1);
+  const contactos=new Set();
+  for(const fila of filas){
+    const [k,a,b,dx,cara,cruce,d,barrido]=fila.split(",");
+    const p=datos.mandos.paquetes[k];
+    assert.equal(cruce,"0",a+"–"+b);
+    if(+cara){
+      contactos.add(a+"-"+b);
+      assert.ok(+d<1e-5,"Separación en "+a+"–"+b+" de "+d+" mm");
+      if(+a===p.plato)assert.ok(Math.abs(+dx-p.apoyo)<1e-10);
+    }else assert.equal(barrido,"libre",a+"–"+b);
+  }
+  for(const p of Object.values(datos.mandos.paquetes)){
+    const ids=[p.piston,...(p.ondulado?[334]:[]),...p.discos.map(d=>d.i),p.plato,p.plato-1];
+    for(let i=1;i<ids.length;i++)assert.ok(contactos.has(ids[i-1]+"-"+ids[i]));
+  }
 });

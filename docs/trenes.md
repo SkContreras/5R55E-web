@@ -1,8 +1,10 @@
 # 5R55E · Portas de avance y baja/reversa y conexión de los tres trenes
 
+> **Referencia histórica de la revisión a58cc04.** Los ensayos con fijaciones y las cifras de giro de esta página corresponden al [banco anterior](https://github.com/SkContreras/5R55E-web/tree/a58cc04/docs). Consulta el [informe de fricción](friccion.md) para las pruebas vigentes, las interferencias de los mandos y las nuevas tablas.
+
 **En el banco de 31 referencias hay una secuencia de montaje sin cruces detectados.** Las siete uniones desmontables toman carga al cerrarse su juego. Otras dos fronteras del inventario dividen un único solar doble. Se eliminaron los cinco puentes de la [revisión anterior](https://github.com/SkContreras/5R55E-web/blob/ddd87b4ef28f4781602739eb36fb25e484dc472f/docs/trenes.md).
 
-[Visor de giro](../trenes.html) · [Armado](../trenes.html#armado) · [73 pasos](trenes-secuencia.csv) · [Pruebas locales](trenes-montaje.csv) · [Ensayos de giro](trenes-ensayos.csv) · [Verificación 3D](trenes-giro.csv)
+[Visor de giro](../trenes.html) · [Armado](../trenes.html#armado) · [73 pasos](trenes-secuencia.csv) · [Pruebas locales](trenes-montaje.csv) · [Ensayos de giro](https://github.com/SkContreras/5R55E-web/blob/a58cc04/docs/trenes-ensayos.csv) · [Verificación 3D](https://github.com/SkContreras/5R55E-web/blob/a58cc04/docs/trenes-giro.csv)
 
 **Alcance.** Los manuales muestran los portas como conjuntos de servicio. No se ha identificado el proceso industrial de fijación de sus ejes. Las cifras geométricas y los resultados se refieren a la réplica. Los números 360 y 374 son identificadores del visor. Faltan cotas de las piezas reales, tolerancias, seguros, rodamientos de empuje y acceso de herramientas. La secuencia no autoriza fabricar, reestacar o reparar una caja. Los embragues y las bandas siguen representados por fijaciones del banco. El visor general mantiene la cinemática de la fase 5.
 
@@ -148,7 +150,7 @@ El [algoritmo de contacto](../trenes/proyeccion.js) proyecta el momento libre so
 
 ## Resultados desde reposo
 
-**Medido en el modelo.** El banco recibe +1 N·m y una carga viscosa de 0,02 N·m·s/rad, ambos **estimados**. La relación es el cociente de los desplazamientos angulares de entrada y salida entre 50 y 100 ms. Las referencias de fábrica indicadas para la comparación aparecen exclusivamente en el [programa de ensayos](../trenes/validacion.mjs). No intervienen en los cálculos del banco. El [registro de ensayos](trenes-ensayos.csv) incluye las fijaciones, los desplazamientos, la energía y el residuo de balance angular.
+**Medido en el modelo.** El banco recibe +1 N·m y una carga viscosa de 0,02 N·m·s/rad, ambos **estimados**. La relación es el cociente de los desplazamientos angulares de entrada y salida entre 50 y 100 ms. Las referencias de fábrica indicadas para la comparación aparecen exclusivamente en el [programa de ensayos](../trenes/validacion.mjs). No intervienen en los cálculos del banco. El [registro de ensayos](https://github.com/SkContreras/5R55E-web/blob/a58cc04/docs/trenes-ensayos.csv) incluye las fijaciones, los desplazamientos, la energía y el residuo de balance angular.
 
 | Montaje | Relación 50–100 ms | Referencia | Diferencia relativa en magnitud |
 |---|---:|---:|---:|
@@ -166,15 +168,15 @@ El [algoritmo de contacto](../trenes/proyeccion.js) proyecta el momento libre so
 
 | Registro | Primer impulso 374–382 | 0–50 ms | 50–100 ms | 100–150 ms | 150–200 ms |
 |---|---:|---:|---:|---:|---:|
-| [Retención y avance](trenes-retencion.csv) | 55,50 ms | 2,50035 | 2,30122 | 2,47363 | 2,47411 |
-| [Freno OD y avance](trenes-transitorio.csv) | 58,70 ms | 1,99574 | 1,65022 | 1,85523 | 1,85717 |
-| [Retención y directa](trenes-reversa.csv) | 65,90 ms | Sin salida | −3,52002 | −2,11051 | −2,11123 |
+| [Retención y avance](https://github.com/SkContreras/5R55E-web/blob/a58cc04/docs/trenes-retencion.csv) | 55,50 ms | 2,50035 | 2,30122 | 2,47363 | 2,47411 |
+| [Freno OD y avance](https://github.com/SkContreras/5R55E-web/blob/a58cc04/docs/trenes-transitorio.csv) | 58,70 ms | 1,99574 | 1,65022 | 1,85523 | 1,85717 |
+| [Retención y directa](https://github.com/SkContreras/5R55E-web/blob/a58cc04/docs/trenes-reversa.csv) | 65,90 ms | Sin salida | −3,52002 | −2,11051 | −2,11123 |
 
 **Persisten diferencias.** En el último intervalo, por ejemplo, 1,85717 sigue por debajo de 1,87. Se mantienen los perfiles, el paso de integración y las ventanas de observación. Las tres trazas ampliadas son mediciones del integrador hasta 200 ms. No certifican que se haya alcanzado el régimen estacionario.
 
 ### Verificación independiente hasta 100 ms
 
-El [inspector](../trenes/inspector.cpp) transformó las mallas con la rotación propia y la traslación orbital, sin consultar las listas de triángulos candidatos del integrador. El [registro](trenes-giro.csv) incluye 37 poses de 31 referencias, seis de 28 sin satélites OD y 40 de nueve referencias en los trenes aislados. Las 20.913 comparaciones no mostraron cruces transversales en esas posiciones. Hubo 857 pares con impulso positivo, 684 entre dientes y 173 en acoples. La separación máxima en los pares activos fue inferior a 8,09 × 10⁻¹² mm. El residuo máximo de momento fue inferior a 7,23 × 10⁻¹³ N·m.
+El [inspector](../trenes/inspector.cpp) transformó las mallas con la rotación propia y la traslación orbital, sin consultar las listas de triángulos candidatos del integrador. El [registro](https://github.com/SkContreras/5R55E-web/blob/a58cc04/docs/trenes-giro.csv) incluye 37 poses de 31 referencias, seis de 28 sin satélites OD y 40 de nueve referencias en los trenes aislados. Las 20.913 comparaciones no mostraron cruces transversales en esas posiciones. Hubo 857 pares con impulso positivo, 684 entre dientes y 173 en acoples. La separación máxima en los pares activos fue inferior a 8,09 × 10⁻¹² mm. El residuo máximo de momento fue inferior a 7,23 × 10⁻¹³ N·m.
 
 Estas últimas cifras describen la precisión del cálculo sobre las mallas. La tolerancia original de detección de cruces transversales es 0,0001 mm. La verificación independiente del giro solo cubre las poses muestreadas, mientras que la de los recorridos de armado subdivide todo el intervalo.
 

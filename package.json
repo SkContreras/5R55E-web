@@ -20,6 +20,8 @@
     "build:trenes": "node trenes/compilar.mjs",
     "medir:trenes": "node trenes/compilar.mjs --medir",
     "inspeccion:trenes": "node trenes/compilar.mjs --inspeccion",
+    "inspeccion:friccion": "node trenes/compilar.mjs --friccion",
+    "inspeccion:cierre": "node trenes/cierre.mjs",
     "test:trenes": "node trenes/compilar.mjs --check && node --test tests/trenes.test.js && node tests/visor-trenes.cjs",
     "test:portas": "node tests/portas.mjs"
   },

@@ -18,17 +18,22 @@ export function escena(datos,zona){
     luz.position.set(x,y,z);
     mundo.add(luz);
   }
-  for(const clave of ["o","f","b","ejes"]){
+  const gMandos=datos.mandos;
+  const aislado=v=>gMandos.paquetes[v]??gMandos.bandas[v]??gMandos.ruedas[v];
+  const pastas=new Set(Object.values(gMandos.paquetes).flatMap(p=>p.discos.filter(d=>d.pasta).map(d=>d.i)));
+  const global=k=>k==="ejes"||k==="mandos";
+  for(const clave of ["o","f","b","ejes","mandos"]){
     const t=datos[clave],g=grupos[clave]=new T.Group();
     mundo.add(g);
     for(const [index,{id,centro,mallas}] of t.partes.entries()){
       const p=new T.Group();
       g.add(p);
-      const porta=clave!=="ejes"&&index===1;
-      const color=clave==="ejes"?0x617784:index===0?0x4685c1:porta?0x2b9182:
+      const porta=!global(clave)&&index===1;
+      const color=clave==="mandos"?0x93acbf:clave==="ejes"?0x617784:index===0?0x4685c1:porta?0x2b9182:
         index===t.partes.length-1?0xe29a35:0xacbdcc;
-      piezas.push({id,satelite:clave!=="ejes"&&index>=2&&index<t.partes.length-1,p,base:new T.Vector3(...centro)});
-      mallas.forEach(m=>{
+      piezas.push({id,parte:t.partes[index],clave,satelite:!global(clave)&&index>=2&&index<t.partes.length-1,p,base:new T.Vector3(...centro)});
+      const superficies=id===263?[...mallas,{...gMandos.base.cuello,original:true}]:mallas;
+      superficies.forEach(m=>{
         const geo=new T.BufferGeometry();
         geo.setAttribute("position",new T.BufferAttribute(abrir(m.vertices,Float32Array),3));
         geo.setIndex(new T.BufferAttribute(abrir(m.indices,Uint16Array),1));
@@ -37,10 +42,11 @@ export function escena(datos,zona){
         const d=m.porta;
         const sub=!porta||clave==="o"?id:!d?"J"+id:({perno:"P",arandela:"A",extremo:"E"}[d.tipo]+d.sat);
         const eje=d&&t.partes.find(p=>p.id===d.sat).centro;
-        const tono=m.material==="brass"?0xbd823f:color;
+        const tono=m.estimada?0x65d1d5:m.material==="friction"||pastas.has(id)?0xc88340:
+          m.material==="brass"?0xbd823f:t.partes[index].viaje==="spring"?0x4c7893:color;
         const mat=new T.MeshStandardMaterial({color:tono,metalness:.32,roughness:.43,flatShading:true,side:T.DoubleSide});
         const mesh=new T.Mesh(geo,mat);
-        mesh.userData={sub,tono,d,eje,mm:t.mmPerUnit,ocultar:porta&&(clave==="o"?!m.od?.sat:!d)};
+        mesh.userData={sub,tono,estimada:m.estimada,original:m.original,d,eje,mm:t.mmPerUnit,ocultar:porta&&(clave==="o"?!m.od?.sat:!d)};
         p.add(mesh);
       });
     }
@@ -71,8 +77,8 @@ export function escena(datos,zona){
       render.setViewport(izq,0,ancho,h);
       render.setScissor(izq,0,ancho,h);
       for(const [nombre,g] of Object.entries(grupos)){
-        g.visible=k==="linea"||k===nombre;
-        g.position.x=k==="linea"&&nombre!=="ejes"?datos[nombre].x:0;
+        g.visible=k==="linea"||k===nombre||!!aislado(k);
+        g.position.x=(k==="linea"||aislado(k))&&!global(nombre)?datos[nombre].x:0;
       }
       // Proyectar la caja de los dos extremos sobre los ejes actuales
       // de la cámara. También cuenta el largo axial de una entrada de perno.
@@ -80,7 +86,7 @@ export function escena(datos,zona){
       const dim=encuadre.getSize(new T.Vector3()),e=cam.matrixWorld.elements;
       const tam=i=>dim.x*Math.abs(e[i])+dim.y*Math.abs(e[i+1])+dim.z*Math.abs(e[i+2]);
       const diam=k==="o"?194:k==="b"&&!interior?162:124;
-      const escala=ruta?1.08*Math.max(tam(4)/h,tam(0)/ancho):
+      const escala=ruta||aislado(k)?1.08*Math.max(tam(4)/h,tam(0)/ancho):
         k==="linea"?Math.max(304/h,640/ancho):diam/Math.min(ancho,h);
       cam.left=-(cam.right=ancho*escala/2);
       cam.bottom=-(cam.top=h*escala/2);
@@ -93,7 +99,8 @@ export function escena(datos,zona){
       // Mostrar las cabezas por el lado de inserción y la brida de baja por delante.
       const lado=vista==="b"&&!ruta.moviles?.some(id=>String(id).startsWith("V"))?-1:1;
       cam.position.set(lado*345,125,380);
-    }else if(ruta||vista==="linea")cam.position.set(-220,170,425);
+    }else if(aislado(vista))cam.position.set(-200,190,390);
+    else if(ruta||vista==="linea")cam.position.set(-220,170,425);
     else cam.position.set(-470,84,105);
     cam.zoom=1;
     controles.target.copy(encuadre.getCenter(new T.Vector3()));
@@ -105,23 +112,49 @@ export function escena(datos,zona){
     const moviles=r?.moviles??[r?.a],fijas=r?.fijas??[r?.b];
     const d=new T.Vector3(...(r?.desde??r?.d??[])).lerp(new T.Vector3(...(r?.hasta??[])),f);
     const giro=d.x*(r?.helice??r?.pendiente??0);
-    for(const {id,p,base,satelite} of piezas){
+    const detalle=aislado(vista);
+    for(const {id,p,base,satelite,parte} of piezas){
       const orb=s.orbita[id],mueve=moviles.includes(id),gira=mueve||r?.solidarias?.includes(id);
-      p.visible=!r&&s.ids.includes(id);
+      const mando=s.periferia?.poses[id];
+      p.visible=!r&&(s.ids.includes(id)||!!mando);
+      if(!r&&detalle){
+        const involucrada=parte.role===vista||[detalle.a,detalle.b,detalle.tambor,detalle.cubo].includes(id)||
+          (detalle.discos&&id>=detalle.plato-1&&id<=detalle.piston+2);
+        p.visible&&=involucrada&&!(detalle.discos&&interior&&[detalle.tambor,detalle.cubo].includes(id));
+      }
+      p.scale.set(1,1,1);
       p.position.copy(base);
       if(!r&&orb)p.position.applyAxisAngle(x,s.q[orb]);
       if(gira)p.position.applyAxisAngle(x,giro);
       if(mueve)p.position.add(d);
       p.rotation.x=r?(gira?giro:0):s.q[id]||0;
+      if(!r&&mando){
+        const mm=gMandos.mmPerUnit,u=mando.x;
+        p.position.x+=mando.dx;
+        p.rotation.x=s.q[mando.giro]||0;
+        if(base.y||base.z)p.position.applyAxisAngle(x,p.rotation.x);
+        switch(parte.viaje){
+          case "spring":p.scale.x=1-2*mando.dx/(.072*mm);break;
+          case "band":p.scale.y=p.scale.z=mando.esc;break;
+          case "side":p.position.z-=.061*mm*u;break;
+          case "sideSpring":p.position.z-=.0305*mm*u;p.scale.z=1-.061/.259*u;break;
+          case "lever":p.rotation.x=-.083*u;break;
+          case "strut":p.position.z-=.011*mm*u;break;
+          case "rear":p.position.y+=.021*mm*u;break;
+        }
+      }
+      if(!r&&!p.visible)continue;
       for(const m of p.children){
         const {sub,tono,ocultar,d:parte,eje,mm}=m.userData;
         m.position.set(0,0,0);
         m.scale.set(1,1,1);
         if(!r){
-          m.visible=!(interior&&ocultar);
+          const reconstruido=s.periferia?.perfiles??true;
+          m.visible=!(interior&&ocultar)&&!(m.userData.estimada&&!reconstruido)&&!(m.userData.original&&reconstruido);
           m.material.color.setHex(tono);
           continue;
         }
+        if(m.userData.original){m.visible=false;continue;}
         const perno=parte?.tipo==="perno",v=perno&&"V"+parte.sat;
         const recto=v&&(moviles.includes(v)||fijas.includes(v));
         const formar=parte&&moviles.includes("T"+parte.sat);
@@ -145,14 +178,14 @@ export function escena(datos,zona){
     }
   }
   function actualizar(s,v,corte,r=null,fraccion=1){
-    const cambio=!estado||vista!==v||ruta!==r;
+    const cambio=!estado||vista!==v||ruta!==r||interior!==corte;
     estado=s;vista=v;interior=corte;ruta=r;t=fraccion;
     if(cambio){
       encuadre.makeEmpty();
-      if(r){
+      if(r||aislado(v)){
         for(const [k,g] of Object.entries(grupos)){
-          g.visible=v==="linea"||k===v;
-          g.position.x=v==="linea"&&k!=="ejes"?datos[k].x:0;
+          g.visible=v==="linea"||k===v||!!aislado(v);
+          g.position.x=(v==="linea"||aislado(v))&&!global(k)?datos[k].x:0;
         }
         for(const extremo of [0,1]){
           colocar(s,r,extremo);
@@ -166,11 +199,11 @@ export function escena(datos,zona){
     if(r){
       if(r.punto&&Math.abs(t-r.t)<1e-8){
         const m=marca(0,0xff355d,2.1);
-        grupos[vista].add(m);m.position.set(...r.punto);m.position.x-=datos[vista].x;
+        (vista==="linea"?grupos.mandos:grupos[vista]).add(m);m.position.set(...r.punto);m.position.x-=datos[vista]?.x??0;
       }
     }else{
       let i=0;
-      for(const f of s.contactos)if(f.punto&&f.impulso>0){
+      for(const f of s.contactos)if(!aislado(v)&&f.punto&&f.impulso>0){
         const k=f.c===267?"o":f.c===360?"f":"b";
         const m=marca(i++,0x87ff70,k==="o"?2.1:1.45);
         grupos[k].add(m);

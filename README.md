@@ -2,13 +2,13 @@
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
-## Fase 6 · Portas 360 y 374 y conexión de los tres trenes
+## Fase 6 · Embragues, bandas y ruedas libres
 
-[Descargar el banco 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-portas/trenes.html) · [Fotos, manuales y resultados](docs/trenes.md) · [Secuencia](docs/trenes-secuencia.csv) · [Contrapruebas](docs/trenes-montaje.csv) · [Contactos](docs/trenes-giro.csv) · [Ensayos](docs/trenes-ensayos.csv)
+[Descargar el banco 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-friccion/trenes.html) · [Informe de fricción](docs/friccion.md) · [Armado](docs/friccion-montaje.csv) · [Cierre](docs/friccion-cierre.csv) · [Par y deslizamiento](docs/friccion-ensayos.csv) · [Relaciones](docs/trenes-ensayos.csv)
 
-En [Armado](trenes.html#armado) puedes seguir los 73 pasos del montaje de banco, desde los satélites y las arandelas hasta la inserción de los trenes. Los 1.118 barridos de esa ruta quedaron libres de cruces. En **Pruebas de interferencia** se conservan los intentos fallidos, incluida la extracción de los pernos tras formar sus topes.
+En [Giro por contacto](trenes.html) cada disco gira por separado. La presión, las holguras y la fricción determinan cuánto par pueden transmitir los tres paquetes y las tres bandas. Las dos ruedas libres reaccionan al movimiento relativo de sus pistas. Se pueden cambiar las señales durante el giro, retirar piezas, invertir ruedas y comparar dos acoples estimados con las mallas originales.
 
-En [Giro por contacto](trenes.html) las siete uniones desmontables toman carga al cerrarse el juego. Los dos solares son extremos de una sola pieza 7D063. El ensayo mantiene las fijaciones externas que sustituyen a bandas y embragues. El método de fabricación de los portas y tres perfiles de acople siguen estimados. Las relaciones calculadas difieren de las nominales. El visor de 410 referencias incorpora la geometría revisada y conserva la simulación general de fase 5.
+**El armado completo sigue pendiente.** En [Armado](trenes.html#armado) elige *Cruces de los actuadores* para localizar las interferencias de inserción. Las 73 etapas anteriores cubren el subconjunto de los tres trenes. El [informe de portas y planetarios](docs/trenes.md) identifica sus hipótesis y conserva la verificación previa. El visor general de 410 referencias conserva la simulación de la fase 5.
 
 ## Fase 6 · Banco de sobremarcha OD
 

@@ -7,18 +7,24 @@
 <!-- ESTILOS -->
 </head>
 <body>
-<header><div><strong>5R55E</strong> <span>Banco de planetarios</span></div>
+<header><div><strong>5R55E</strong> <span>Banco de transmisión</span></div>
 <nav><button id="giro" aria-pressed="true">Giro por contacto</button><button id="armado">Armado</button></nav>
-<a href="docs/trenes.md">Informe</a></header>
+<a href="docs/friccion.md">Informe</a></header>
 <main>
 <section class="banco">
   <div class="barra">
     <div class="grupo" id="vistas">
       <select id="vista" aria-label="Encuadre">
-        <option value="tres">Tres vistas</option><option value="linea">En posición axial</option>
+        <option value="tres">Tres vistas</option><option value="linea">Conjunto con actuadores</option>
         <option value="o">Sobremarcha</option><option value="f">Avance</option><option value="b">Baja / reversa</option>
+        <optgroup label="Elementos de fricción">
+          <option value="coast">Embrague de retención</option><option value="direct">Embrague directo</option>
+          <option value="fwd">Embrague de avance</option><option value="od">Banda OD</option>
+          <option value="int">Banda intermedia</option><option value="low">Banda de baja</option>
+          <option value="ofree">Rueda libre OD</option><option value="bfree">Rueda libre trasera</option>
+        </optgroup>
       </select>
-      <label><input id="interior" type="checkbox" checked> Ocultar mejillas</label>
+      <label><input id="interior" type="checkbox" checked> <span id="corte">Ocultar mejillas</span></label>
     </div>
     <strong id="titulo" hidden></strong>
     <button id="centrar">Centrar</button>
@@ -33,6 +39,11 @@
     <progress id="progreso" max="4000" value="0"></progress>
     <div class="resumen"><div>Entrada <b id="ent"></b><output id="rpmE"></output></div><div>Salida <b id="sal"></b><output id="rpmS"></output></div><div>Flancos activos<output id="cuenta"></output></div><div>Relación Δθ <b id="desde"></b><output id="rel"></output></div></div>
     <table><thead><tr><th>Tren · rpm</th><th>Solar</th><th>Porta</th><th>Corona</th><th>Satélite 1</th></tr></thead><tbody id="rpm"></tbody></table>
+    <div id="mediciones">
+      <h2>Transmisión de par</h2>
+      <div class="scroll"><table><thead><tr><th>Elemento</th><th>Piloto<br>psi</th><th>Juego<br>mm</th><th>Par<br>N·m</th><th>Límites − / +<br>N·m</th><th>Δ máx.<br>rpm</th><th>Calor<br>J</th><th>Estado</th></tr></thead><tbody id="friccion"></tbody></table></div>
+      <p>El piloto indica la presión neta de las cámaras. Selecciona un elemento para ver sus piezas.</p>
+    </div>
     <details><summary>Intervalos de 50 ms y primer contacto de las estrías</summary>
       <table><thead><tr><th>Tiempo · ms</th><th>Entrada · rad</th><th>Salida · rad</th><th>Relación</th></tr></thead><tbody id="intervalos"></tbody></table>
       <p id="tomas"></p>
@@ -50,22 +61,44 @@
   <label class="titulo" for="modo">Montaje de ensayo</label>
   <select id="modo"><option value="conjunto">Tres trenes conectados</option><option value="f">Avance aislado</option><option value="b">Baja / reversa aislado</option><option value="o">Sobremarcha aislada</option></select>
   <div class="dos">
-    <label>Par · N·m<select id="par"><option value="-1">−1</option><option>0</option><option selected>1</option></select></label>
+    <label>Par · N·m<select id="par"><option value="-1">−1</option><option>0</option><option selected>1</option><option>10</option><option>40</option></select></label>
     <label>Carga · N·m·s/rad<select id="carga"><option value="0">0</option><option value=".02" selected>0,02</option><option value=".05">0,05</option></select></label>
   </div>
   <p id="apoyo"></p>
   <div id="red">
+    <div id="senales">
+      <h2>Presión y mando</h2>
+      <div class="dos">
+        <label>Palanca<select id="palanca"><option>P</option><option>R</option><option>N</option><option selected>D</option><option>M2</option><option>M1</option></select></label>
+        <label>EPC<select id="epc"><option value="0">0</option><option value=".22">0,22</option><option value=".32" selected>0,32</option><option value=".52">0,52</option><option>1</option></select></label>
+      </div>
+      <div id="bobinas"></div>
+      <p>Las señales cambian durante el giro. El relevo estimado dura 100 ms. La relación se mide en los ejes.</p>
+    </div>
+    <div class="dos">
+      <label>Fricción μ<select id="mu"><option value="0">0</option><option value=".01">0,01</option><option value=".1" selected>0,10</option><option value=".15">0,15</option></select></label>
+      <label>Acoples<select id="perfiles"><option value="1">Estimados</option><option value="0">Originales</option></select></label>
+    </div>
+    <details><summary>Fallas mecánicas</summary>
+      <label>Retirar pieza<select id="retirar"><option value="0">Ninguna</option></select></label>
+      <div id="invertir"></div>
+    </details>
     <h2>Uniones entre piezas</h2>
     <p id="estado"></p>
-    <details><summary>Revisar las 9 uniones</summary><div id="uniones"></div></details>
-    <h2>Fijaciones del banco</h2><div id="utiles"></div>
+    <details><summary>Inspeccionar los flancos</summary><div id="uniones"></div></details>
+    <p id="alerta">Armado pendiente. Consulta los cruces de los paquetes en Armado.</p>
   </div>
   <details><summary>Retirar satélites</summary><div id="satelites"></div></details>
-  <p class="nota">Cambiar el montaje reinicia el ensayo. Par, carga y apoyos son estimados. Las fijaciones sustituyen temporalmente a las bandas y embragues.</p>
+  <p class="nota">Cambiar las piezas, la fricción o la carga reinicia el ensayo. El par entra por el porta. Las fuerzas y las capacidades son estimaciones.</p>
 </aside>
 <aside id="revision" hidden>
   <h2>Inspección de armado</h2>
-  <label>Vista<select id="analisis"><option value="secuencia">Secuencia de montaje</option><option value="diagnostico">Pruebas de interferencia</option></select></label>
+  <label>Vista<select id="analisis"><option value="secuencia">Secuencia de montaje</option><option value="diagnostico">Pruebas de interferencia</option><option value="friccion">Cruces de los actuadores</option></select></label>
+  <div id="bloqueos" hidden>
+    <label>Movimiento<select id="obstaculo"></select></label>
+    <p id="resumenMontaje"></p>
+    <a href="docs/friccion-montaje.csv">Consultar todos los recorridos</a>
+  </div>
   <div id="plan">
     <label>Paso<select id="etapa"></select></label>
     <div class="grupo"><button id="anterior" aria-label="Paso anterior">←</button><button class="primario" id="reproducir">Reproducir</button><button id="siguiente" aria-label="Paso siguiente">→</button></div>
