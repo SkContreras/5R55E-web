@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { caraOD, ejeOD } from "../src/porta-od.js";
 import { abrir } from "../od/superficies.js";
 
 export function inspector(dir,datos) {
@@ -20,17 +21,22 @@ export function inspector(dir,datos) {
       });
       agregar(id,piezas);
       if(id===360||id===374){
-        // Constructor original. Siete submallas por eje (vástago, dos
-        // arandelas y cuatro detalles de los extremos). Sin rectificado.
-        const n=partes.length-3, inicio=piezas.length-7*n;
-        agregar("J"+id,piezas.slice(0,inicio));
-        for(let i=0;i<n;i++){
-          const indice=inicio+7*i;
-          const p=partes[i+2].id;
-          if(mallas[indice].material!=="steel"||mallas[indice+1].material!=="brass")
-            throw Error("Cambió el despiece de "+id);
-          agregar("P"+p,[piezas[indice]]);
-          agregar("A"+p,[piezas[indice+1],piezas[indice+4]]);
+        agregar("J"+id,piezas.filter((_,i)=>!mallas[i].porta));
+        for(const {id:p} of partes.slice(2,-1)){
+          const de=tipo=>piezas.filter((_,i)=>mallas[i].porta?.sat===p&&mallas[i].porta.tipo===tipo);
+          const v=de("perno"),a=de("arandela"),e=de("extremo");
+          if(v.length!==1||a.length!==2||e.length!==2)throw Error("Despiece incompleto "+p);
+          agregar("P"+p,v);agregar("A"+p,a);agregar("E"+p,e);
+          // V es el perno recto completo. T envuelve ambos extremos
+          // durante todo el conformado, con máximo radio y largo inicial.
+          const cara=Math.fround(caraOD)*mmPerUnit, largo=ejeOD.largo*mmPerUnit/2;
+          const eje=v[0].map((d,k)=>k%3?d:x+(d-x)*largo/cara);
+          const tapas=e.map(t=>{
+            let h=0;
+            for(let j=0;j<t.length;j+=3)h=Math.max(h,Math.abs(t[j]-x)-cara);
+            return t.map((d,k)=>k%3?d:x+Math.sign(d-x)*(cara+(Math.abs(d-x)-cara)*(largo-cara)/h));
+          });
+          agregar("V"+p,[eje]);agregar("T"+p,tapas);
         }
       }
     }
@@ -42,7 +48,7 @@ export function inspector(dir,datos) {
     if(res.length!==filas.length)throw Error("Informe incompleto");
     return res.map(l=>l.split(" "));
   };
-  return {consultar,grupos};
+  return {consultar,grupos,datos};
 }
 
 // Un intervalo axial o radial sin material impide todo contacto incluso
@@ -63,9 +69,38 @@ function cotas(m) {
   }
   return {x0,x1,r0,r1};
 }
-export function uniones({consultar,grupos}){
+// 7D063 es una sola pieza con tres zonas de inventario. Reconstruir
+// únicamente secciones explícitas del mismo sólido de revolución. Dos
+// caras apoyadas de piezas diferentes jamás autorizan esta continuidad.
+export function continuidad(datos,a,b){
+  function cara(id,signo){
+    const t=Object.values(datos).find(t=>t.partes.some(p=>p.id===id));
+    const p=t.partes.find(p=>p.id===id);
+    const m=p.mallas.find(m=>m.cuerpo);
+    if(!m)return null;
+    const v=abrir(m.vertices,Float32Array);
+    let x=-Infinity;
+    for(let i=0;i<v.length;i+=3)x=Math.max(x,signo*v[i]);
+    const puntos=new Set();
+    // Comparar los contornos en el marco del banco, incluidos los
+    // desplazamientos radiales. La igualdad de perfiles locales no basta.
+    const mm=n=>(Math.abs(n)<Number.EPSILON?0:n)*t.mmPerUnit;
+    for(let i=0;i<v.length;i+=3)if(signo*v[i]===x)
+      puntos.add([mm(v[i+1])+p.centro[1],mm(v[i+2])+p.centro[2]].join());
+    const origen=(t===datos.ejes?0:t.x)+p.centro[0];
+    return {id:m.cuerpo,x:signo*x*t.mmPerUnit+origen,puntos};
+  }
+  const signo=a<b?1:-1,A=cara(a,signo),B=cara(b,-signo);
+  if(!A||!B||A.id!==B.id)return null;
+  if(Math.abs(A.x-B.x)>1e-5||A.puntos.size<6||A.puntos.size!==B.puntos.size||
+    ![...A.puntos].every(p=>B.puntos.has(p)))throw Error("Partición discontinua en "+a+" / "+b);
+  return {cuerpo:A.id,nodos:A.puntos.size,error_mm:Math.abs(A.x-B.x)};
+}
+export function uniones({consultar,grupos,datos}){
   const enlaces=[[266,274],[357,359],[360,228],[228,386],[386,373],[374,382],[367,371],[381,371],[368,371]];
   return enlaces.map(([a,b])=>{
+    const material=continuidad(datos,a,b);
+    if(material)return {a,b,tipo:"sección",...material};
     const ma=grupos[a].map(cotas),mb=grupos[b].map(cotas);
     let barrera=-Infinity;
     for(const u of ma)for(const v of mb)
@@ -96,6 +131,8 @@ export function montaje({consultar},datos){
       agregar("radial con perno",p.id,c.id,salida);
       agregar("arandelas","A"+p.id,"J"+c.id,salida);
       agregar("perno en asiento","P"+p.id,"J"+c.id,cero);
+      for(const signo of [-1,1])
+        agregar("extracción con topes","E"+p.id,"J"+c.id,[signo*ejeOD.espesor*t.mmPerUnit,0,0]);
       agregar("perno en casquillo","P"+p.id,p.id,[viaje,0,0]);
     }
     for(const g of [s,r])for(const signo of [1,-1]){

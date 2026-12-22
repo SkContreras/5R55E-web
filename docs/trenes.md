@@ -1,18 +1,44 @@
-# 5R55E · Sobremarcha, avance y baja/reversa
+# 5R55E · Portas de avance y baja/reversa y conexión de los tres trenes
 
-**El giro se transmite por los flancos en los tres trenes asentados. El armado de avance y baja/reversa sigue bloqueado.** Al dejar únicamente los enlaces demostrados por la geometría entre los trenes, la corona 266 gira y la flecha 274 queda quieta. Para estudiar la transmisión completa se pueden instalar cinco puentes rígidos ideales. La salida del ensayo conectado depende de esas hipótesis.
+**En el banco de 31 referencias hay una secuencia de montaje sin cruces detectados.** Las siete uniones desmontables toman carga al cerrarse su juego. Otras dos fronteras del inventario dividen un único solar doble. Se eliminaron los cinco puentes de la [revisión anterior](https://github.com/SkContreras/5R55E-web/blob/ddd87b4ef28f4781602739eb36fb25e484dc472f/docs/trenes.md).
 
-[Abrir el banco](../trenes.html) · [Inspeccionar el armado](../trenes.html#armado) · [Ensayos](trenes-ensayos.csv) · [Contactos](trenes-giro.csv) · [Barridos](trenes-montaje.csv)
+[Visor de giro](../trenes.html) · [Armado](../trenes.html#armado) · [73 pasos](trenes-secuencia.csv) · [Pruebas locales](trenes-montaje.csv) · [Ensayos de giro](trenes-ensayos.csv) · [Verificación 3D](trenes-giro.csv)
 
-## Cómo repetir la prueba
+**Alcance.** Los manuales muestran los portas como conjuntos de servicio. No se ha identificado el proceso industrial de fijación de sus ejes. Las cifras geométricas y los resultados se refieren a la réplica. Los números 360 y 374 son identificadores del visor. Faltan cotas de las piezas reales, tolerancias, seguros, rodamientos de empuje y acceso de herramientas. La secuencia no autoriza fabricar, reestacar o reparar una caja. Los embragues y las bandas siguen representados por fijaciones del banco. El visor general mantiene la cinemática de la fase 5.
 
-1. Abre el archivo descargado `trenes.html`. En **Giro por contacto** elige **Avance aislado** o **Baja / reversa aislado**. Inicia el ensayo y observa en verde los flancos que toman carga. Puedes avanzar de 0,05 ms en 0,05 ms o cambiar los pasos por cuadro. Cada punto corresponde a un par de piezas con impulso positivo.
-2. En **Tres trenes conectados** la configuración inicial frena el solar OD, acopla el cubo de avance y frena el tambor trasero. Abre **Revisar las 9 uniones**. Los cinco puentes estimados están activados. Pulsa **Solo medidas** y repite. También puedes quitar cada puente por separado.
-3. Usa **Retirar satélites** para sacar uno o varios del cálculo y de la vista. Quitar todos los de un tren aislado interrumpe el arrastre. Al quitar uno cambian la inercia y los contactos disponibles. Un tren todavía puede transmitir por los restantes.
-4. **Tres vistas** encuadra cada tren por separado. **En posición axial** conserva las distancias originales, incluye los siete elementos de conexión y muestra los portas completos. Ocultar las mejillas solo afecta a la vista. Arrastra para girar y usa la rueda para ampliar.
-5. En **Armado** elige el tren, la maniobra y la pareja de piezas. **Ir al cruce** muestra un testigo rojo. El control recorre la trayectoria incluso si está rechazada, para que se pueda examinar dónde falla.
+## Cómo comprobarlo
 
-El banco es independiente del selector, de la animación de marchas y del exportador del visor general. El par se aplica en el extremo de entrada del banco. Las fijaciones de prueba se instalan en reposo. El modelo de fricción, las ruedas libres, el convertidor y la hidráulica del vehículo quedan fuera de este ensayo. No se han cambiado centros, fases, dientes, biseles, espesores ni diámetros.
+1. Abre el HTML descargado. En **Armado → Secuencia de montaje**, elige el paso 19 o el 49 para observar un perno recto. Usa **Reproducir** o mueve el cursor. En 25 y 55 se forman los topes. En 63 el tambor gira solidario con el porta mientras este entra en la corona.
+2. En **Pruebas de interferencia** elige *Extracción con topes* y pulsa **Ir al cruce**. El punto rojo sitúa una intersección medida. Estos ensayos incluyen maniobras deliberadamente rechazadas.
+3. En **Giro por contacto**, pulsa **Iniciar**. Abre **Revisar las 9 uniones** y el registro de intervalos de 50 ms. Cada punto verde indica carga entre dientes. El ensayo inicial frena el solar OD y el tambor trasero y acopla el cubo de avance con la flecha central.
+4. En **Retirar satélites** quita 268, 269 y 270. El par que acelera el porta 267 deja de llegar a la salida. Al quitar solo uno se mantienen rutas por los demás.
+
+| Paso 19 · Entrada del perno del satélite 361 | Paso 63 · Introducción del porta 374 en la corona y el tambor |
+|---|---|
+| [![Perno recto de avance](porta-360.png)](porta-360.png) | [![Porta de baja y tambor alineados](porta-374.png)](porta-374.png) |
+
+## Evidencia de montaje
+
+**De manual.** Las páginas corresponden a la numeración impresa de *ATSG Service Information 5R55E*. Ford publica la otra referencia como artículo web sin paginación.
+
+| Fuente y ubicación | Qué respalda |
+|---|---|
+| [ATSG p. 11][a11], elementos 69–76 y 79–84 | Portas de seis satélites 7A398 y 7D006, cubo 7B067 y corona 7D392 de 72 dientes exteriores y 57 interiores. Un solar 7D063 con camisa 7D064 y dos seguros E860121-S. Corona 7A153 con cubo 7D164 y tambor 7C498. |
+| [ATSG p. 49][a49], desmontaje | Se extraen por separado el conjunto de avance, la camisa con el solar y el porta de baja. Se distinguen el seguro del conjunto trasero, los extremos de los ejes y los rodamientos de empuje 8 y 9. |
+| [ATSG pp. 75][a75], [76][a76] y [77][a77], conjunto de avance | Cubo en corona, rodamiento 7, porta en corona y montaje del solar en la camisa entre dos seguros. Distinguir el seguro de la camisa de la retención de los pernos. |
+| [ATSG p. 78][a78], vista de OD | Flecha 7A658 y corona 7653 separables, con seguro W702037-S. |
+| [ATSG pp. 84][a84] y [85][a85], cubo de salida | El cubo 7D164 entra en la corona 7A153. El seguro E860122-S proporciona retención axial. |
+| [ATSG pp. 93][a93] y [94][a94], armado en caja | Orden relativo del tambor, corona con cubo, porta trasero con rodamientos y seguro, y conjunto de avance. |
+| [Ford Ranger 2001 4.0 VIN E][ford], *Front Planetary Gears*, desmontaje 1–2 | Inspección del estacado, ajuste del eje y giro libre, sin volver a estacar. La sección identifica al conjunto delantero de sobremarcha. No especifica el proceso de fábrica de 360 ni 374. |
+
+**Estimado a partir de fotografías públicas.** Las vistas de Maktrans permiten comparar formas y piezas separables. Las referencias abarcan varias variantes. No identifican la unidad del vehículo ni proporcionan una escala de medición fiable.
+
+| Conjunto de catálogo | Fotografías consultadas | Observación |
+|---|---|---|
+| [Avance][f] | [Cara estriada][f0] · [Cara abierta][f1] · [Corona][f2] | Seis posiciones alrededor del cubo y aberturas entre apoyos. Corona y porta separables. |
+| [Baja/reversa][b] | [Conjunto separado][b0] · [Cara con almenas][b1] · [Perfil][b2] | Brida exterior almenada, seis extremos visibles y cubo estriado en la corona. |
+| [Camisa y solar][s] | [Interior][s0] · [Exterior][s1] · [Perfil][s2] · [Solar doble suelto][doble] | Dos dentados de 27 en un mismo cuerpo. El dentado oculto del cuello queda sin caracterizar. |
+| [Sobremarcha][o] | [Conjunto][o0] · [Separado][o1] · [Perfil][o2] | La flecha y la corona forman un subconjunto de servicio. Las fotos no permiten contar sus lengüetas internas. |
 
 ## Geometría y procedencia
 
@@ -25,8 +51,6 @@ El banco es independiente del selector, de la animación de marchas y del export
 
 **Medido en el modelo.** Los números son los del inventario de 410 piezas. El [extractor](../od/extraer.mjs) usa los triángulos del [constructor del visor](../src/modelo3d.js). El [analizador](../od/flancos.cpp) cuenta las puntas en la cara extrema. Los mapas de [OD](../od/mapa.json), [avance](../trenes/f.json) y [baja](../trenes/b.json) conservan la huella de cada grupo. La [inspección](../trenes/inspeccion.json) conserva además su posición axial y el signo de las hélices.
 
-**De manual.** El visor asocia los conjuntos al [despiece ATSG, p. 11](https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=11) y la sobremarcha al [conjunto ATSG, p. 78](https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=78). Véanse la [verificación previa de la tabla de aplicación](fase-1.md) y el [análisis del porta 267](od.md). La identificación de componentes no aporta tolerancias de fabricación ni demuestra las interfaces de arrastre de la réplica.
-
 **Estimado a partir del catálogo.** Las [referencias fotográficas](../README.md#referencias-de-montaje-y-aspecto) de Maktrans para avance, solar común y baja/reversa muestran seis satélites, satélites de 15 dientes, dos solares de 27 y corona trasera de 57. El constructor usa 24,40 mm como diámetro de referencia del satélite y deduce el módulo. La corona de avance conserva el dentado de la revisión anterior. Ninguna dimensión de este informe se midió en una caja física.
 
 **Estimado.** En avance y baja/reversa el [constructor](../src/datos.js) define módulo transversal 24,40/17 = 1,435294 mm, paso circular 4,509109 mm y radio orbital 30,141176 mm. La [evolvente aproximada](../src/perfil.js) tiene ángulo de presión de 20°, corrección de perfil nula, raíz simplificada y holgura visual. La pendiente helicoidal del satélite es +0,22 en avance y −0,22 en baja. La corona tiene la misma mano y el solar la opuesta. Las comprobaciones nominales dan 57 = 27 + 2 × 15 y (57 + 27)/6 = 14. La compatibilidad de fase permite repartir seis satélites a 60°. La aproximación de la raíz impide certificar el socavado o la resistencia de fabricación.
@@ -38,89 +62,166 @@ El banco es independiente del selector, de la animación de marchas y del export
 | Avance | 1,13795° a 1,17764° | 0,89404° a 0,93403° |
 | Baja / reversa | 1,15368° a 1,18063° | 1,05672° a 1,06207° |
 
-## Por qué no se puede aprobar el armado
+## Despiece de 360 y 374
 
-En posición final, las 36 parejas de referencias de cada tren nuevo están libres de cruces transversales entre piezas distintas. El [análisis topológico](../od/armado.cpp) encuentra en cada porta un ciclo de material enlazado con un aro interior de cada uno de sus seis satélites. Los doce quedan cautivos si se trata el porta con pernos como un solo sólido. Separar las submallas del porta revela interferencias internas que aquella comparación entre referencias omite.
+**Estimado.** En cada porta se distinguen una jaula de dos mejillas con seis nervios, seis satélites con casquillo, doce arandelas y seis pernos. Cada perno conserva su propio material en los dos topes. Las subpiezas de fabricación conservan el número del conjunto de servicio. No hay evidencia para separar las mejillas mediante tornillos. La retención mediante dos extremos conformados es una hipótesis de trabajo.
 
-**Medido en el modelo.** En las 232 comprobaciones locales de [montaje](trenes-montaje.csv) hay 132 recorridos libres y 100 cruces. La tabla agrega los dos trenes. Las filas son comparaciones por pareja, no pasos de una secuencia aprobada.
+| Geometría estimada | Procedencia en el modelo |
+|---|---|
+| Perno de radio 0,055 y longitud 0,54. Taladro de radio 0,059. Mejillas de espesor 0,056 en ±0,232. | [Constructor](../src/modelo3d.js) y [tratamiento del bisel](../src/porta-od.js). Se retiró el material que el bisel añadía dentro del diámetro nominal de los taladros. |
+| Topes de radio 0,063. Arandelas de radio exterior 0,080, espesor 0,016 y centros en ±0,194. | [Pernos y arandelas](../src/modelo3d.js). Cada extremo libre mide inicialmente 0,01. Su longitud cambia con h = h₀ (r₀/r)². Se conserva el volumen en la hipótesis de conformado. |
+| Boca del solar y alivios | [Contornos](../src/portas.js). Se reutilizó el radio 0,301 de la pista trasera para el paso del solar y el contorno de las arandelas para las escotaduras. La representación anterior prolongaba la mejilla hasta 0,578 con un aro que invadía la entrada de la corona. Se eliminó ese aro y se tomó el contorno de la pista de 0,492 para las caras de paso. Se conserva la brida trasera de 0,92 y sus 12 almenas. |
 
-| Operación o posición | Libres | Cruces |
+Valores en unidades del constructor, con escala **estimada** de 71,24390244 mm por unidad. Los cambios afectan a superficies de paso y encaje. Se conservaron los perfiles activos, las fases, los parámetros de carga y los umbrales de verificación. Se recalcularon las inercias a partir de la geometría modificada.
+
+**Control contra la revisión original.** Las [21 huellas de referencia](trenes-perfiles.csv) se extrajeron del HTML de `ddd87b4`. La [prueba automática](../tests/perfiles-trenes.mjs) compara por separado el perfil y los mapas de contacto en cada pieza. La primera huella incluye escala, posición del tren, centro local, pendiente de montaje, vértices e índices del dentado de trabajo. La segunda cubre las parejas que lo involucran. Todas coinciden. Un cero en la columna de pendiente indica ausencia de giro impuesto por la trayectoria de montaje del satélite. Su hélice está incorporada a los vértices.
+
+### Recorridos reproducibles
+
+**Medido en el modelo.** La [secuencia](../trenes/secuencia.mjs) consta de 73 etapas. Los [1.118 barridos por pareja](trenes-secuencia.csv) resultaron libres, sin intervalos indeterminados. El cálculo incluye los componentes ya incorporados en cada subconjunto. Se parte de jaulas, engranes con casquillos y un porta OD prearmado según [su propia comprobación](od.md). Cada subconjunto se puede orientar libremente antes de unirlo al siguiente.
+
+| Etapas | Maniobra y precaución |
+|---|---|
+| 1–6 y 31–36 | Introducir radialmente los satélites antes de colocar los pernos. |
+| 7–18 y 37–48 | Pasar el par de arandelas por el centro desde +X y trasladarlo radialmente hasta el asiento. La inserción directa desde fuera tropieza con la brida trasera. |
+| 19–24 y 49–54 | Insertar los pernos rectos desde +X por las dos mejillas, arandelas y casquillo. |
+| 25–30 y 55–60 | Conformar los extremos en el eje. La prueba usa la envolvente del radio final y el largo inicial. |
+| 61–63 | Introducir 386 en 373 y el conjunto en 382. Insertar 374 con sus satélites por la hélice de 373. El tambor gira para conservar la alineación de sus almenas. Se comprobó también su giro frente a 373 y 386. |
+| 64–68 | Introducir 357 en 359 y el porta 360 por la otra cara. Pasar 368 sobre el solar doble, introducir ambos en avance e insertar avance en baja siguiendo los flancos. |
+| 69–73 | Introducir la flecha 228 desde +X. Acoplar 274 a 266, montar sobre 267 con satélites, insertar 271 y presentar el OD ante los otros dos trenes. El paso 69 usa el acceso libre del banco. En el montaje de servicio la flecha está instalada antes. |
+
+En los CSV, J corresponde a la jaula, A a las dos arandelas, V al perno recto, T a la envolvente de conformado, P al vástago y E a sus dos extremos. El sufijo identifica el satélite salvo en J, donde identifica el porta. Los desplazamientos de inicio y fin se expresan en mm respecto de la posición asentada. El giro equivale al desplazamiento axial multiplicado por la pendiente, más el giro adicional inicial multiplicado por la fracción de recorrido restante.
+
+**Método.** El [inspector](../trenes/inspector.cpp) busca un cruce testigo y exige separación durante todo el intervalo mediante [subdivisión y ejes separadores](../od/intervalos.hpp). Se acepta apoyo coplanario. El punto rojo muestra un cruce demostrado, que puede ser posterior al primer contacto. La prueba trabaja con superficies trianguladas y no excluye contención completa ni comprueba el acceso de útiles.
+
+**Medido en el modelo.** Las [256 pruebas locales](trenes-montaje.csv) incluyen intentos rechazados, distintos de la secuencia. El antiguo ensayo buscaba un ciclo continuo de material aprovechando las intersecciones entre el perno y la jaula. Tras abrir los taladros la búsqueda de ese ciclo resulta inconclusa. Se comprueba directamente la extracción axial con topes y la salida radial con el perno instalado.
+
+| Maniobra local | Libres | Cruces |
 |---|---:|---:|
-| Satélite radial frente a jaula sin pernos y otros cinco satélites | 72 | 0 |
-| Satélite radial frente al porta con pernos | 0 | 12 |
-| Par de arandelas en trayectoria radial frente a la jaula | 0 | 12 |
-| Vástago en posición final frente a la jaula | 0 | 12 |
-| Vástago axial frente a su satélite con casquillo | 12 | 0 |
-| Solar y corona, entrada recta desde ambos lados frente a seis satélites y porta | 0 | 56 |
-| Solar y corona, entrada helicoidal frente a los satélites | 48 | 0 |
-| Misma hélice frente al porta | 0 | 8 |
+| Satélite radial frente a jaula vacía y demás satélites | 72 | 0 |
+| Satélite radial con perno instalado | 0 | 12 |
+| Arandelas por fuera, radialmente | 6 | 6 |
+| Perno en asiento y paso por el casquillo | 24 | 0 |
+| Extracción con topes en +X y −X | 0 | 24 |
+| Entradas rectas, ambos lados | 6 | 50 |
+| Entradas helicoidales, ambos lados | 54 | 2 |
 
-J360 y J374 agrupan las jaulas con las mejillas, puentes y detalles fijos. P y A identifican el vástago y las dos arandelas por número de satélite. Sus posiciones proceden del porta original. La maniobra de vástago en asiento es una prueba estática. La interferencia ya existe en el destino. Un ejemplo del cruce P361–J360 está en (82,781 · 28,441 · −3,530) mm en el marco del visor.
+## Cómo se transmite el giro
 
-**Método.** El [inspector](../trenes/inspector.cpp) busca un testigo en la trayectoria y solo declara libre un recorrido después de acotar todo el intervalo mediante [ejes separadores y subdivisión](../od/intervalos.hpp). Para una entrada helicoidal, el giro relativo equivale al desplazamiento axial restante por la pendiente angular extraída del constructor. El CSV conserva desplazamiento de origen respecto del asiento, fracción y coordenadas del testigo. El cruce señalado puede encontrarse después del primer contacto. La prueba admite apoyo coplanario. No descarta otras rutas o despieces de fábrica. Falta documentar la separación real de las mejillas, la retención de los pernos y la secuencia de fabricación de 360 y 374.
+**Medido en el modelo.** El [análisis de las uniones](../trenes/medicion.mjs) compara envolventes y busca los dos límites de giro relativo con barrido de 0,5° y bisección sobre triángulos. El juego de cada unión es el intervalo entre los dos límites. Las distancias iniciales son mínimos entre superficies. La columna de construcción describe supuestos **estimados** salvo la identidad del solar, documentada en [ATSG pp. 11][a11] y [77][a77].
 
-## Qué une a los tres trenes
+| Referencias | Distancia inicial (mm) | Límite − / + (°) | Construcción |
+|---|---:|---:|---|
+| 266–274 | 0,170907 | −0,514285 / +0,514285 | La corona recibe las 28 lengüetas ya representadas en la flecha. |
+| 357–359 | 0,202989 | −0,249998 / +0,249998 | Cubo y corona de avance. |
+| 360–228 | 0,058459 | −0,949089 / +0,949089 | Estrías del porta de avance y flecha de salida. |
+| 228–386 | 0,023774 | −0,771426 / +0,771426 | Flecha y cubo de salida. |
+| 386–373 | 0,344346 | −0,449998 / +0,449998 | La falda de la corona cubre las 32 lengüetas del cubo. |
+| 374–382 | 0,207301 | −1,349999 / +1,349999 | Almenas del porta y tambor. |
+| 368–371 | 0,135100 | −0,430105 / +0,430109 | Cuello de 27 dientes con fase y hélice del dentado trasero. Hipótesis pendiente de medición. |
+| 367–371 y 381–371 | Error de partición < 0,000001 | Cuerpo único | Dos secciones anulares del 7D063 con 44 nodos coincidentes en cada frontera. |
 
-**Medido en el modelo.** Se inspeccionaron nueve interfaces candidatas del inventario. El análisis [descarta por envolventes](../trenes/medicion.mjs) los pares sin solape posible y busca bloqueo en ambos sentidos con barrido de 0,5° y bisección de los flancos. Los ángulos son topes relativos desde el reposo. La distancia es el mínimo entre superficies en la posición inicial.
+En los dos cubos se integraron los dientes y fondos en un perímetro continuo para evitar lengüetas sueltas por el facetado. Los conteos 28 y 32 son heredados. La anchura de las hembras usa la misma plantilla angular que las lengüetas. El cuello aprovecha la sección entre los dos seguros y permite que la camisa recorra el solar por la hélice. **Falta medir los tres perfiles de acople reales.**
 
-| Interfaz | Distancia en mm | Restricción observada |
-|---|---:|---|
-| 266–274 · corona OD y flecha central | 0,17091 | Separación sin arrastre |
-| 357–359 · cubo y corona de avance | 0,20299 | ±0,25000° |
-| 360–228 · porta de avance y salida | 0,05846 | ±0,94909° |
-| 228–386 · salida y cubo trasero | 0,12077 | ±0,77143° |
-| 386–373 · cubo y corona trasera | 0,35622 | Separación sin arrastre |
-| 374–382 · porta y tambor trasero | 0,20730 | ±1,35000° |
-| 367–371 · solar de avance y unión común | 0 | Apoyo de cara sin bloqueo angular demostrado |
-| 381–371 · solar trasero y unión común | 0 | Apoyo de cara sin bloqueo angular demostrado |
-| 368–371 · camisa y unión común | 0,14398 | Separación sin arrastre |
+Para reconocer una sección del solar se exigen la identidad explícita del cuerpo, ambos contornos coincidentes y una diferencia axial inferior a 0,00001 mm para las coordenadas Float32. El cálculo suma las inercias de esas zonas. La mera proximidad o un apoyo de caras entre piezas diferentes no crean un enlace.
 
-**Estimado.** En el ensayo conectado, cada uno de los cinco enlaces sin arrastre puede sustituirse por una unión rígida independiente. Se suman sus inercias y se resuelve una incógnita común. La unión del solar común permite ensayar el comportamiento de una pieza solidaria. No demuestra cómo se fabrica o retiene. Los cuatro enlaces con flancos conservan siempre su juego. Un apoyo de banco puede sujetar un miembro a tierra o acoplar dos elementos en reposo. **Solo medidas** suprime todos los puentes entre los trenes y mantiene las fijaciones externas seleccionadas.
+### Contrapruebas físicas
+
+**Medido en el modelo.** [El ensayo de los portas](../tests/portas.mjs) quita material, vuelve a inspeccionar los triángulos y comprueba que las demás uniones no cambien. Los mapas de las parejas planetarias permanecen intactos.
+
+| Alteración independiente | Resultado observado |
+|---|---|
+| Retirar las 28 lengüetas interiores de 266 | Se pierde 266–274. A los 60 ms, 266 gira y tanto 274 como 228 permanecen en reposo. |
+| Retirar los 32 resaltes interiores de 373 | Se pierde el bloqueo angular 386–373. |
+| Retirar los 27 resaltes de la camisa 368 | Se pierde el bloqueo angular 368–371. |
+| Desplazar el cuello 371 un milímetro por separado en X, Y o Z | El verificador rechaza la discontinuidad del 7D063 antes de resolver el giro. |
+
+En el modelo íntegro se revisaron 94 apoyos de perfiles y respaldos. Los [rayos de comprobación](../tests/mejillas.mjs) atraviesan material de ambas mejillas en el centro de cada uno de los seis nervios de 360 y de los seis de 374. En un primer intento, ocho lengüetas de 386 quedaron despegadas del cubo facetado. El contorno continuo corrige esa discontinuidad.
 
 ## Cálculo del giro
 
 El [integrador](../trenes/mecanica.js) recibe par y carga, la lista de satélites presentes y el montaje del banco. Cada paso de 50 µs parte de las posiciones y momentos angulares previos. Para cada satélite hay dos parejas de dientes. En el marco del porta se calcula el ángulo del central u y el del satélite v. El espacio libre medido es inferior(u) ≤ v ≤ superior(u). Al aproximarse a una frontera, la [búsqueda de triángulos](../od/superficies.js) comprueba la intersección en el diente físico de la vuelta actual. La pendiente local procede de las fronteras medidas. La posición de una cara capaz de aplicar impulso se vuelve a medir por bisección hasta agotar la precisión de coma flotante.
 
-El [algoritmo de contacto](../trenes/proyeccion.js) proyecta el momento libre sobre las restricciones unilaterales en coordenadas ponderadas por inercia. Solo admite impulsos compresivos. El impulso sobre el satélite, el miembro central y el porta suma cero. Repite la resolución con la posición implícita hasta que el cambio angular de la cara activa sea como máximo 10⁻¹² rad. Si falla, detiene el ensayo. La primera ejecución con las 28 bisecciones del banco OD osciló en el paso 1990. Se aumentó la precisión de localización sin relajar ese criterio. El banco OD conserva su procedimiento anterior.
+El [algoritmo de contacto](../trenes/proyeccion.js) proyecta el momento libre sobre las restricciones unilaterales en coordenadas ponderadas por inercia. Solo admite impulsos compresivos. El impulso sobre el satélite, el miembro central y el porta suma cero. Repite la resolución con la posición implícita hasta que el cambio angular de la cara activa sea como máximo 10⁻¹² rad. Si falla, detiene el ensayo. En la revisión anterior la primera ejecución con las 28 bisecciones del banco OD osciló en el paso 1990. Se aumentó la precisión de localización sin relajar ese criterio. El banco OD conserva su procedimiento anterior.
 
 **Estimado.** Los [momentos de inercia](../od/inercia.mjs) se integran sobre las mallas, con densidad de acero 7.850 kg/m³ y latón 8.500 kg/m³. Las submallas de un mismo cuerpo pueden solaparse. La órbita de cada satélite añade masa por radio al cuadrado al porta. Se suponen pivotes ideales, ejes paralelos, apoyos axiales rígidos, impactos sin restitución y ausencia de pérdidas en los dientes. La carga de salida es viscosa y se opone al giro. Los apoyos no reproducen todavía fuerzas laterales, precarga, pérdidas, deformación, topes axiales internos ni la capacidad de par de bandas y embragues.
 
 ## Resultados desde reposo
 
-**Medido en el modelo.** Par de ensayo estimado de +1 N·m y coeficiente de carga de 0,02 N·m·s/rad. La relación es el desplazamiento angular de entrada dividido por el de salida entre 50 y 100 ms. Un signo negativo indica giro opuesto. Las referencias de fábrica facilitadas para la prueba aparecen únicamente en el [comparador externo](../trenes/validacion.mjs). Los seis ensayos del conjunto con salida móvil usan los cinco puentes. Los resultados completos incluyen energía y residuo de momento en el [CSV](trenes-ensayos.csv).
+**Medido en el modelo.** El banco recibe +1 N·m y una carga viscosa de 0,02 N·m·s/rad, ambos **estimados**. La relación es el cociente de los desplazamientos angulares de entrada y salida entre 50 y 100 ms. Las referencias de fábrica indicadas para la comparación aparecen exclusivamente en el [programa de ensayos](../trenes/validacion.mjs). No intervienen en los cálculos del banco. El [registro de ensayos](trenes-ensayos.csv) incluye las fijaciones, los desplazamientos, la energía y el residuo de balance angular.
 
-| Montaje | Medida | Referencia | Diferencia relativa |
+| Montaje | Relación 50–100 ms | Referencia | Diferencia relativa en magnitud |
 |---|---:|---:|---:|
-| Avance aislado · 359 → 360, solar fijo | 1,47373 | — | — |
-| Baja/reversa aislado · 381 → 373, porta fijo | −2,11110 | — | — |
-| Retención OD, avance y freno trasero | 2,44621 | 2,47 | −0,96 % |
-| Freno OD, avance y freno trasero | 1,75820 | 1,87 | −5,98 % |
-| Retención OD, avance y solar común frenado | 1,47379 | 1,47 | +0,26 % |
+| Avance aislado, solar fijo | 1,47368 | — | — |
+| Baja/reversa aislado, porta fijo | −2,11111 | — | — |
+| Retención OD, avance y freno trasero | 2,30122 | 2,47 | −6,83 % |
+| Freno OD, avance y freno trasero | 1,65022 | 1,87 | −11,75 % |
+| Retención OD, avance y camisa frenada | 1,47349 | 1,47 | +0,24 % |
 | Retención OD y ambos acoples | 1,00000 | 1,00 | 0,00 % |
-| Freno OD y ambos acoples | 0,74990 | 0,75 | −0,01 % |
-| Retención OD, directa y freno trasero | −2,82918 | −2,10 | +34,72 % en magnitud |
-| Freno OD, avance y freno trasero sin puentes | Salida quieta | — | — |
+| Freno OD y ambos acoples | 0,74998 | 0,75 | −0,003 % |
+| Retención OD, directa y freno trasero | −3,52002 | −2,10 | +67,62 % |
+| Freno OD, avance y freno trasero, sin satélites OD | Salida quieta | — | — |
 
-Para separar la toma de holgura del giro posterior se amplió a 200 ms el registro de los tres montajes con freno trasero. Cada enlace conduce solo después de llegar a un flanco. Se conserva la ventana inicial. Los datos posteriores a 100 ms son trazas del integrador.
+**El cierre del juego tarda varios milisegundos.** En el ensayo inicial toman carga primero 266–274 a los 11,50 ms y 357–359 a los 14,70 ms. Siguen 368–371 a los 26,15 ms, 360–228 a los 30,75 ms, 228–386 a los 37,40 ms y 386–373 a los 41,35 ms. El primer impulso del freno trasero sobre 374–382 llega a los 58,70 ms. La ventana original de comparación incluye parte de este proceso.
 
 | Registro | Primer impulso 374–382 | 0–50 ms | 50–100 ms | 100–150 ms | 150–200 ms |
 |---|---:|---:|---:|---:|---:|
-| [Retención y avance](trenes-retencion.csv) | 50,85 ms | 2,22231 | 2,44621 | 2,47387 | 2,47347 |
-| [Freno OD y avance](trenes-transitorio.csv) | 53,95 ms | 1,75345 | 1,75820 | 1,85538 | 1,86084 |
-| [Retención y directa](trenes-reversa.csv) | 60,75 ms | Sin salida | −2,82918 | −2,11053 | −2,11100 |
+| [Retención y avance](trenes-retencion.csv) | 55,50 ms | 2,50035 | 2,30122 | 2,47363 | 2,47411 |
+| [Freno OD y avance](trenes-transitorio.csv) | 58,70 ms | 1,99574 | 1,65022 | 1,85523 | 1,85717 |
+| [Retención y directa](trenes-reversa.csv) | 65,90 ms | Sin salida | −3,52002 | −2,11051 | −2,11123 |
 
-El registro de reversa muestra primero una salida quieta y después el cierre de los juegos. Quedan diferencias incluso en las últimas ventanas. No se han usado estas relaciones para retocar el modelo.
+**Persisten diferencias.** En el último intervalo, por ejemplo, 1,85717 sigue por debajo de 1,87. Se mantienen los perfiles, el paso de integración y las ventanas de observación. Las tres trazas ampliadas son mediciones del integrador hasta 200 ms. No certifican que se haya alcanzado el régimen estacionario.
 
-**Inspección independiente hasta 100 ms.** Se volvió a colocar cada triángulo mediante rotación propia y traslación orbital, sin reutilizar la lista de caras candidatas del integrador. En 43 poses del conjunto de 31 piezas y 40 poses de los dos ensayos aislados hubo 21.435 comparaciones de parejas, cero cruces transversales detectados y 782 comprobaciones de contacto cargado, de las que 691 fueron entre dientes y 91 entre estrías. La mayor distancia numérica en las caras activas fue 8,09 × 10⁻¹² mm o menos. El máximo residuo de balance angular fue inferior a 8,34 × 10⁻¹³ N·m. Las cifras describen coherencia numérica del cálculo. El [CSV](trenes-giro.csv) deja en blanco la distancia cuando no hubo impulso. La tolerancia de cruce heredada es 0,0001 mm. Esta inspección muestreada no cubre los instantes intermedios, las submallas de un mismo sólido ni la contención completa de un cuerpo dentro de otro.
+### Verificación independiente hasta 100 ms
 
-## Reproducir y auditar
+El [inspector](../trenes/inspector.cpp) transformó las mallas con la rotación propia y la traslación orbital, sin consultar las listas de triángulos candidatos del integrador. El [registro](trenes-giro.csv) incluye 37 poses de 31 referencias, seis de 28 sin satélites OD y 40 de nueve referencias en los trenes aislados. Las 20.913 comparaciones no mostraron cruces transversales en esas posiciones. Hubo 857 pares con impulso positivo, 684 entre dientes y 173 en acoples. La separación máxima en los pares activos fue inferior a 8,09 × 10⁻¹² mm. El residuo máximo de momento fue inferior a 7,23 × 10⁻¹³ N·m.
 
-```sh
+Estas últimas cifras describen la precisión del cálculo sobre las mallas. La tolerancia original de detección de cruces transversales es 0,0001 mm. La verificación independiente del giro solo cubre las poses muestreadas, mientras que la de los recorridos de armado subdivide todo el intervalo.
+
+### Control de la transmisión en reposo
+
+**Medido en el modelo.** Se sustituyeron en la captura de la auditoría las mallas del banco, cotejadas con sus huellas. Las diez referencias que cambiaron fueron 266, 274, 360, 367, 368, 371, 373, 374, 381 y 386. Al reaplicar las matrices de reposo a las 410 referencias, el [barrido transversal](../tests/barrido.cpp) no encontró cruces en los 83.845 pares posibles. Esta comprobación corresponde a la pose final. El montaje dentro de la carcasa con todos los seguros, rodamientos y demás elementos sigue sin comprobarse.
+
+## Reproducción
+
+Desde la raíz del repositorio con Node, Chromium y g++ con C++17, ejecutar los comandos según el alcance deseado.
+
+~~~sh
 npm ci
+npm run build
 npm run build:trenes
 npm run test:trenes
+npm run test:portas
 npm run inspeccion:trenes
-npm run medir:trenes
-```
+~~~
 
-La compilación normal comprueba las huellas y empaqueta el HTML con Three.js. Las pruebas requieren Chromium. La inspección usa g++ con C++17 para repetir los barridos y contrastar las poses. La medición completa vuelve a construir los mapas de avance y baja, ejecuta la inspección y regenera los CSV. El OD conserva su propio [procedimiento de medición](od.md). Para las regresiones del visor y del OD se usan `npm test` y `npm run test:od`.
+La compilación normal verifica las huellas y empaqueta Three.js en un único HTML. Las pruebas del banco comprueban la dinámica y el visor. La de los portas repite los barridos y las contrapruebas sobre las mallas que contiene el HTML. La inspección completa regenera las mediciones y los CSV. Para reconstruir además los mapas de avance y baja se usa `npm run medir:trenes`. El OD conserva su [procedimiento de medición](od.md). Para las regresiones del visor general y del OD se usan `npm test` y `npm run test:od`.
+
+[f]: https://maktrans.net/planetary-gear-forward-ford-a4ld-4r44e-4r55e-5r44e-5r55e-p92gt-7d055-aar-6-satellites-15-teeth-per-satellite-outer-oe-2440-mm-p92gt-7d055-aar
+[b]: https://maktrans.net/rear-planetary-gear-ford-a4ld-4r44e-4r55e-5r55e-5r55n-5r55s-5r55w-p97gt-7d0007-ahr-steel-housing-6-satellites-15-teeth-outer-oe-2440-mm-ring-gear-57-teeth-outer-oe-9410-mm-p97gt-7d0007-ahr
+[s]: https://maktrans.net/sun-gear-planetary-gears-forward-rear-ford-5r44e-5r55e-97gt-7d064-bc-74dt-7a348-aa-27-x-27-teeth-extoe-4120-mm-shell-with-holes-for-speed-sensor-5r55e-sgfr-27
+[o]: https://maktrans.net/planetary-gear-with-ring-for-sensor-8-blades-overdrive-ford-a4ld-4r44e-4r55e-5r55e-since-1997-up-3-satellites-25-teeth-sun-gear-24-teeth-outer-oe-3710-mm-ring-gear-72-teeth-outer-oe-11550-mm-srd-3st25-25sl
+[ford]: https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Automatic%20Transmission%20-%205R44E%20and%205R55E/Disassembly%20and%20Assembly%20of%20Subassemblies/Front%20Planetary%20Gears/
+[doble]: https://maktrans.net/sun-gear-front-rear-planetary-gear-ford-ford-a4ld-4r44e-4r55e-5r55e-27-27-teeth-outer-oe-of-gears-4110-mm-inner-oe-of-sleeve-2350-mm-5r55-frsg-27
+[f0]: https://maktrans.net/image/cache/catalog/easyphoto/35764/planeatrnaya-peredacha-forward-ford-a4ld-4r44e-4r55e-5r44e-5r55e-p92gt-7d055-aar-6-satellitov-15-zubev-na-satellite-nar-24-40-mm-1-1000x1000.jpg
+[f1]: https://maktrans.net/image/cache/catalog/easyphoto/35764/planeatrnaya-peredacha-forward-ford-a4ld-4r44e-4r55e-5r44e-5r55e-p92gt-7d055-aar-6-satellitov-15-zubev-na-satellite-nar-24-40-mm-2-1000x1000.jpg
+[f2]: https://maktrans.net/image/cache/catalog/easyphoto/35764/planeatrnaya-peredacha-forward-ford-a4ld-4r44e-4r55e-5r44e-5r55e-p92gt-7d055-aar-6-satellitov-15-zubev-na-satellite-nar-24-40-mm-3-1000x1000.jpg
+[s0]: https://maktrans.net/image/cache/catalog/easyphoto/35702/solnechnaya-shesternya-planetarnyh-peredach-forward-rear-ford-a4ld-4r44e-4r55e-5r55e-97gt-7d064-bc-74dt-7a348-aa-27-h-27-zubev-nar-41-20-mm-shell-s-otverstiyami-pod-datchik-skorosti-1-1000x1000.jpg
+[s1]: https://maktrans.net/image/cache/catalog/easyphoto/35702/solnechnaya-shesternya-planetarnyh-peredach-forward-rear-ford-a4ld-4r44e-4r55e-5r55e-97gt-7d064-bc-74dt-7a348-aa-27-h-27-zubev-nar-41-20-mm-shell-s-otverstiyami-pod-datchik-skorosti-2-1000x1000.jpg
+[s2]: https://maktrans.net/image/cache/catalog/easyphoto/35702/solnechnaya-shesternya-planetarnyh-peredach-forward-rear-ford-a4ld-4r44e-4r55e-5r55e-97gt-7d064-bc-74dt-7a348-aa-27-h-27-zubev-nar-41-20-mm-shell-s-otverstiyami-pod-datchik-skorosti-3-1000x1000.jpg
+[b0]: https://maktrans.net/image/cache/catalog/easyphoto/35769/zadnyaya-planeatrnaya-peredacha-ford-a4ld-4r44e-4r55e-5r55e-5r55n-5r55s-5r55w-p97gt-7d0007-ahr-stalnoy-korpus-6-satellitov-15-zubev-nar-24-40-mm-koltsevaya-shesternya-57-zubev-nar-94-10-mm-2-1000x1000.jpg
+[b1]: https://maktrans.net/image/cache/catalog/easyphoto/35769/zadnyaya-planeatrnaya-peredacha-ford-a4ld-4r44e-4r55e-5r55e-5r55n-5r55s-5r55w-p97gt-7d0007-ahr-stalnoy-korpus-6-satellitov-15-zubev-nar-24-40-mm-koltsevaya-shesternya-57-zubev-nar-94-10-mm-3-1000x1000.jpg
+[b2]: https://maktrans.net/image/cache/catalog/easyphoto/35769/zadnyaya-planeatrnaya-peredacha-ford-a4ld-4r44e-4r55e-5r55e-5r55n-5r55s-5r55w-p97gt-7d0007-ahr-stalnoy-korpus-6-satellitov-15-zubev-nar-24-40-mm-koltsevaya-shesternya-57-zubev-nar-94-10-mm-1-1000x1000.jpg
+[o0]: https://maktrans.net/image/cache/catalog/easyphoto/35767/planetarnaya-peredacha-s-ventsem-pod-datchik-8-lopastey-overdrive-ford-a4ld-4r44e-4r55e-5r55e-s-1997-up-3-satellita-25-zubev-solnechnaya-shesternya-24-zuba-nar-37-10-mm-koltsevaya-shesternya-72-zuba-nar-115-50-mm-2-1000x1000.jpg
+[o1]: https://maktrans.net/image/cache/catalog/easyphoto/35767/planetarnaya-peredacha-s-ventsem-pod-datchik-8-lopastey-overdrive-ford-a4ld-4r44e-4r55e-5r55e-s-1997-up-3-satellita-25-zubev-solnechnaya-shesternya-24-zuba-nar-37-10-mm-koltsevaya-shesternya-72-zuba-nar-115-50-mm-3-1000x1000.jpg
+[o2]: https://maktrans.net/image/cache/catalog/easyphoto/35767/planetarnaya-peredacha-s-ventsem-pod-datchik-8-lopastey-overdrive-ford-a4ld-4r44e-4r55e-5r55e-s-1997-up-3-satellita-25-zubev-solnechnaya-shesternya-24-zuba-nar-37-10-mm-koltsevaya-shesternya-72-zuba-nar-115-50-mm-1-1000x1000.jpg
+[a11]: https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=11
+[a49]: https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=49
+[a75]: https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=75
+[a76]: https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=76
+[a77]: https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=77
+[a78]: https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=78
+[a84]: https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=84
+[a85]: https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=85
+[a93]: https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=93
+[a94]: https://www.fordexplorerclub.ru/Alex/Transmission/5R55E.pdf#page=94

@@ -24,7 +24,7 @@ export const montajes={
   conjunto:[267,228],o:[267,266,271],f:[359,360,367],b:[381,373,374]
 };
 
-export function banco(datos,{modo="conjunto",ausentes=[],fijar=inicial,puentes=[],par=1,carga=.02}={}){
+export function banco(datos,{modo="conjunto",ausentes=[],fijar=inicial,par=1,carga=.02}={}){
   const [entrada,salida,apoyo]=montajes[modo], todos=modo==="conjunto";
   const ids=[],masas={},dentados=[],orbita={},inercia={};
   for(const k of todos?["o","f","b","ejes"]:[modo]){
@@ -56,7 +56,9 @@ export function banco(datos,{modo="conjunto",ausentes=[],fijar=inicial,puentes=[
     for(const [k,a,b] of utiles)if(fijar.includes(k))unir(a,b);
     for(const e of datos.enlaces){
       if(e.tipo==="flancos")estrias.push(e);
-      else if(e.tipo==="sin bloqueo"&&puentes.includes(e.a+"-"+e.b))unir(e.a,e.b);
+      // Tres zonas identificables del mismo solar. Nunca fusionar ejes
+      // por proximidad, por mera coincidencia de caras o por una marcha.
+      else if(e.tipo==="sección"&&e.cuerpo&&e.nodos)unir(e.a,e.b);
     }
   }else unir(apoyo,0);
   const libres=[...new Set(ids.map(i=>grupo[i]))].filter(Boolean);

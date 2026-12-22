@@ -1,3 +1,4 @@
+import {contorno,alojamiento,lenguetas,munon,centroSolar,solarDoble,abertura,estriarCamisa} from "./portas.js";
 import { Box3, BufferAttribute, BufferGeometry, Float32BufferAttribute, Mesh, SphereGeometry } from "three";
 import {
   PI,
@@ -770,13 +771,17 @@ function planetary(section, key, label, annulusRef, carrierRef, sunRef) {
   } else {
     addRing(annulus, rim, rim - 0.045, od ? 0.407 : 0.17, "steel", od ? 0.38 : 0.261);
   }
+  if(!front)alojamiento(annulus,key,rim);
   addRing(annulus, rim + 0.005, rim - 0.018, 0.021, "bright", -0.167);
   const carrier = member("c", "Portaplanetas", carrierRef, true);
+  const pista=(R,r,l,mat,x)=>axialPlate(carrier,contorno(R,orbitRadius,pin+.025,count),[r],l,mat,x,0,0);
   // Dos mejillas taladradas y puentes entre los satélites. En el tren
   // trasero el acoplamiento al tambor está en la cara delantera.
   for (const end of [-1, 1]) {
-    const bore = (od && end === 1) || (front && end === -1) ? 0.131 : shoulder;
-    const outer = od && end === -1 ? 0.879 : od ? 0.645 : rear && end === -1 ? 0.92 : 0.578;
+    // La boca hacia el solar sigue el diámetro de paso del collar
+    // trasero. El cubo estriado de salida permanece en la cara opuesta.
+    const bore = od ? (end===1?.131:shoulder) : front&&end===-1?.131:abertura;
+    const outer = od && end === -1 ? 0.879 : od ? 0.645 : rear && end === -1 ? 0.92 : 0.492;
     // Las tres antiguas ventanas del OD ocupaban las propias bases de
     // los puentes. Mantener las ocho ventanas del excitador en su anillo.
     const agujeros = boltCircle(count, orbitRadius, pin + (od ? ejeOD.margenTaladro : 0.004));
@@ -784,9 +789,10 @@ function planetary(section, key, label, annulusRef, carrierRef, sunRef) {
       carrier, outer, [bore, ...agujeros], od ? ejeOD.espesor : 0.056,
       "cast", end * (od ? ejeOD.apoyo : 0.232),
     );
-    if (od) taladrosOD(placa.geometry, agujeros);
-    addRing(carrier, outer, outer - 0.038, 0.065, "steel", end * 0.232);
-    addRing(carrier, bore + 0.072, bore, 0.077, "bright", end * 0.241);
+    taladrosOD(placa.geometry, agujeros);
+    if(od)addRing(carrier, outer, outer - 0.038, 0.065, "steel", end * 0.232);
+    if(!od&&bore===abertura)pista(bore+.072,bore,.077,"bright",end*.241);
+    else addRing(carrier, bore + 0.072, bore, 0.077, "bright", end * 0.241);
     if (rear && end === -1) {
       teeth(carrier, 12, 0.903, 1.01, 0.066, -0.232, "bright", 0.43);
       radialPattern(6, 0.69, (y, z, a) => {
@@ -801,11 +807,11 @@ function planetary(section, key, label, annulusRef, carrierRef, sunRef) {
     addRing(carrier, 0.355, 0.133, 0.14, "steel", -0.31);
     teeth(carrier, 22, 0.119, 0.138, 0.13, -0.303, "bright", 0.424, PI / 22);
     addRing(carrier, 0.492, 0.285, 0.022, "bright", -0.371);
-    addRing(carrier, 0.415, 0.228, 0.064, "cast", 0.277);
+    pista(0.415, abertura, 0.064, "cast", 0.277);
   }
   if (rear) {
-    addRing(carrier, 0.471, 0.228, 0.133, "bright", -0.314);
-    addRing(carrier, 0.468, 0.301, 0.051, "steel", 0.258);
+    pista(0.471, abertura, 0.133, "bright", -0.314);
+    pista(0.468, 0.301, 0.051, "steel", 0.258);
   }
   if (od) {
     // 7B446, corona de lectura fijada al porta, frente al TSS del soporte central.
@@ -876,11 +882,17 @@ function planetary(section, key, label, annulusRef, carrierRef, sunRef) {
       }
       return;
     }
-    addRing(carrier, pin, 0, 0.54, "steel", 0, y, z);
-    for (const end of [-1, 1]) {
-      addRing(carrier, pin + 0.025, pin + 0.003, 0.016, "brass", end * 0.194, y, z);
-      addRing(carrier, pin + 0.008, 0.018, 0.014, "bright", end * 0.265, y, z);
-      addRing(carrier, pin * 0.55, 0, 0.006, "dark", end * 0.273, y, z);
+    // Un perno y dos arandelas por ventana. El vástago conserva su
+    // radio nominal, con topes equivalentes conformados fuera de la jaula.
+    const eje=(front?361:375)+j;
+    const pieza=(m,tipo,lado=0)=>{m.userData.porta={tipo,lado,sat:eje};};
+    const cilindro=(r,a,b)=>revolve(carrier,[[a,0],[a,r],[b,r],[b,0]],"steel",0,y,z,0,true,14);
+    pieza(cilindro(pin,-caraOD,caraOD),"perno");
+    for(const end of [-1,1]){
+      pieza(addRing(carrier,pin+.025,pin+.003,.016,"brass",end*.194,y,z),"arandela",end);
+      const r=pin+.008,h=(.54/2-caraOD)*(pin/r)**2;
+      const a=end*caraOD,b=end*(caraOD+h);
+      pieza(cilindro(r,Math.min(a,b),Math.max(a,b)),"extremo",end);
     }
   });
   const solar = member("s", "Engrane solar", sunRef);
@@ -889,7 +901,8 @@ function planetary(section, key, label, annulusRef, carrierRef, sunRef) {
   annulus.helice = slope / radius(ring);
   solar.helice = -slope / radius(sun);
   const side = front ? 1 : -1;
-  addRing(
+  if(!od)munon(solar,side);
+  else addRing(
     solar,
     od ? 0.197 : 0.199,
     od ? 0.133 : 0.151,
@@ -931,10 +944,9 @@ function freewheel(section, x, ref, name, role, rotation, inner, outer, count) {
 freewheel(3, -1.655, "7C109", "Rueda libre de OD", "ofree", "h", 0.303, 0.504, 20);
 const centerShaft = axialPart(3, "Flecha central de OD", "7A658", -0.729, { rot: "h", page: 78 });
 addRing(centerShaft, 0.154, 0.036, 1.526, "steel", 0.014);
-addRing(centerShaft, 0.762, 0.153, 0.068, "cast", -0.822);
+lenguetas(centerShaft,"o",-.821,.153,.068,-.822,"cast");
 addRing(centerShaft, 0.29, 0.151, 0.116, "bright", -0.799);
 addRing(centerShaft, 0.548, 0.508, 0.087, "steel", -0.89);
-teeth(centerShaft, 28, 0.7, 0.762, 0.081, -0.821, "bright");
 teeth(centerShaft, 22, 0.152, 0.174, 0.335, 0.565, "bright");
 for (const [x, r, name, ref] of [
   [-1.495, 0.781, "del eje central", "W702037-S300"],
@@ -1013,8 +1025,8 @@ revolve(
     [1.026, 0.784],
     [1.062, 0.615],
     [1.093, 0.51],
-    [1.096, 0.206],
-    [1.042, 0.206],
+    [1.096, abertura],
+    [1.042, abertura],
     [1.029, 0.489],
     [0.998, 0.604],
     [0.974, 0.77],
@@ -1035,12 +1047,12 @@ for (const [at, r] of [
   [0.951, 0.837],
 ])
   addTorus(sunShell, r, 0.013, "bright", at);
-addRing(sunShell, 0.287, 0.205, 0.072, "bright", 1.067);
+estriarCamisa(sunShell);
 for (const [i, x] of [1.741, 1.846].entries()) {
   const retainer = axialPart(5, "Seguro de camisa " + (i + 1), "E860121-S", x, { rot: "fs" });
   addRing(retainer, 0.288, 0.204, 0.021, "dark", 0, 0, 0, 0, false, 54, 0.004, TAU - 0.163);
 }
-ringPart(5, "Unión del solar común", "7D063 · conjunto", 1.8535, 0.202, 0.149, 0.225, "steel", { rot: "fs" });
+solarDoble(axialPart(5, "Cuello del solar doble", "7D063 · conjunto", centroSolar, { rot: "fs", page:77 }));
 thrustBearing(6, 1.87, 0.398, "n.º 8", "7M151");
 planetary(6, "b", "baja y reversa", "7A153", "7D006", "7D063 · común");
 let lowDrum = axialPart(6, "Tambor de baja y reversa", "7C498", 2.534, { rot: "bc", cut: true });
@@ -1072,10 +1084,9 @@ ringPart(6, "Manguito de salida", "7B176", 2.558, 0.216, 0.164, 0.096, "steel", 
 thrustBearing(6, 2.61, 0.415, "n.º 9", "7M153");
 freewheel(6, 2.814, "7C498 · conjunto", "Rueda libre trasera", "bfree", "bc", 0.483, 0.651, 26);
 const outputHub = axialPart(6, "Cubo de salida", "7D164", 2.681, { rot: "out", cut: true });
-addRing(outputHub, 0.624, 0.195, 0.066, "steel");
+lenguetas(outputHub,"b",-.012,.195,.066,0,"steel");
 addRing(outputHub, 0.32, 0.196, 0.289, "bright", 0.105);
 teeth(outputHub, 28, 0.182, 0.204, 0.212, 0.07, "bright", 0.42, PI / 28);
-teeth(outputHub, 32, 0.61, 0.627, 0.058, -0.012, "bright");
 for (const side of [-1, 1])
   ringPart(
     6,

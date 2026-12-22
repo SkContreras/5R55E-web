@@ -96,17 +96,18 @@ int main(int argc,char**argv){
       if(op=="separar"){cout<<d<<" 0 0 0"<<endl;continue;}
       bool inicial=par.colision(0);
       cout<<d<<" "<<inicial<<" "<<par.limite(-1)<<" "<<par.limite(1)<<endl;
-    }else if(op=="ruta"){
+    }else if(op=="ruta"||op=="giro"){
       Camino c;
       for(auto p:{&c.inicio,&c.fin})for(auto &x:*p)cin>>x;
       cin>>c.helice;
+      if(op=="giro")cin>>c.giroInicial;
       // Un testigo basta para rechazar. Para aceptar, exigir separación
       // por intervalos en todo el recorrido, no sólo en los 32 cortes.
       int estado=0;Point q{};double t=0;
       for(int k=0;k<=32;k++){
         t=1-k/32.;
         auto d=c.delta(t);
-        if(par.colision(d[0]*c.helice,d)){estado=1;q=par.testigo;break;}
+        if(par.colision(c.angulo(t),d)){estado=1;q=par.testigo;break;}
       }
       if(!estado){
         Prueba prueba{par.a,par.b,c};

@@ -60,7 +60,7 @@ export function extraerGrupo(dir,od) {
         indices.push(tabla.get(key));
       }
       if (tabla.size>65535) throw Error("Índice de malla");
-      mallas.push({ od:mesh.userData.od, material:mesh.material.name, vertices:Buffer.from(new Float32Array(puntos).buffer).toString("base64"),
+      mallas.push({ od:mesh.userData.od, porta:mesh.userData.porta, cuerpo:mesh.userData.cuerpo, material:mesh.material.name, vertices:Buffer.from(new Float32Array(puntos).buffer).toString("base64"),
         indices:Buffer.from(new Uint16Array(indices).buffer).toString("base64") });
     }
     partes.push({id,centro,mallas,helice:p.helice/mmPerUnit || 0});

@@ -11,7 +11,7 @@ const pruebas=[
   ["ambos cubos","conjunto",["retencion","avance","directa"],1],
   ["ambos cubos y OD","conjunto",["od","avance","directa"],.75],
   ["directa y baja","conjunto",["retencion","directa","baja"],-2.10],
-  ["sin puentes","conjunto",["od","avance","baja"],null,false]
+  ["sin satélites OD","conjunto",["od","avance","baja"],null,[268,269,270]]
 ];
 const rotar=([x,y,z],a)=>[x,y*Math.cos(a)-z*Math.sin(a),z*Math.cos(a)+y*Math.sin(a)];
 const resta=(a,b)=>a.map((x,j)=>x-b[j]);
@@ -37,11 +37,9 @@ export function muestrear(datos,s,ensayo){
 
 export function validar(datos,m){
   prepararBanco(datos);
-  const puentes=datos.enlaces.filter(e=>e.tipo==="sin bloqueo").map(e=>e.a+"-"+e.b);
-  const medidas=[],resumen=["ensayo,entrada,salida,pasos,fijaciones,puentes,rad_entrada_50_100ms,rad_salida_50_100ms,relacion_medida,referencia,desviacion_pct,residuo_max_Nm,trabajo_J,energia_cinetica_J"];
-  for(const [nombre,modo,fijar,ref,con=true] of pruebas){
-    const usar=con&&modo==="conjunto"?puentes:[];
-    const s=banco(datos,{modo,fijar,puentes:usar});
+  const medidas=[],resumen=["ensayo,entrada,salida,pasos,fijaciones,retirados,rad_entrada_50_100ms,rad_salida_50_100ms,relacion_medida,referencia,desviacion_pct,residuo_max_Nm,trabajo_J,energia_cinetica_J"];
+  for(const [nombre,modo,fijar,ref,ausentes=[]] of pruebas){
+    const s=banco(datos,{modo,fijar,ausentes});
     const {entrada:x,salida:y}=s;
     let a,b;
     const fotos=modo==="conjunto"?[200,600,1000,1400,1800,2000]:[100,200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600,1700,1800,1900,2000];
@@ -53,7 +51,7 @@ export function validar(datos,m){
     }
     const dx=s.q[x]-a,dy=s.q[y]-b,rel=dy?dx/dy:null;
     console.log(nombre,rel,s.error);
-    resumen.push([nombre,x,y,s.pasos,fijar.join(" "),usar.join(" "),dx,dy,rel,ref,
+    resumen.push([nombre,x,y,s.pasos,fijar.join(" "),ausentes.join(" "),dx,dy,rel,ref,
       ref&&rel?(rel/ref-1)*100:null,s.error,s.trabajo,s.energia].join(","));
   }
   writeFileSync("docs/trenes-ensayos.csv",resumen.join("\n")+"\n");

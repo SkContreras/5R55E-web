@@ -7,7 +7,9 @@
 
 struct Camino {
   Point inicio, fin;
-  double helice;
+  double helice, giroInicial=0;
+  double angulo(double t) const {return delta(t)[0]*helice+giroInicial*(1-t);}
+  double arco() const {return (fin[0]-inicio[0])*helice-giroInicial;}
   Point delta(double t)const{return add(mul(inicio,1-t),mul(fin,t));}
 };
 struct Cuerpo {
@@ -41,8 +43,8 @@ struct Prueba {
   int separar(const Triangle &u,const Triangle &v,double l,double h,int nivel){
     const double t=(l+h)/2;
     auto c=camino.delta(t), paso=mul(sub(camino.fin,camino.inicio),h-l);
-    double da=paso[0]*camino.helice;
-    auto cara=Pose(c[0]*camino.helice,c)(u);
+    double da=camino.arco()*(h-l);
+    auto cara=Pose(camino.angulo(t),c)(u);
     Barrido m(cara,c,da), fija(v,{},0);
     for(auto &d:m.desp)d=add(d,mul(paso,.5));
     double error=a.radioMax*da*da/8;
@@ -78,7 +80,7 @@ struct Prueba {
     if(straddles(cara,v)&&straddles(v,cara)&&(intersect(cara,v,punto)||intersect(v,cara,punto)))return 1;
     // Un intervalo indeterminado también hace fallar la prueba. Buscar un
     // cruce demostrado en el otro subintervalo antes de devolver la duda.
-    if(nivel>=32||camino.inicio==camino.fin){
+    if(nivel>=32||(camino.inicio==camino.fin&&camino.arco()==0)){
       return 2;
     }
     int izq=separar(u,v,l,t,nivel+1);
@@ -108,12 +110,12 @@ struct Prueba {
   int comprobar(){
     Point paso=sub(camino.fin,camino.inicio);
     // Sólo afecta a la subdivisión inicial de la búsqueda espacial.
-    int n=max(1,(int)ceil(abs(paso[0]*camino.helice)*64));
-    double r=a.radioMax*abs(paso[0]*camino.helice);
+    int n=max(1,(int)ceil(abs(camino.arco())*64));
+    double r=a.radioMax*abs(camino.arco());
     Point margen=mul({abs(paso[0]),abs(paso[1])+r,abs(paso[2])+r},.5/n);
     for(int k=0;k<n;k++){
       auto c=camino.delta((k+.5)/n);
-      int q=visitar(a.raiz,b.raiz,Pose(c[0]*camino.helice,c),margen,double(k)/n,double(k+1)/n);
+      int q=visitar(a.raiz,b.raiz,Pose(camino.angulo((k+.5)/n),c),margen,double(k)/n,double(k+1)/n);
       if(q)return q;
     }
     return 0;

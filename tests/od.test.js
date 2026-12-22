@@ -1,10 +1,11 @@
+import {comprobarMejillas} from "./mejillas.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { banco, dt, perfil } from "../od/contacto.js";
 import { plan, postura, clave } from "../od/montaje.js";
 import { ejeOD, extremoOD, vueloOD } from "../src/porta-od.js";
-import { abrir, preparar } from "../od/superficies.js";
+import { preparar } from "../od/superficies.js";
 
 const html=readFileSync("od.html","utf8");
 const datos=preparar(JSON.parse(html.match(/<script type="application\/json" id="modelo">(.*?)<\/script>/s)[1]));
@@ -23,35 +24,7 @@ test("15 parejas asentadas y bloqueos en los intentos axiales con pernos instala
 });
 
 test("cada puente de fundición alcanza material de ambas mejillas",()=>{
-  const fundicion=datos.partes.find(p=>p.id===267).mallas
-    .filter(m=>m.material==="cast").map(m=>{
-      const v=abrir(m.vertices,Float32Array), ix=abrir(m.indices,Uint16Array);
-      const xs=v.filter((_,i)=>i%3===0);
-      return {v,ix,min:Math.min(...xs),max:Math.max(...xs)};
-    });
-  const puentes=fundicion.filter(m=>m.min<0&&m.max>0);
-  const placas=fundicion.filter(m=>!puentes.includes(m));
-  assert.equal(puentes.length,3);
-  assert.equal(placas.length,2);
-  for(const p of puentes){
-    const centro=d=>p.v.filter((_,i)=>i%3===d).reduce((a,b)=>a+b,0)/(p.v.length/3);
-    const y=centro(1),z=centro(2);
-    // Rayo por el centro del puente contra la cara interior real, incluidos
-    // los huecos de la placa. La caja envolvente por sí sola no basta.
-    for(const {v,ix,min,max} of placas){
-      const cara=min>0?min:max;
-      assert.ok(p.min<cara&&p.max>cara);
-      const lado=(a,b)=>(v[b+1]-v[a+1])*(z-v[a+2])-(v[b+2]-v[a+2])*(y-v[a+1]);
-      let material=false;
-      for(let i=0;i<ix.length;i+=3){
-        const a=3*ix[i],b=3*ix[i+1],c=3*ix[i+2];
-        if(v[a]!==cara||v[b]!==cara||v[c]!==cara)continue;
-        const signos=[lado(a,b),lado(b,c),lado(c,a)];
-        if(signos.every(s=>s>0)||signos.every(s=>s<0)){material=true;break;}
-      }
-      assert.ok(material,"Puente sin apoyo en una mejilla");
-    }
-  }
+  comprobarMejillas(datos.partes.find(p=>p.id===267),3);
 });
 
 test("inventario, continuidad del recorrido y estacado después del centrado",()=>{

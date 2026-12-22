@@ -17,7 +17,7 @@ header strong{font-size:21px;color:var(--verde);margin-right:10px}
 header span{font-size:16px;font-weight:650}
 main{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:18px;padding-bottom:20px;align-items:start}
 section,aside{background:var(--panel);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
-aside{padding:19px}
+aside{padding:19px;min-width:0}
 .barra{padding:12px 18px;flex-wrap:wrap}
 .barra,.grupo{font-size:13px}
 .grupo{flex-wrap:wrap}
@@ -60,5 +60,8 @@ input[type=range]{width:100%}
 #aviso,.alerta{color:var(--ambar)}
 #error{color:#ff8c91;padding:12px}
 #resultado{font-size:16px}
+#plan .grupo{justify-content:space-between}
+#revision select{text-overflow:ellipsis}
+.banco:has(#trayecto:not([hidden])) #lienzo{height:clamp(300px,52vh,720px)}
 @media(max-width:960px){main{grid-template-columns:1fr}header,main{padding-inline:12px}header span{display:none}#lienzo{height:35vw;min-height:245px}}
 @media(max-width:570px){header{flex-wrap:wrap;gap:9px;padding-block:10px}nav{order:3;width:100%}nav button{flex:1}button,select{padding:6px 9px}main{padding-inline:7px}#lienzo{min-height:205px}.barra{padding:10px}.resumen{grid-template-columns:repeat(2,1fr);gap:10px}.resumen div:nth-child(odd){border:0;padding:0}#mando,#trayecto{padding-inline:10px}th,td{font-size:11px;padding:5px 2px}#rotulos b{font-size:11px}.grupo{gap:5px}#vistas{font-size:12px}}

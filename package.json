@@ -20,7 +20,8 @@
     "build:trenes": "node trenes/compilar.mjs",
     "medir:trenes": "node trenes/compilar.mjs --medir",
     "inspeccion:trenes": "node trenes/compilar.mjs --inspeccion",
-    "test:trenes": "node trenes/compilar.mjs --check && node --test tests/trenes.test.js && node tests/visor-trenes.cjs"
+    "test:trenes": "node trenes/compilar.mjs --check && node --test tests/trenes.test.js && node tests/visor-trenes.cjs",
+    "test:portas": "node tests/portas.mjs"
   },
   "dependencies": {
     "three": "0.160.0"

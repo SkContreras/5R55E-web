@@ -56,26 +56,33 @@
   <p id="apoyo"></p>
   <div id="red">
     <h2>Uniones entre piezas</h2>
-    <div class="grupo"><button id="estricto">Solo medidas</button><button id="todos">Con puentes</button></div>
     <p id="estado"></p>
     <details><summary>Revisar las 9 uniones</summary><div id="uniones"></div></details>
     <h2>Fijaciones del banco</h2><div id="utiles"></div>
   </div>
   <details><summary>Retirar satélites</summary><div id="satelites"></div></details>
-  <p class="nota">Cambiar el montaje reinicia el ensayo. Par, carga, apoyos y puentes son estimados. Las fijaciones sustituyen temporalmente a las bandas y embragues.</p>
+  <p class="nota">Cambiar el montaje reinicia el ensayo. Par, carga y apoyos son estimados. Las fijaciones sustituyen temporalmente a las bandas y embragues.</p>
 </aside>
 <aside id="revision" hidden>
   <h2>Inspección de armado</h2>
+  <label>Vista<select id="analisis"><option value="secuencia">Secuencia de montaje</option><option value="diagnostico">Pruebas de interferencia</option></select></label>
+  <div id="plan">
+    <label>Paso<select id="etapa"></select></label>
+    <div class="grupo"><button id="anterior" aria-label="Paso anterior">←</button><button class="primario" id="reproducir">Reproducir</button><button id="siguiente" aria-label="Paso siguiente">→</button></div>
+    <p id="avancePlan"></p>
+    <p>Los pasos 1–30 corresponden al porta 360 y los pasos 31–60 al 374. Desde el 61 se unen los conjuntos. El porta 267 se prepara en el <a href="od.html#armado">banco OD</a>.</p>
+    <p>Secuencia estimada. Los topes representan el material del propio perno. Las herramientas, los rodamientos de empuje y los seguros externos quedan fuera del ensayo.</p>
+    <a href="docs/trenes-secuencia.csv">Recorridos por paso · CSV</a>
+  </div>
+  <div id="alternativas" hidden>
   <label>Conjunto<select id="tren"><option value="f">Avance · 359–367</option><option value="b">Baja / reversa · 373–381</option></select></label>
   <label>Maniobra<select id="tipo"></select></label>
   <label>Móvil → fija<select id="maniobra"></select></label>
   <p id="balance"></p>
-  <h2>Resultado del conjunto</h2>
-  <p class="alerta">Armado bloqueado</p>
-  <p>Los pernos cruzan las mejillas. La entrada helicoidal libera los dientes y tropieza con el porta. El ensayo de giro parte de las piezas ya asentadas.</p>
-  <p>El elemento ámbar se mueve respecto del gris. El punto rojo identifica una intersección medida. Arrastra para girar y usa la rueda para acercarte.</p>
-  <p>J identifica la jaula, P el vástago y A las dos arandelas del satélite indicado.</p>
-  <a href="docs/trenes-montaje.csv">Descargar barridos CSV</a>
+  <p>Se prueban también entradas desde la cara opuesta y extracciones con topes. El punto rojo señala una intersección de las superficies.</p>
+  <a href="docs/trenes-montaje.csv">Pruebas locales · CSV</a>
+  </div>
+  <p class="nota">El ámbar señala qué se mueve o se conforma. Arrastra para girar y usa la rueda para acercarte.</p>
 </aside>
 </main>
 <!-- VISOR -->

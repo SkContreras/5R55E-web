@@ -4,7 +4,7 @@
 
 **En el modelo hay una ruta de armado sin cruces detectados.** El banco reproduce 20 maniobras desde piezas separadas. Conserva ambas mejillas unidas y el anillo del sensor en su sitio. En servicio se recibe el porta con los satélites ya cautivos.
 
-[Abrir el banco descargado](../od.html#armado) · [Descargar HTML autónomo](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-od/od.html) · [Barridos del armado](od-montaje.csv) · [Ensayo de giro](od-contactos.csv)
+[Abrir el banco descargado](../od.html#armado) · [Descargar HTML autónomo](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-portas/od.html) · [Barridos del armado](od-montaje.csv) · [Ensayo de giro](od-contactos.csv)
 
 ## Qué se pudo verificar en las fuentes
 
@@ -82,12 +82,14 @@ La [dinámica](../od/contacto.js) conserva un ángulo y una velocidad independie
 
 ### Respuestas medidas del banco
 
+La [conexión de la corona 266 con la flecha 274](trenes.md) añade alojamientos al lado del cubo. Se recalcularon la masa, la inercia de la corona, los recorridos y la respuesta del banco OD. El dentado de trabajo frente a los satélites conserva los mismos triángulos.
+
 Condiciones **estimadas** de ensayo de +1 N·m en 267, carga resistente máxima de 0,4 N·m en 266 y solar sujeto, partiendo del reposo. El tiempo y las velocidades de la tabla se **midieron en el modelo**.
 
 | Satélites instalados | Primer contacto con 266 | Porta a 50 ms | Corona a 50 ms |
 |---|---:|---:|---:|
-| 268, 269 y 270 | 4,25 ms | 31,07 rpm | 41,27 rpm |
-| 268 y 269 | 4,15 ms | 32,16 rpm | 42,70 rpm |
+| 268, 269 y 270 | 4,25 ms | 30,23 rpm | 40,15 rpm |
+| 268 y 269 | 4,15 ms | 31,25 rpm | 41,51 rpm |
 | Ninguno | Sin contacto | 144,04 rpm | 0,00 rpm |
 
 En la configuración completa, el primer contacto con el solar ocurre a 4,95 ms. Los dos tiempos de inicio se repitieron con el par invertido y se invirtieron los sentidos de giro. La prueba contrasta el primer impulso con el paso en que el movimiento libre invadiría un flanco. La corona permanece inmóvil hasta recibir reacción.
@@ -103,7 +105,7 @@ Quitar un satélite conserva caminos redundantes. Cambian la inercia orbital, el
 | Revisión anterior con interpolación periódica | 48 | 720 | 89 |
 | Cálculo directo en las caras candidatas del diente actual | 48 | 720 | 0 |
 
-La primera versión del banco, previa al despiece del 267, introducía errores de interpolación y acumulaba la diferencia entre los extremos de cada paso. Se preserva [el CSV histórico](od-interpolacion.csv) como evidencia del fallo. En la versión final hubo 201 observaciones con carga. La separación máxima medida en esas observaciones fue de 1,97 × 10⁻⁶ mm o menos. Es un residuo numérico. La comprobación independiente es discreta y no certifica ausencia de contacto indeseado en cada instante. Las columnas de distancia vacías corresponden a parejas para las que solo se buscó cruce.
+La primera versión del banco, previa al despiece del 267, introducía errores de interpolación y acumulaba la diferencia entre los extremos de cada paso. Se preserva [el CSV histórico](od-interpolacion.csv) como evidencia del fallo. En la versión final hubo 194 observaciones con carga. La separación máxima medida en esas observaciones fue de 1,95 × 10⁻⁶ mm o menos. Es un residuo numérico. La comprobación independiente es discreta y no certifica ausencia de contacto indeseado en cada instante. Las columnas de distancia vacías corresponden a parejas para las que solo se buscó cruce.
 
 Como comprobación adicional se sustituyeron únicamente los triángulos del 267 en la geometría archivada de la auditoría y se reaplicaron sus 26 transformaciones de ensamble, incluido el reposo. Se comparó el porta con las otras 409 referencias en cada posición mediante el mismo criterio de cruces. Se detectaron cero cruces transversales. Esta comprobación no cubre la inserción del OD dentro de la carcasa.
 

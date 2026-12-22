@@ -2,17 +2,17 @@
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
-## Fase 6 · Los tres trenes por contacto
+## Fase 6 · Portas 360 y 374 y conexión de los tres trenes
 
-[Descargar el banco 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-tres-trenes/trenes.html) · [Método, resultados y límites](docs/trenes.md) · [Armado](docs/trenes-montaje.csv) · [Contactos](docs/trenes-giro.csv) · [Ensayos](docs/trenes-ensayos.csv)
+[Descargar el banco 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-portas/trenes.html) · [Fotos, manuales y resultados](docs/trenes.md) · [Secuencia](docs/trenes-secuencia.csv) · [Contrapruebas](docs/trenes-montaje.csv) · [Contactos](docs/trenes-giro.csv) · [Ensayos](docs/trenes-ensayos.csv)
 
-El [banco](trenes.html) calcula el giro de los planetarios de sobremarcha, avance y baja/reversa a partir del par, la carga, las inercias, los flancos y las fijaciones seleccionadas. Se pueden retirar satélites y desconectar individualmente los cinco puentes ideales. Solo cuatro de las nueve interfaces entre piezas muestran bloqueo angular medible. Con los puentes retirados, la corona OD gira y la salida queda quieta.
+En [Armado](trenes.html#armado) puedes seguir los 73 pasos del montaje de banco, desde los satélites y las arandelas hasta la inserción de los trenes. Los 1.118 barridos de esa ruta quedaron libres de cruces. En **Pruebas de interferencia** se conservan los intentos fallidos, incluida la extracción de los pernos tras formar sus topes.
 
-**El armado de avance y baja/reversa sigue bloqueado.** En [Armado](trenes.html#armado) se pueden examinar los cruces entre pernos y mejillas y los intentos de inserción de solares y coronas. El giro se ensaya desde la posición asentada. El visor de las 410 referencias conserva su simulación anterior.
+En [Giro por contacto](trenes.html) las siete uniones desmontables toman carga al cerrarse el juego. Los dos solares son extremos de una sola pieza 7D063. El ensayo mantiene las fijaciones externas que sustituyen a bandas y embragues. El método de fabricación de los portas y tres perfiles de acople siguen estimados. Las relaciones calculadas difieren de las nominales. El visor de 410 referencias incorpora la geometría revisada y conserva la simulación general de fase 5.
 
 ## Fase 6 · Banco de sobremarcha OD
 
-[Descargar el ensayo 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-od/od.html) · [Consultar método, resultados y límites](docs/od.md) · [Ver 720 comprobaciones de malla](docs/od-contactos.csv)
+[Descargar el ensayo 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-portas/od.html) · [Consultar método, resultados y límites](docs/od.md) · [Ver 720 comprobaciones de malla](docs/od-contactos.csv)
 
 En [Armado](od.html#armado) puedes avanzar por los 20 pasos del despiece del porta 267, colocar los tres pernos y seguir la entrada helicoidal de la corona y el solar. El [barrido de montaje](docs/od-montaje.csv) comprueba las trayectorias y conserva los intentos fallidos. Ford documenta la inspección del estacado y la sustitución del conjunto. La secuencia interna y la forma de los topes son estimadas.
 

@@ -21,31 +21,26 @@ function casilla(contenedor,texto,valor,activo){
 for(const [k,a,b,n] of utiles)casilla("utiles",n+" · "+a+(b?"–"+b:""),k,inicial.includes(k));
 for(const {a,b,tipo,hi,lo} of datos.enlaces){
   const nombre=a+"–"+b;
-  if(tipo==="sin bloqueo")casilla("uniones",nombre+" · puente ideal",a+"-"+b,true);
-  else{
-    const p=document.createElement("small");
-    p.textContent=nombre+" · "+(tipo==="flancos"?"juego "+numero((hi-lo)*180/Math.PI,3)+"°":tipo);
-    $("uniones").append(p);
-  }
+  const p=document.createElement("small");
+  p.textContent=nombre+" · "+(tipo==="flancos"?"juego "+numero((hi-lo)*180/Math.PI,3)+"°":
+    tipo==="sección"?"sección del solar único":tipo);
+  $("uniones").append(p);
 }
 function arrancar(){
   pausa();
   $("inicio").textContent="Iniciar";
   $("error").hidden=true;
   const modo=$("modo").value,conjunto=modo==="conjunto";
-  const puentes=lista("uniones").filter(i=>i.checked).map(i=>i.value);
   const fijar=lista("utiles").filter(i=>i.checked).map(i=>i.value);
   const ausentes=lista("satelites").filter(i=>i.checked).map(i=>+i.value);
-  s=banco(datos,{modo,puentes,fijar,ausentes,par:+$("par").value,carga:+$("carga").value});
+  s=banco(datos,{modo,fijar,ausentes,par:+$("par").value,carga:+$("carga").value});
   ref={x:0,y:0,ms:0};
   tomas.clear();$("intervalos").replaceChildren();
   $("apoyo").textContent=conjunto?"Entrada por el porta OD. Carga viscosa en la flecha de salida.":
     modo==="b"?"Porta 374 fijo. Par al solar 381.":"Solar "+(modo==="o"?271:367)+" fijo. Par a "+s.entrada+".";
   $("red").hidden=!conjunto;
-  $("estado").textContent="4 uniones con flancos medidos · "+puentes.length+" de 5 puentes ideales activos.";
-  marca("todos",puentes.length===5);marca("estricto",!puentes.length);
-  $("aviso").textContent=(conjunto&&!puentes.includes("266-274")?"La corona OD no arrastra la flecha 274. ":"")+
-    (modo==="o"?"El ensayo parte del OD ensamblado.":"Armado bloqueado. Giro calculado desde la posición asentada.");
+  $("estado").textContent=s.estrias.length+" uniones por flancos · solar doble 7D063 en tres secciones.";
+  $("aviso").textContent="Geometría estimada. Los juegos se miden sobre las mallas del banco.";
   $("ent").textContent=s.entrada;$("sal").textContent=s.salida;
   pintar();
 }
@@ -64,16 +59,18 @@ function cambiarModo(){
 }
 function pintar(){
   const {q,w,entrada:x,salida:y,pasos}=s;
-  const v=montaje?$("tren").value:$("vista").value;
+  const v=montaje?(ruta.k??$("tren").value):$("vista").value;
   $("rotulos").hidden=v!=="tres";
   $("interior").parentElement.hidden=v==="linea";
   vista.actualizar(s,v,$("interior").checked&&v!=="linea",montaje?ruta:null,+$("cursor").value);
   if(montaje){
     const t=+$("cursor").value;
     $("porcentaje").textContent=numero(t*100,3)+" %";
-    $("detalle").textContent=ruta.punto&&Math.abs(t-ruta.t)<1e-8?
+    const d=(ruta.desde??ruta.d).map((n,i)=>n*(1-t)+(ruta.hasta?.[i]??0)*t);
+    $("detalle").textContent=ruta.moviles?.[0]?.[0]==="T"?"Conformado estimado de ambos extremos a volumen constante.":
+      ruta.punto&&Math.abs(t-ruta.t)<1e-8?
       "Cruce medido en X, Y, Z = ("+ruta.punto.map(n=>numero(n,3)).join(" · ")+") mm. La marca señala dónde se cruzan las superficies.":
-      "Desplazamiento respecto al asiento "+numero((1-t)*Math.hypot(...ruta.d),3)+" mm · giro "+numero((1-t)*ruta.d[0]*ruta.pendiente*180/Math.PI,2)+"°";
+      "Desplazamiento respecto al asiento "+numero(Math.hypot(...d),3)+" mm · giro "+numero(d[0]*(ruta.helice??ruta.pendiente)*180/Math.PI,2)+"°";
     return;
   }
   $("tiempo").textContent=numero(pasos*dt*1000,2)+" ms";
@@ -137,16 +134,60 @@ $("inicio").onclick=()=>{
 $("paso").onclick=()=>{pausa();avanzar(1);pausa();};
 $("reiniciar").onclick=arrancar;
 $("ajustes").onchange=e=>e.target.id==="modo"?cambiarModo():arrancar();
-for(const id of ["todos","estricto"])$(id).onclick=()=>{
-  for(const i of lista("uniones"))i.checked=id==="todos";
-  arrancar();
-};
 $("vista").onchange=$("interior").onchange=pintar;
 $("centrar").onclick=vista.centrar;
 const rutas=()=>datos.rutas.filter(r=>datos[$("tren").value].partes.some(p=>p.id===parseInt(String(r.a).replace(/^\D/,""))));
-for(const tipo of ["helicoidal","recta","radial","radial con perno","arandelas","perno en asiento","perno en casquillo"]){
+for(const tipo of new Set(datos.rutas.map(r=>r.tipo))){
   $("tipo").add(new Option(tipo[0].toUpperCase()+tipo.slice(1),tipo));
 }
+$("tipo").value="helicoidal";
+for(const e of datos.etapas)$("etapa").add(new Option(e.numero+" · "+e.nombre,e.numero));
+let animacion;
+function pararPaso(){
+  cancelAnimationFrame(animacion);
+  animacion=null;
+  $("reproducir").textContent="Reproducir";
+}
+function etapa(){
+  pararPaso();
+  ruta=datos.etapas[$("etapa").selectedIndex];
+  $("anterior").disabled=ruta.numero===1;
+  $("siguiente").disabled=ruta.numero===datos.etapas.length;
+  $("titulo").textContent=(nombres[ruta.k]??"Conjunto")+" · "+ruta.nombre;
+  $("avancePlan").textContent="Paso "+ruta.numero+" de "+datos.etapas.length+
+    (ruta.solidarias.length?" · El tambor "+ruta.solidarias.join(", ")+" gira con el porta durante la inserción.":"");
+  $("resultado").textContent=ruta.fallos.length?"Revisar interferencia":("Recorrido libre · "+ruta.total+" pares comprobados");
+  $("resultado").style.color=ruta.fallos.length?"var(--ambar)":"var(--verde)";
+  $("testigo").hidden=true;
+  $("cursor").disabled=false;
+  $("cursor").value=0;
+  pintar();
+}
+$("etapa").onchange=etapa;
+for(const [id,n] of [["anterior",-1],["siguiente",1]])$(id).onclick=()=>{
+  $("etapa").selectedIndex+=n;
+  etapa();
+};
+$("reproducir").onclick=()=>{
+  if(animacion!=null)return pararPaso();
+  $("reproducir").textContent="Pausa";
+  const inicio=performance.now(),t=+$("cursor").value%1;
+  function cuadroPaso(ahora){
+    const f=Math.min(1,t+(ahora-inicio)/3000);
+    $("cursor").value=f;
+    pintar();
+    if(f<1)animacion=requestAnimationFrame(cuadroPaso);else pararPaso();
+  }
+  animacion=requestAnimationFrame(cuadroPaso);
+};
+function analisis(){
+  pararPaso();
+  const plan=$("analisis").value==="secuencia";
+  $("plan").hidden=!plan;
+  $("alternativas").hidden=plan;
+  if(plan)etapa();else opciones();
+}
+$("analisis").onchange=analisis;
 function ir(){
   $("cursor").value=ruta.t??1;
   pintar();
@@ -174,14 +215,15 @@ function opciones(){
 }
 $("tipo").onchange=$("tren").onchange=opciones;
 $("maniobra").onchange=seleccionar;
-$("testigo").onclick=ir;$("cursor").oninput=pintar;
+$("testigo").onclick=ir;$("cursor").oninput=()=>{pararPaso();pintar();};
 function seccion(){
   pausa();
   montaje=location.hash==="#armado";
   marca("armado",montaje);marca("giro",!montaje);
   for(const id of ["ajustes","mando","vistas","pie"])$(id).hidden=montaje;
   for(const id of ["revision","trayecto","titulo"])$(id).hidden=!montaje;
-  if(montaje)opciones();else pintar();
+  pararPaso();
+  if(montaje)analisis();else pintar();
 }
 $("armado").onclick=()=>location.hash="armado";
 $("giro").onclick=()=>location.hash="giro";

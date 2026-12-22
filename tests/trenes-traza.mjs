@@ -4,8 +4,7 @@ import {banco,dt} from "../trenes/mecanica.js";
 import {writeFileSync} from "node:fs";
 export function traza(datos,archivo="transitorio",fijar){
 
-  const puentes=datos.enlaces.filter(e=>e.tipo==="sin bloqueo").map(e=>e.a+"-"+e.b);
-  const s=banco(datos,{puentes,fijar});
+  const s=banco(datos,{fijar});
   const tomas=new Map(),filas=["paso,ms,rad_267,rad_228,rad_s_267,rad_s_228,contactos,trabajo_J,energia_J"];
   const q=[];
   for(let j=0;j<=4000;j++){

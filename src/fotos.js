@@ -623,7 +623,7 @@ const photoKinds = { p: "Pieza", c: "Conjunto", v: "Variante", s: "Pendiente" },
       [
         "Engrane solar · avance",
         "Camisa de entrada",
-        "Unión del solar común",
+        "Cuello del solar doble",
         "Engrane solar · baja y reversa",
       ],
       "https://maktrans.net/image/cache/catalog/easyphoto/35702/solnechnaya-shesternya-planetarnyh-peredach-forward-rear-ford-a4ld-4r44e-4r55e-5r55e-97gt-7d064-bc-74dt-7a348-aa-27-h-27-zubev-nar-41-20-mm-shell-s-otverstiyami-pod-datchik-skorosti-1-800x800.jpg",
