@@ -15,14 +15,19 @@ function ortogonal(n,U){
   for(const u of U){
     const f=producto(d,u);
     l.push(f);
-    sumar(d,u,-f);
+    if(f)sumar(d,u,-f);
   }
   return {d,l,cuadrado:producto(d,d)};
 }
 
 export function proyectar(filas,libre){
   const x=libre.slice(), activas=[], U=[], L=[];
-  const margen=f=>f.b+producto(f.n,x);
+  function margen(f){
+    if(!f.indices)return f.b+producto(f.n,x);
+    let v=0;
+    for(const i of f.indices)v+=f.n[i]*x[i];
+    return f.b+v;
+  }
   function anexar({d,l,cuadrado}){
     const r=Math.sqrt(cuadrado);
     for(let i=0;i<d.length;i++)d[i]/=r;

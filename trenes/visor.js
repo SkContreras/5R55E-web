@@ -3,6 +3,7 @@ import {abrir} from "../od/superficies.js";
 import {escena} from "./escena.js";
 import {prepararBanco,banco,dt} from "./mecanica.js";
 
+import {inerciaRanger} from "./vehiculo.js";
 import {equilibrio} from "./equilibrio.js";
 import {ford} from "./referencia.js";
 import {ensayo} from "../src/ordenes.js";
@@ -15,7 +16,7 @@ const numero=(n,k=1)=>{
   const valor=n.toFixed(k);
   return (+valor===0?Math.abs(n).toFixed(k):valor).replace(".",",").replace("-","−");
 };
-const rpm=w=>numero(w*30/Math.PI);
+const rpm=w=>numero(w*30/Math.PI,w!==0&&Math.abs(w)<1?3:1);
 const marca=(id,valor)=>$(id).setAttribute("aria-pressed",String(valor));
 const lista=id=>[...$(id).querySelectorAll("input")];
 const tMax=+$("progreso").max;
@@ -83,7 +84,7 @@ function actualizarEquilibrio(opciones){
     if(coincide)vector=id;
   }
   // El objeto de régimen es independiente del estado angular transitorio.
-  objetivo=banco(datos,opciones);
+  objetivo=banco(datos,{...opciones,precarga:false});
   try{estable=equilibrio(objetivo,opciones.par,opciones.carga);}
   catch(error){estable={relacion:null,motivo:"No se pudo cerrar el balance. "+error.message};}
   const rel=estable.relacion,refFord=ford[vector];
@@ -118,7 +119,8 @@ function parametros(){
   const ausentes=lista("satelites").filter(i=>i.checked).map(i=>+i.value);
   const modo=$("modo").value;
   if(modo==="conjunto"&&+$("retirar").value)ausentes.push(+$("retirar").value);
-  return {modo,mando:mando(),invertidas,mu:+$("mu").value,perfiles:!!+$("perfiles").value,ausentes,par:+$("par").value,carga:+$("carga").value};
+  const inicio=modo==="conjunto"?$("lanzamiento").value:"banco";
+  return {modo,inerciaCarga:inicio==="banco"?0:inerciaRanger,precarga:inicio==="freno",mando:mando(),invertidas,mu:+$("mu").value,perfiles:!!+$("perfiles").value,ausentes,par:+$("par").value,carga:+$("carga").value};
 }
 function arrancar(){
   pausa();
@@ -128,9 +130,16 @@ function arrancar(){
   const opciones=parametros();
   s=banco(datos,opciones);
   actualizarEquilibrio(opciones);
-  ref={x:0,y:0,ms:0};
+  ref={x:s.q[s.entrada],y:s.q[s.salida],ms:0};
+  $("antes").hidden=$("condicion").hidden=!conjunto;
+  $("masa").hidden=!s.inerciaCarga;
+  $("inerciaExt").textContent="J externa · "+numero(s.inerciaCarga,3)+" kg·m²";
+  $("condicion").textContent=s.apoyoInicial?
+    "El par ya tomó los juegos. Reacción previa en el freno de "+numero(s.apoyoInicial.reaccion,3)+" N·m. Se suelta al iniciar.":
+    opciones.precarga?"Sin apoyo estático. Se parte con los juegos centrados."+(s.errorAsiento?" "+s.errorAsiento:""):
+    "Los juegos empiezan centrados. Al tomar contacto, el cociente puede ser muy alto si la salida apenas se mueve.";
   tomas.clear();$("intervalos").replaceChildren();
-  $("apoyo").textContent=conjunto?"Entrada por el porta OD. Carga viscosa en la flecha de salida.":
+  $("apoyo").textContent=conjunto?"Par en el porta OD. La carga viscosa se suma a la inercia seleccionada.":
     "Freno auxiliar de 1 N·m en "+({b:374,o:271,f:367})[modo]+". Par a "+s.entrada+".";
   $("red").hidden=$("mediciones").hidden=!conjunto;
   $("estado").textContent=s.estrias.length+" uniones por flancos · solar doble 7D063 en tres secciones.";
@@ -178,8 +187,9 @@ function pintar(){
   $("rpmE").textContent=rpm(w[x])+" rpm";$("rpmS").textContent=rpm(w[y])+" rpm";
   $("cuenta").textContent=s.contactos.filter(f=>!f.cara&&f.impulso>0).length;
   const dx=q[x]-(ref?.x??0),dy=q[y]-(ref?.y??0);
-  $("rel").textContent=dy?numero(dx/dy,4):"—";
-  $("desde").textContent="· desde "+ref.ms+" ms";
+  const cociente=dy?dx/dy:null;
+  $("rel").textContent=cociente==null?"—":Math.abs(cociente)>=1e4?cociente.toExponential(2).replace(".",","):numero(cociente,4);
+  $("desde").textContent="· desde "+numero(ref.ms,0)+" ms";
   $("rel").title="Giro de entrada dividido entre giro de salida";
   $("tomas").textContent=s.estrias.map(e=>{
     const t=tomas.get(e.a);
@@ -209,20 +219,20 @@ function pintar(){
   }
 }
 function pausa(){
-  activo=false;cancelAnimationFrame(cuadro);
+  activo=false;cancelAnimationFrame(cuadro);limite=tMax;
   $("inicio").textContent=s?.pasos>=tMax?"Repetir":s?.pasos?"Continuar":"Iniciar";
 }
 function avanzar(n){
   try{
     for(let j=0;j<n&&s.pasos<tMax;j++){
       const x=s.entrada,y=s.salida;
-      if(s.pasos%1000===0)ref={x:s.q[x],y:s.q[y],ms:s.pasos*dt*1000};
+      if(s.pasos%1000===0)ref={x:s.q[x],y:s.q[y],ms:s.pasos*(dt*1000)};
       s.avanzar();
       for(const f of s.contactos)if(f.tipo==="estría"&&f.impulso>0&&!tomas.has(f.a))tomas.set(f.a,s.pasos*dt*1000);
       if(s.pasos%1000===0){
         const fila=$("intervalos").insertRow();
         const dx=s.q[x]-ref.x,dy=s.q[y]-ref.y;
-        for(const valor of [ref.ms+"–"+(ref.ms+50),numero(dx,5),numero(dy,5),dy?numero(dx/dy,4):"—"])
+        for(const valor of [ref.ms+"–"+(ref.ms+50),numero(dx,8),numero(dy,8),dy?numero(dx/dy,4):"—"])
           fila.insertCell().textContent=valor;
       }
     }
@@ -232,8 +242,11 @@ function avanzar(n){
   pintar();
   if(s.pasos===tMax)pausa();
 }
+let limite=tMax;
 function animar(){
-  avanzar(+$("ritmo").value);
+  const n=Math.min(+$("ritmo").value,limite-s.pasos);
+  avanzar(n);
+  if(s.pasos>=limite)pausa();
   if(activo)cuadro=requestAnimationFrame(animar);
 }
 $("inicio").onclick=()=>{
@@ -242,6 +255,14 @@ $("inicio").onclick=()=>{
   activo=true;$("inicio").textContent="Pausa";
   cuadro=requestAnimationFrame(animar);
 };
+$("ventana").onclick=()=>{
+  pausa();
+  if(s.pasos===tMax)arrancar();
+  limite=Math.min(tMax,s.pasos+1000);
+  activo=true;$("inicio").textContent="Pausa";
+  cuadro=requestAnimationFrame(animar);
+};
+$("lanzamiento").onchange=arrancar;
 $("paso").onclick=()=>{pausa();avanzar(1);pausa();};
 $("reiniciar").onclick=arrancar;
 $("ajustes").onchange=e=>{

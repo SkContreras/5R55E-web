@@ -6,8 +6,8 @@
 
 ## Cómo repetir un ensayo
 
-1. En *Marchas*, elige **Tres trenes conectados**. El par actúa en el porta 267. La carga viscosa se aplica en la flecha 228. El ensayo arranca con el circuito estabilizado y los ejes en reposo.
-2. Selecciona palanca D, activa SSA y SSC, deja SSB y SSD apagados y EPC en 0,32. Pulsa **Iniciar**. Elige una fila de la tabla para ver sus piezas. Al ocultar tambor y cubo se ven el paquete, el pistón y los resortes.
+1. En *Marchas*, elige **Tres trenes conectados**. El par actúa en el porta 267. La carga viscosa se aplica en la flecha 228. Los tres ensayos arrancan con presión estabilizada y los ejes en reposo. **Ranger · al soltar el freno** toma el juego antes de iniciar. **Ranger · sin precarga** arranca con los juegos centrados. **Banco · sin vehículo** conserva el ensayo inicial.
+2. Selecciona palanca D, activa SSA y SSC, deja SSB y SSD apagados y EPC en 0,32. Pulsa **Iniciar** o **+ 50 ms**. Elige una fila de la tabla para ver sus piezas. Al ocultar tambor y cubo se ven el paquete, el pistón y los resortes.
 3. Con el banco en movimiento cambia las señales. Se conservan las posiciones, velocidades y el calor. El relevo de las cámaras usa la transición estimada del modelo de actuadores. La tabla muestra la presión neta de pilotaje, la holgura, los dos límites de par, el mayor deslizamiento entre caras y la energía disipada. El par es el que recibe el lado de acero, el tambor o la pista interior.
 4. Para observar patinamiento, prueba 40 N·m y μ de 0,01. Para desmontar una pieza abre **Fallas mecánicas**. Compara los resultados con la pasta 331 retirada, sin el resorte 336 o con una rueda libre invertida. Al cambiar componentes o cargas se inicia un ensayo desde reposo.
 5. En **22 recorridos** la reproducción de los seis casos bloqueados se detiene en la intersección calculada. Pulsa **Ver entrada libre** para comparar. Un recorrido bloqueado en una dirección puede estar libre por el extremo contrario. La secuencia de 73 pasos pertenece al subconjunto de planetarios.
@@ -86,16 +86,49 @@ El [integrador](../trenes/mecanica.js) usa 64 coordenadas de rotor antes de agru
 
 Los nombres de marcha identifican [vectores de prueba](../src/ordenes.js). Se aplican 1 N·m al porta 267 y una carga viscosa de 0,02 N·m·s/rad al eje 228. La [tabla de Ford](https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/5R44E%20and%205R55E%20Automatic%20Transmission/Geartrain/) se usa en la [comparación](../trenes/referencia.js), después del cálculo. El [cuadro de aplicación](https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Specifications/Mechanical%20Specifications/Automatic%20Transaxle%2FTransmission/Band%2FClutch%20Application%20Chart/) permite comprobar los elementos activos.
 
-| Ensayo | Arranque 50–100 ms | Equilibrio | Ford | Diferencia de equilibrio |
-|---|---:|---:|---:|---:|
-| D1 | 1,9008 | 2,4737 | 2,47 | +0,15 % |
-| D2 | 1,7619 | 1,8553 | 1,87 | −0,79 % |
-| D3 | 1,9008 | 1,4737 | 1,47 | +0,25 % |
-| D4 | 2,1444 | 1,0000 | 1,00 | 0,00 % |
-| D5 | 1,9639 | 0,7500 | 0,75 | 0,00 % |
-| R | — | −2,1111 | −2,10 | +0,53 % |
+## Cómo cambia el arranque
 
-**Arranque por contacto.** Se divide el incremento angular de 267 entre el de 228 en la ventana original. En D2 la unión 374–382 recibe el primer impulso a 118,2 ms. En R lo recibe a 148,3 ms y en M1 a 122,7 ms. La raya indica que la salida no giró durante ese intervalo. En R el cociente de 150 a 200 ms es −1,9827. La [serie ampliada de seis arranques](trenes-arranque.csv) conserva 14 ventanas consecutivas de 50 ms por ensayo. Entre 650 y 700 ms resultan 1,4754 · 1,1972 · 1,3678 · 1,0000 · 0,7500 y −2,1107. En ese punto las primeras tres marchas no han demostrado convergencia a la solución media. Al final de D1 y D2 la rueda libre trasera no está transmitiendo par. Las velocidades siguen variando bajo la carga elegida.
+En el [informe interactivo](armado-pistas.html#relaciones), cada cociente proviene de los incrementos angulares de 267 y 228 durante 1 000 pasos contiguos. Una raya corresponde a salida inmóvil. Se incluyen los intervalos anteriores al cierre de las estrías sin recorte de cocientes grandes ni correcciones de velocidad.
+
+**De 0 a 50 ms desde reposo**
+
+| Ensayo | Banco | Ranger sin precarga | Al soltar el freno |
+|---|---:|---:|---:|
+| D1 | — | — | 2,4744 |
+| D2 | — | — | 1,8546 |
+| D3 | — | — | 1,4802 |
+| D4 | — | — | 1,0000 |
+| D5 | — | — | 0,7495 |
+| R | — | — | −2,0830 |
+
+**De 650 a 700 ms desde reposo**
+
+| Ensayo | Banco | Ranger sin precarga | Al soltar el freno |
+|---|---:|---:|---:|
+| D1 | 1,4754 | 2,4675 | 2,4709 |
+| D2 | 1,1972 | 1,8486 | 1,8475 |
+| D3 | 1,3678 | 1,4784 | 1,4789 |
+| D4 | 1,0000 | 1,0000 | 1,0000 |
+| D5 | 0,7500 | 0,7506 | 0,7504 |
+| R | −2,1107 | −2,0941 | −2,0874 |
+
+[84 lecturas del banco](trenes-arranque.csv) · [84 con masa y sin precarga](trenes-arranque-ranger.csv) · [84 al soltar el freno](trenes-arranque-freno.csv)
+
+### Carga y toma del juego
+
+**Inercia externa.** La EPA identifica la Ranger Pickup 2WD 4.0 automática L5 en los registros 1031372 y 1031373 del [archivo 01tstcar.csv](https://www.epa.gov/sites/default/files/2016-07/01tstcar.csv). Las columnas VC_DSN_ETW_MSR y VC_AXLE_RAT_MSR indican peso equivalente de ensayo de 3 750 lb y diferencial 3,55. Se pueden revisar las [definiciones oficiales](https://www.epa.gov/compliance-and-fuel-economy-data/data-cars-used-testing-fuel-economy). El [folleto de Ford, p. 6](https://www.therangerstation.com/resources/pdf_documents/2001_ford_ranger_brochure.pdf#page=6) muestra llanta P225/70R15 para la XLT 4×2. Se toma el radio geométrico de 0,348 m como aproximación al de rodadura. Son parámetros de referencia, pendientes de confirmar en esta camioneta.
+
+El [cálculo de la inercia](../trenes/vehiculo.js) parte de v = ω₂₂₈ × r / i. Al igualar las energías de traslación y rotación resulta J = m × (r / i)² = 16,345521834 kg·m² para la masa equivalente de 1 700,9713875 kg. Se añade sólo en 228 antes de construir la matriz de masas. El par viscoso previo depende de la velocidad, por lo que es cero al comienzo. La inercia se opone a la aceleración desde el primer impulso. El par en el porta sigue en 1 N·m y el coeficiente viscoso en 0,02 N·m·s/rad. Este ensayo reducido omite convertidor, motor, pendiente, deformación y resistencia al avance.
+
+**Qué fallaba en la comparación.** En D1 y D2 el banco liviano permite acelerar la salida y el porta trasero en el sentido de giro libre. La 385 no registra par en la última ventana. Al añadir la masa, la 385 toma reacción a los 149,05 y 150,65 ms respectivamente. En la última ventana soporta en promedio 1,448 y 1,084 N·m. En D3 la banda intermedia reacciona a los 143,05 ms en banco y a los 86 ms con masa. La reacción media en esa banda pasa de 0,117 a 0,472 N·m en los 50 ms finales. Los cambios de reacción se miden en el integrador. La [rueda libre](https://www.mathworks.com/help/sdl/ref/unidirectionalclutch.html) y el [juego entre engranes](https://www.mathworks.com/help/sdl/ug/gear-with-backlash.html) explican por qué el movimiento relativo y la posición inicial importan.
+
+**Soltar el freno.** El [cálculo de posiciones](../trenes/mecanica.js) equilibra el par con el eje de salida apoyado sólo durante la preparación. Resuelve desplazamientos mediante las mismas caras de diente, los mismos topes de estría y las mismas cotas de fricción que el cálculo dinámico. Cada incremento se proyecta en la métrica de las inercias. Si la búsqueda cruza varias facetas y no converge, se subdivide el paso de búsqueda estática y se conserva la proporción entre fuerzas. Para aceptar las posiciones se comprueban el desplazamiento residual, la reacción de apoyo y el balance de par en cada cuerpo con tolerancia relativa de 10⁻⁸. Si falta equilibrio se conserva el origen y el visor lo indica. La preparación no simula el tiempo de pisar el freno ni la fuerza hidráulica del sistema de frenos.
+
+Al iniciar, la restricción previa desaparece. Los giros, el trabajo y el calor empiezan en cero. La diferencia de ángulos se mide a partir de la posición ya asentada. Ninguna velocidad de régimen alimenta esta integración. Los resultados pueden variar por el ángulo de las facetas, la toma de otros juegos y las reacciones transitorias. Los valores de la tabla de Ford se consultan por separado.
+
+**Verificaciones.** Las [pruebas de dinámica](../tests/dinamica.test.js) contrastan la potencia integrada, la energía de la carga, el impulso en la flecha y la sensibilidad al par, a la masa y al desmontaje de la rueda libre. El [inspector de geometría](../tests/arranque-3d.mjs) verificó 8 370 pares centrales en seis marchas en el instante inicial, el primer paso y a los 50 ms. No detectó cruces en esas poses. Se conservan por separado las pruebas del banco sin vehículo.
+
+## Régimen y pruebas del banco sin vehículo
 
 **Equilibrio por separado.** El [cálculo estacionario](../trenes/equilibrio.js) empieza sin giro. Parte de los cuerpos presentes en el banco, las estrías con topes en ambos sentidos y los contactos posibles de cada engrane. Usa el paso medio de cada pareja y el signo obtenido del mapa de contacto. Proyecta los movimientos sobre las restricciones geométricas y resuelve las reacciones de embragues, bandas y ruedas libres dentro de sus límites de fricción. El tiempo de relajación de la iteración se obtiene de la inercia total dividida por la carga y no representa el tiempo de cambio. Se exige un residuo de par relativo de 10⁻¹⁰ y un error relativo de potencia de 10⁻⁸ como máximo. Si falta camino de par, carga, movimiento de salida o convergencia, no se presenta una relación. La animación media no corrige el integrador transitorio ni garantiza que éste alcance el equilibrio en un plazo determinado.
 
@@ -107,7 +140,7 @@ Los nombres de marcha identifican [vectores de prueba](../src/ordenes.js). Se ap
 
 **Prueba de deslizamiento.** A 40 N·m y μ de 0,01 se detectó disipación en avance y en la banda OD antes de los 20 ms. La prueba comprueba en cada paso los límites en ambos sentidos, el signo de la potencia disipada y el balance de energía. Al retirar el resorte 336 aumenta la fuerza de apriete del paquete de avance a igual presión. Al anular la presión de bomba se descargan los seis elementos hidráulicos. Las ruedas libres conservan su acción mecánica. Los [ensayos de componentes](../tests/trenes.test.js) comprueban los dos sentidos de ambas ruedas, incluida su inversión.
 
-**Límite observado.** En D3, a los 100 ms, el servo intermedio tiene 127,83 psi netos y la banda cerrada, pero el par de la banda es cero. La relación medida coincide con D1 en esa ventana. La presión en una cámara no basta para afirmar que la transmisión esté entregando la relación esperada.
+**Banco sin vehículo.** En D3, a los 100 ms, el servo intermedio tiene 127,83 psi netos y la banda cerrada, pero el par de la banda es cero. La relación medida coincide con D1 en esa ventana. La presión en una cámara no basta para afirmar que la transmisión esté entregando la relación esperada.
 
 [Elementos y calor](friccion-ensayos.csv) · [Relaciones y balance de par](trenes-ensayos.csv) · [Giro de los 31 elementos centrales](trenes-giro.csv) · [D2](trenes-transitorio.csv) · [Reversa](trenes-reversa.csv) · [Manual 1](trenes-retencion.csv)
 
@@ -121,7 +154,8 @@ Con Node, las dependencias del proyecto, Chromium y g++ disponibles, ejecutar de
 npm run inspeccion:friccion
 npm run inspeccion:cierre
 node trenes/medir-equilibrio.mjs
-node trenes/medir-arranque.mjs
+npm run medir:arranque
+npm run inspeccion:arranque
 node tests/pistas.mjs
 npm run test:trenes
 npm run test:portas

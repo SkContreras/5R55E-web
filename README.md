@@ -4,9 +4,11 @@ Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L c
 
 ## Marchas y medidas de las pistas
 
-[Probar el banco de marchas](https://skcontreras.github.io/5R55E-web/trenes.html#giro) · [Medidas y comparación con Ford](https://skcontreras.github.io/5R55E-web/docs/armado-pistas.html#relaciones) · [Equilibrio y residuos](docs/trenes-equilibrio.csv) · [Arranques](docs/trenes-arranque.csv)
+[Probar el banco de marchas](https://skcontreras.github.io/5R55E-web/trenes.html#giro) · [Medidas y comparación con Ford](https://skcontreras.github.io/5R55E-web/docs/armado-pistas.html#relaciones) · [Equilibrio y residuos](docs/trenes-equilibrio.csv) · [Al soltar el freno](docs/trenes-arranque-freno.csv) · [Sin precarga](docs/trenes-arranque-ranger.csv) · [Banco](docs/trenes-arranque.csv)
 
-Elige D1 a D5 o R. **Iniciar** integra el giro desde reposo. **Animar régimen** muestra el equilibrio calculado por separado con las cargas y los contactos del modelo. El banco obtiene 2,4737 · 1,8553 · 1,4737 · 1,0000 · 0,7500 y −2,1111. Segunda y reversa difieren de la tabla de Ranger 2001 a dos decimales. El informe identifica las cotas de las dos jaulas y la pista interior de baja de 2,70 pulgadas para el motor 4.0 L. La pista interior de sobremarcha sigue estimada.
+Elige una marcha y pulsa **+ 50 ms** o **Iniciar**. El ensayo de referencia parte del reposo con el freno recién liberado y la marcha puesta. En los primeros 50 ms, las relaciones medidas de D1, D2 y D3 son 2,4744 · 1,8546 · 1,4802. El [informe interactivo](https://skcontreras.github.io/5R55E-web/docs/armado-pistas.html#relaciones) compara tres condiciones de arranque en 14 intervalos de 50 ms y muestra el par medio en la salida. Se conserva el banco original sin la masa del vehículo.
+
+**Animar régimen** muestra el equilibrio calculado por separado con las cargas y los contactos del modelo. En régimen se obtiene 2,4737 · 1,8553 · 1,4737 · 1,0000 · 0,7500 y −2,1111. Segunda y reversa difieren de la tabla de Ranger 2001 a dos decimales. El informe identifica las cotas de las dos jaulas y la pista interior de baja de 2,70 pulgadas para el motor 4.0 L. La pista interior de sobremarcha sigue estimada.
 
 ## Armado y pistas de las ruedas libres
 

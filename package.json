@@ -22,7 +22,9 @@
     "inspeccion:trenes": "node trenes/compilar.mjs --inspeccion",
     "inspeccion:friccion": "node trenes/compilar.mjs --friccion",
     "inspeccion:cierre": "node trenes/cierre.mjs",
-    "test:trenes": "node trenes/compilar.mjs --check && node trenes/medir-equilibrio.mjs --check && node --test tests/trenes.test.js && node tests/visor-trenes.cjs",
+    "test:trenes": "node trenes/compilar.mjs --check && node trenes/medir-equilibrio.mjs --check && node --test tests/trenes.test.js tests/dinamica.test.js && node tests/visor-trenes.cjs && node tests/visor-arranque.cjs",
+    "medir:arranque": "node trenes/medir-arranque.mjs --sin-vehiculo && node trenes/medir-arranque.mjs && node trenes/medir-arranque.mjs --freno",
+    "inspeccion:arranque": "node tests/arranque-3d.mjs",
     "test:portas": "node tests/portas.mjs"
   },
   "dependencies": {

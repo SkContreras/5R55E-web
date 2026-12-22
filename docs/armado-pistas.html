@@ -21,7 +21,7 @@ article div{padding:20px}article p{font-size:15px}
 img{display:block;width:100%;height:auto}article a,footer,.fuentes{font-size:14px}
 .aviso{border-left:3px solid #ffbd69;background:#23242a;padding:15px 19px;max-width:none}
 table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}td,th{padding:9px 12px;border-bottom:1px solid #294052}
-h2{scroll-margin-top:20px}.datos td,.datos th{text-align:right}.datos th:first-child{text-align:left}.datos td:nth-child(3){font-weight:700;color:#ecf6ff}.datos tr:nth-child(2) td:last-child,.datos tr:last-child td:last-child{color:#ffbd69}
+h2,h3{scroll-margin-top:20px}
 td:last-child{color:#75e1cb}thead{color:#acc2d8;background:#132639}tbody tr:hover{background:#172635}
 footer{margin-top:30px;padding-top:18px;border-top:1px solid #294052}
 @media(max-width:680px){body{padding:0 14px 30px}nav{font-size:14px;gap:5px}.abrir{padding:8px}
@@ -32,8 +32,24 @@ td,th{padding:9px 3px}table{font-size:12px}th[scope=row]{white-space:nowrap}td:n
 .tiempo output{color:#6de3cb}.tiempo input{accent-color:#6de3cb;width:100%;margin:10px 0 4px;cursor:pointer}
 .tiempo div{display:flex;align-items:center;justify-content:space-between;color:#b9cad6;font-size:13px}
 .tiempo button{background:#192f45;color:#d5f1ef;font:inherit;border:1px solid #466177;border-radius:6px;padding:7px 12px;cursor:pointer}
-.datos td:nth-child(2){color:#80c7ff} .datos{font-variant-numeric:tabular-nums}
-@media(max-width:400px){.tiempo{font-size:14px;padding:12px}.datos td,.datos th{padding:10px 2px}}
+.datos{font-variant-numeric:tabular-nums}
+.datos td,.datos th{text-align:right}
+.datos th:first-child{text-align:left}
+.datos td:nth-child(2){color:#abbdd3}
+.datos td:nth-child(3){color:#80c7ff}
+.datos td:nth-child(4){font-weight:700;color:#6de3cb}
+.datos td:last-child{color:#ecf6ff}
+.datos button,select{font:inherit;border:1px solid #364f67;padding:6px 11px;border-radius:6px;background:#172839;color:#f3fbff;cursor:pointer}
+.datos button[aria-pressed=true]{background:#16443e;color:#74ead2;border-color:#57cfb9}
+.datos tr.elegida{background:#102635}
+.grafico{padding:16px 20px;border:1px solid #294052;background:#101f2e;border-radius:12px;margin:22px 0}
+.grafico h3,.grafico p{margin:6px 0 12px}
+.grafico h3{font-size:18px}
+.grafico svg{width:100%;display:block;height:auto;max-height:270px}
+.grafico .leyenda{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px}
+.leyenda b:before{content:"";display:inline-block;width:12px;height:3px;margin:0 5px 4px 0;background:currentColor}
+.leyenda b:nth-child(1){color:#abbdd3}.leyenda b:nth-child(2){color:#80c7ff}.leyenda b:nth-child(3){color:#6de3cb}
+@media(max-width:520px){.tiempo{font-size:14px;padding:12px}.datos td,.datos th{padding:8px 2px}.datos button{padding:5px}.datos{font-size:clamp(10px,3vw,13px);table-layout:fixed}.datos th:first-child{width:12%}.datos th:last-child{width:15%}.datos td:nth-child(3){overflow-wrap:normal}.grafico{padding:9px}.grafico .leyenda{font-size:12px}.grafico h3{font-size:16px}}
 </style></head>
 <body>
 <nav><a href="../index.html">5R55E · Visor general</a><a class="abrir" href="../trenes.html#revision">Abrir los 22 recorridos →</a></nav>
@@ -63,29 +79,38 @@ td,th{padding:9px 3px}table{font-size:12px}th[scope=row]{white-space:nowrap}td:n
 <div class="fuentes"><a href="https://d2q1ebiag300ih.cloudfront.net/uploads/instruction/file/1796/56600B-IN.pdf">Sonnax 56600B · p. 1 ↗</a><a href="https://at-cvt.com/product/A56654HA/">A56654HA · Transparts ↗</a><a href="https://maktrans.net/reverse-brake-drum-ford-4r44e-4r55e-5r44e-5r55e-total-drum-height-79-mm-inner-oe-of-overrunning-clutch-6830-mm-26-locking-elements-a4ld-79h-6830">Fotografías de catálogo ↗</a><a href="https://maktrans.net/baraban-zadnej-tormoznoj-lenty-ford-4R44E-4R55E-5R44E-5R55E-xl2p-7e193-aa-s-igolchatym-podshipnikom-obgonnaja-mufta-26-elementov-xl2p-7e193-aa">Tambor XL2P-7E193-AA ↗</a><a href="https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Automatic%20Transmission%20-%205R44E%20and%205R55E/Disassembly%20and%20Assembly%20of%20Subassemblies/Reverse%20Brake%20Drum/">Manual Ford ↗</a><a href="https://www.datacar-manualrepair.com/wp-content/uploads/2019/48/Ford-5R55E.pdf#page=50">ATSG p. 50 ↗</a><a href="https://www.datacar-manualrepair.com/wp-content/uploads/2019/48/Ford-5R55E.pdf#page=83">ATSG p. 83 ↗</a></div></div></article>
 
 <p>El <a href="https://www.explorerforum.com/forums/threads/5r55e-rebuild-diy-diary.428970/page-4">desarme fotografiado en Explorer Forum</a> permite reconocer el desgaste de la pista delantera y la posición de la trasera. Las levas se consideran apoyadas por resorte y pueden transmitir par en un sentido hasta su límite de fricción. La <a href="https://www.gmnbt.com/products/clutches/sprag-clutch-elements-400-series/">descripción de GMN</a> explica ese principio general. No se dispone de la curva de los resortes de Ford.</p>
-<h2 id="relaciones">Por qué cambiaba la relación de marcha</h2>
-<p>El banco anterior dividía los ángulos recorridos entre 50 y 100 ms. A los 100 ms todavía se estaban cerrando juegos. En segunda, la unión 374–382 empieza a transmitir par a los 118,2 ms. En reversa empieza a los 148,3 ms. El modelo también trataba la separación entre piezas de montaje como recorrido libre de las levas.</p>
-<p><strong>La relación es el giro de entrada dividido entre el de salida.</strong> La columna azul muestra el arranque en intervalos de 50 ms. El régimen es un cálculo separado de equilibrio de par con los dientes y los acoples del modelo. El signo negativo indica giro inverso. La raya indica salida inmóvil.</p>
+<h2 id="relaciones">Qué pasa al arrancar en primera, segunda y tercera</h2>
+<p>Con la transmisión sola, el eje de salida acelera tan rápido que la rueda libre trasera puede girar sin retener el tambor. Con la masa de la Ranger, esa rueda toma carga en D1 y D2. En D3, la banda intermedia frena el tambor de directa. Cada ensayo empieza con todos los ejes en reposo.</p>
+<p><strong>Compara la misma ventana de 50 ms.</strong> El banco conserva el montaje anterior. La columna azul añade la inercia de la camioneta con los juegos centrados. La verde parte con esa misma inercia y la marcha puesta antes de soltar el freno. La última columna es la referencia publicada por Ford.</p>
 <div hidden id="intervalo" class="tiempo">
-<label for="ventana">Intervalo del arranque <output id="periodo" for="ventana">50–100 ms</output></label>
-<input type="range" min="0" max="13" value="1" step="1" id="ventana">
-<div><span>0 ms</span><button id="original" type="button">Volver a 50–100 ms</button><span>700 ms</span></div>
+<label for="ventana">Intervalo del arranque <output id="periodo" for="ventana">0–50 ms</output></label>
+<input type="range" min="0" max="13" value="0" step="1" id="ventana">
+<div><button id="original" type="button">Primeros 50 ms</button><button id="ultimo" type="button">Últimos 50 ms</button></div>
 </div>
-<table class="datos" aria-label="Arranque y régimen frente a la tabla Ford de 2001">
-<thead><tr><th>Marcha</th><th id="columna">50–100 ms</th><th>Régimen</th><th>Ford</th><th>Dif.</th></tr></thead><tbody>
-<tr><th scope="row">D1</th><td>1,9008</td><td>2,4737</td><td>2,47</td><td>+0,15 %</td></tr>
-<tr><th scope="row">D2</th><td>1,7619</td><td>1,8553</td><td>1,87</td><td>−0,79 %</td></tr>
-<tr><th scope="row">D3</th><td>1,9008</td><td>1,4737</td><td>1,47</td><td>+0,25 %</td></tr>
-<tr><th scope="row">D4</th><td>2,1444</td><td>1,0000</td><td>1,00</td><td>0,00 %</td></tr>
-<tr><th scope="row">D5</th><td>1,9639</td><td>0,7500</td><td>0,75</td><td>0,00 %</td></tr>
-<tr><th scope="row">R</th><td>—</td><td>−2,1111</td><td>−2,10</td><td>+0,53 %</td></tr>
-</tbody></table>
-<p>La diferencia se calcula contra Ford con todos los decimales del régimen. En primera, tercera, cuarta y quinta el cálculo redondea al valor de la tabla. En segunda y en reversa no coincide a dos decimales.</p>
-<p><strong>El arranque aún puede diferir del régimen a los 700 ms.</strong> Entre 650 y 700 ms, cuarta ya da 1,0000 y quinta da 0,7500. Primera, segunda y tercera siguen lejos del valor calculado. En primera y segunda la rueda libre trasera no soporta par al final de esa prueba. La columna de régimen muestra la solución con carga estabilizada. El banco mantiene separados ambos resultados.</p>
+<table class="datos" aria-label="Relación dinámica, giro de entrada dividido entre giro de salida">
+<thead><tr><th>Vel.</th><th>Banco</th><th>Ranger<br>sin precarga</th><th>Al soltar<br>el freno</th><th>Ford</th></tr></thead>
+<tbody id="comparacion"></tbody></table>
+<p id="notaCarga">Cargando los ensayos…</p>
+<div class="grafico" id="curvas" hidden>
+<h3>Par medio en la flecha de salida · <span id="marchaVista"></span> · N·m</h3>
+<p class="leyenda"><b>Banco</b><b>Ranger sin precarga</b><b>Al soltar el freno</b></p>
+<svg id="grafica" role="img" aria-label="Par medio por intervalo de 50 ms"></svg>
+<p id="lectura"></p>
+</div>
+<p>La raya indica que la salida no giró. Durante la toma de juego, la entrada puede recorrer un ángulo apreciable mientras la salida apenas se mueve. Eso produce cocientes muy altos. Se conservan los valores sin recortarlos. El signo negativo indica giro inverso.</p>
+<div class="fuentes"><a href="../trenes.html#giro">Probar el arranque en 3D</a><a href="trenes-arranque.csv">Banco · CSV</a><a href="trenes-arranque-ranger.csv">Sin precarga · CSV</a><a href="trenes-arranque-freno.csv">Al soltar el freno · CSV</a></div>
+<h3 id="inercia">De dónde sale la inercia</h3>
+<p>La EPA registra una Ranger 2001 4.0 L 4×2 automática en las pruebas 1031372 y 1031373 con peso equivalente de 3 750 lb y diferencial 3,55. La llanta de referencia P225/70R15 del folleto XLT 4×2 da un radio geométrico de 0,348 m. La energía de traslación se lleva a la flecha 228 con <strong>J = m × (r / i)² = 16,3455 kg·m²</strong>. La resistencia viscosa de 0,02 N·m·s/rad y el par de entrada de 1 N·m se mantienen en los tres ensayos.</p>
+<p>Se trata de una carga de ensayo. El radio real bajo carga, el diferencial y la masa de cada camioneta pueden variar. El banco parte del porta de entrada de la transmisión. El ensayo omite el convertidor, la pendiente y la resistencia a rodar.</p>
+<div class="fuentes"><a href="https://www.epa.gov/sites/default/files/2016-07/01tstcar.csv">EPA · datos 2001 ↗</a><a href="https://www.epa.gov/compliance-and-fuel-economy-data/data-cars-used-testing-fuel-economy">Campos de ensayo ↗</a><a href="https://www.therangerstation.com/resources/pdf_documents/2001_ford_ranger_brochure.pdf#page=6">Ford · llantas de la XLT ↗</a></div>
+<h3>Qué significa soltar el freno</h3>
+<p>El banco primero busca posiciones de equilibrio de los dientes y las estrías con la salida apoyada y el circuito presurizado. Después retira el apoyo y empieza a contar el giro desde esa posición. Durante el arranque, cada paso de 0,05 ms calcula el movimiento por impulsos en los contactos. El juego, la fricción y el perfil de las caras permiten pequeñas variaciones del cociente con el ángulo.</p>
+<p>En el montaje sin precarga, la rueda trasera empieza a transmitir par a los <strong>149,05 ms en D1</strong> y <strong>150,65 ms en D2</strong>. En D3 se registra la primera reacción de la banda intermedia a los <strong>86 ms</strong>. Son tiempos del ensayo con la presión ya estabilizada.</p>
+<div class="fuentes"><a href="https://www.mathworks.com/help/sdl/ref/unidirectionalclutch.html">Rueda libre ↗</a><a href="https://www.mathworks.com/help/sdl/ug/gear-with-backlash.html">Juego entre dientes ↗</a></div>
 <h3>Segunda combina primera y sobremarcha</h3>
 <p>Con solares de 27 dientes y coronas de 57, primera da 2 + 27/57. La sobremarcha aporta 72/(72 + 24). El producto es <strong>1,8553</strong>. ATRA publica 1,86 para esta combinación y el manual de Ranger 2001 indica 1,87. En reversa el porta trasero queda detenido y el cociente es <strong>−57/27 = −2,1111</strong>. No se ha comprobado físicamente el dentado de esta unidad.</p>
 <p>Para reproducir la prueba entra en <strong>Marchas</strong> y elige D1 a D5 o R. Pulsa <strong>Animar régimen</strong> para ver el giro medio calculado o <strong>Iniciar</strong> para arrancar desde reposo. Con 1 N·m en la entrada y una carga de 0,02 N·m·s/rad, el banco obtiene ambos giros sin recibir las relaciones de Ford. Si quitas la 385 en <strong>Fallas mecánicas</strong>, D1 y D2 pierden su reacción trasera.</p>
-<div class="fuentes"><a href="../trenes.html#giro">Probar las marchas en 3D</a><a href="trenes-equilibrio.csv">Equilibrio · CSV</a><a href="trenes-arranque.csv">Arranque hasta 700 ms · CSV</a><a href="trenes-ensayos.csv">Ensayos de 100 ms · CSV</a><a href="https://github.com/SkContreras/5R55E-web/blob/main/docs/friccion.md">Método y límites</a></div>
+<div class="fuentes"><a href="../trenes.html#giro">Probar las marchas en 3D</a><a href="trenes-equilibrio.csv">Equilibrio · CSV</a><a href="trenes-ensayos.csv">Ensayos de 100 ms · CSV</a><a href="https://github.com/SkContreras/5R55E-web/blob/main/docs/friccion.md">Método y límites</a></div>
 <p class="fuentes"><a href="https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/5R44E%20and%205R55E%20Automatic%20Transmission/Geartrain/">Ford Ranger 2001 · Tren de engranes ↗</a><a href="https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Specifications/Mechanical%20Specifications/Automatic%20Transaxle%2FTransmission/Band%2FClutch%20Application%20Chart/">Tabla de aplicación ↗</a><a href="https://atracom.blob.core.windows.net/manuals/individual/2000/2000_web_ford.pdf#page=6">ATRA · segunda ↗</a><a href="https://maktrans.net/sun-gear-planetary-gears-forward-rear-ford-5r44e-5r55e-97gt-7d064-bc-74dt-7a348-aa-27-x-27-teeth-extoe-4120-mm-shell-with-holes-for-speed-sensor-5r55e-sgfr-27">Solar doble ↗</a><a href="https://maktrans.net/rear-planetary-gear-ford-a4ld-4r44e-4r55e-5r55e-5r55n-5r55s-5r55w-p97gt-7d0007-ahr-steel-housing-6-satellites-15-teeth-outer-oe-2440-mm-ring-gear-57-teeth-outer-oe-9410-mm-p97gt-7d0007-ahr">Tren trasero ↗</a><a href="https://maktrans.net/planetary-gear-forward-ford-a4ld-4r44e-4r55e-5r44e-5r55e-p90gt-7d055-abr-6-satellites-15-teeth-per-satellite-outer-oe-2440-mm-p90gt-7d055-abr-6s">Tren de avance ↗</a><a href="https://maktrans.net/planetary-gear-with-ring-for-sensor-8-blades-overdrive-ford-a4ld-4r44e-4r55e-5r55e-since-1997-up-3-satellites-25-teeth-sun-gear-24-teeth-outer-oe-3710-mm-ring-gear-72-teeth-outer-oe-11550-mm-srd-3st25-25sl">Tren OD ↗</a></p>
 <p class="aviso">El cálculo de régimen usa el paso medio de engrane y supone que se ha tomado el juego. Las pruebas de arranque conservan el contacto entre los perfiles. La geometría es una reconstrucción para estudio y no establece tolerancias de reparación.</p>
 <h2>Qué cambió en los 22 recorridos</h2>
@@ -118,32 +143,88 @@ td,th{padding:9px 3px}table{font-size:12px}th[scope=row]{white-space:nowrap}td:n
 <p>El banco registró 1459 barridos libres de 1465. Se conservaron las seis interferencias del lado bloqueado. Los cuatro barridos adicionales verifican las dos ruedas con sus respectivos soportes. No hubo cruces en los 13 095 pares en reposo ni en los 439 pares al cierre.</p>
 <div class="fuentes"><a href="friccion-revision.csv">22 casos · CSV</a><a href="friccion-montaje.csv">Todas las entradas · CSV</a><a href="friccion-cierre.csv">Cierre · CSV</a><a href="friccion-planos.csv">Planos de apoyo · CSV</a></div>
 </main><footer><a href="../trenes.html#revision">Volver a los recorridos</a><a href="../trenes.html#armado">73 pasos de los trenes</a><a href="../index.html">Despiece completo</a></footer>
-<script>
-(async()=>{
-  // La página abierta como archivo conserva el intervalo inicial y los enlaces a los CSV.
-  if(location.protocol==="file:")return;
-  const resp=await fetch("trenes-arranque.csv");
-  if(!resp.ok)return;
-  const datos=(await resp.text()).trim().split(/\r?\n/).slice(1).map(f=>f.split(","));
-  const filas=[...document.querySelectorAll(".datos tbody tr")];
-  const series=filas.map(f=>datos.filter(d=>d[0]===f.cells[0].textContent));
-  if(series.some(s=>s.length!==14||s.some(([id,a,b,x,y,r],j)=>
-      +a!==50*j||+b!==50*(j+1)||!Number.isFinite(+r))))return;
-  const ventana=document.getElementById("ventana");
-  function mostrar(){
-    const k=Number(ventana.value),[,a,b]=series[0][k];
-    const texto=a+"–"+b+" ms";
-    ventana.setAttribute("aria-valuetext",texto);
-    for(const id of ["periodo","columna"])document.getElementById(id).textContent=texto;
-    filas.forEach((fila,i)=>{
-      const r=series[i][k][5];
-      fila.cells[1].textContent=r===""?"—":Number(r).toFixed(4).replace(".",",").replace("-","−");
+<script type="module">
+const porId=id=>document.getElementById(id);
+const formato=(n,k=4)=>Number(n).toFixed(k).replace(".",",").replace("-","−");
+const ids=["D1","D2","D3","D4","D5","R"];
+const archivos=["trenes-arranque","trenes-arranque-ranger","trenes-arranque-freno","trenes-equilibrio"];
+async function cargar(nombre){
+  const respuesta=await fetch(nombre+".csv");
+  if(!respuesta.ok)throw Error(nombre);
+  const [cabecera,...filas]=(await respuesta.text()).trim().split(/\r?\n/).map(r=>r.split(","));
+  return filas.map(r=>Object.fromEntries(cabecera.map((c,i)=>[c,r[i]])));
+}
+function iniciar([banco,ranger,freno,refs]){
+  const ensayos=[banco,ranger,freno];
+  const datos=new Map(),tabla=porId("comparacion"),ventana=porId("ventana");
+  let marcha=ids[0];
+  for(const id of ids){
+    const series=ensayos.map(ensayo=>ensayo.filter(d=>d.ensayo===id));
+    if(series.some(s=>s.length!==14||s.some((d,j)=>+d.inicio_ms!==j*50||
+      +d.fin_ms!==(j+1)*50||!Number.isFinite(+d.relacion)||!Number.isFinite(+d.par_salida_medio_Nm))))throw Error(id);
+    const ref=refs.find(r=>r.ensayo===id);
+    const fila=tabla.insertRow(),boton=document.createElement("button");
+    boton.textContent=id;
+    boton.onclick=()=>{marcha=id;mostrar()};
+    fila.insertCell().append(boton);
+    const celdas=series.map(()=>fila.insertCell());
+    fila.insertCell().textContent=formato(ref.ford,2);
+    datos.set(id,{fila,boton,celdas,series,ref});
+  }
+  const svg=porId("grafica");
+  function dibujar(series,k){
+    const valores=series.map(s=>s.map(d=>+d.par_salida_medio_Nm));
+    const min=Math.min(0,...valores.flat()),max=Math.max(0,...valores.flat());
+    const ancho=Math.max(270,svg.clientWidth),alto=ancho<480?188:220;
+    const x=j=>40+j*(ancho-62)/14,y=v=>13+(max-v)*(alto-43)/(max-min||1);
+    svg.setAttribute("viewBox","0 0 "+ancho+" "+alto);
+    svg.replaceChildren();
+    function trazar(tag,attr,txt){
+      const nodo=document.createElementNS(svg.namespaceURI,tag);
+      for(const [a,v] of Object.entries(attr))nodo.setAttribute(a,v);
+      if(txt)nodo.textContent=txt;
+      svg.append(nodo);
+    }
+    trazar("rect",{x:x(k),y:3,width:x(1)-x(0),height:alto-27,fill:"#234251"});
+    for(const v of [min,(max+min)/2,max]){
+      trazar("line",{x1:x(0),x2:x(14),y1:y(v),y2:y(v),stroke:"#365265"});
+      trazar("text",{x:34,y:y(v)+4,fill:"#b3c7d8","text-anchor":"end","font-size":11},formato(v,1));
+    }
+    for(let j=0;j<=14;j+=2)trazar("text",{x:x(j),y:alto-6,fill:"#b3c7d8","text-anchor":"middle","font-size":11},j===14?"700 ms":String(j*50));
+    valores.forEach((v,i)=>{
+      const color=["#abbdd3","#80c7ff","#6de3cb"][i];
+      const puntos=v.flatMap((n,j)=>[x(j)+","+y(n),x(j+1)+","+y(n)]).join(" ");
+      trazar("polyline",{points:puntos,stroke:color,"stroke-width":2.1,fill:"none"});
+      trazar("circle",{cx:x(k+.5),cy:y(v[k]),r:3.5,fill:color});
     });
+    porId("lectura").textContent="Promedios de "+porId("periodo").textContent+" en el orden de la gráfica · "+valores.map(s=>formato(s[k],3)).join(" / ")+" N·m.";
+  }
+  function mostrar(){
+    const k=+ventana.value,periodo=k*50+"–"+(k+1)*50+" ms";
+    porId("periodo").textContent=periodo;
+    ventana.setAttribute("aria-valuetext",periodo);
+    for(const [id,{boton,fila,celdas,series}] of datos){
+      boton.setAttribute("aria-pressed",String(marcha===id));
+      fila.classList.toggle("elegida",marcha===id);
+      celdas.forEach((celda,i)=>{
+        const r=series[i][k].relacion;
+        celda.textContent=r===""?"—":formato(r);
+      });
+    }
+    const {series,ref}=datos.get(marcha);
+    porId("marchaVista").textContent=marcha;
+    porId("notaCarga").textContent="Pulsa una marcha para ver el par. En "+marcha+" el cálculo de régimen por separado da "+formato(ref.relacion)+".";
+    dibujar(series,k);
   }
   ventana.oninput=mostrar;
-  document.getElementById("original").onclick=()=>{ventana.value="1";mostrar()};
+  porId("original").onclick=()=>{ventana.value="0";mostrar()};
+  porId("ultimo").onclick=()=>{ventana.value=ventana.max;mostrar()};
+  porId("intervalo").hidden=porId("curvas").hidden=false;
+  window.addEventListener("resize",mostrar);
   mostrar();
-  document.getElementById("intervalo").hidden=false;
-})().catch(()=>{ /* Se conserva la tabla inicial si falta la serie. */ });
+}
+Promise.all(archivos.map(cargar)).then(iniciar).catch(()=>{
+  porId("notaCarga").textContent="Abre el informe en GitHub Pages o consulta las tres series en los archivos CSV de abajo.";
+});
 </script>
 </body></html>

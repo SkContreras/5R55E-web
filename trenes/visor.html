@@ -41,15 +41,24 @@
       <button id="verEstable">Animar régimen</button>
     </div>
     <p id="flujoPar"></p>
-    <p id="sentido"><span id="observacion"></span> <a href="docs/armado-pistas.html#relaciones">Ver medidas y resultados</a></p>
+    <p id="sentido"><span id="observacion"></span> <a href="docs/armado-pistas.html#relaciones">Comparar los tres arranques</a></p>
   </div>
   <div id="mando">
-    <b id="transitorio">Arranque desde reposo · contacto entre mallas</b>
+    <div id="antes">
+      <label for="lanzamiento">Arranque</label>
+      <select id="lanzamiento">
+        <option value="freno">Ranger · al soltar el freno</option>
+        <option value="ranger">Ranger · sin precarga</option>
+        <option value="banco">Banco · sin vehículo</option>
+      </select>
+      <span id="inerciaExt"></span>
+    </div>
+    <p id="condicion"></p>
     <div class="barra">
-      <div class="grupo"><button id="inicio" class="primario">Iniciar</button><button id="paso">+ 0,05 ms</button><button id="reiniciar">Reiniciar</button></div>
+      <div class="grupo"><button id="inicio" class="primario">Iniciar</button><button id="paso">+ 0,05 ms</button><button id="ventana">+ 50 ms</button><button id="reiniciar">Reiniciar</button></div>
       <div class="grupo"><select id="ritmo" aria-label="Pasos por cuadro"><option value="1">Lento ×1</option><option value="5" selected>×5</option><option value="20">×20</option><option value="100">×100</option></select><output id="tiempo"></output></div>
     </div>
-    <progress id="progreso" max="4000" value="0"></progress>
+    <progress id="progreso" max="14000" value="0"></progress>
     <div class="resumen"><div>Entrada <b id="ent"></b><output id="rpmE"></output></div><div>Salida <b id="sal"></b><output id="rpmS"></output></div><div>Flancos activos<output id="cuenta"></output></div><div>Relación transitoria <b id="desde"></b><output id="rel"></output></div></div>
     <table><thead><tr><th>Tren · rpm</th><th>Solar</th><th>Porta</th><th>Corona</th><th>Satélite 1</th></tr></thead><tbody id="rpm"></tbody></table>
     <div id="mediciones">
@@ -57,8 +66,8 @@
       <div class="scroll"><table><thead><tr><th>Elemento</th><th>Piloto<br>psi</th><th>Juego<br>mm</th><th>Par<br>N·m</th><th>Límites − / +<br>N·m</th><th>Δ máx.<br>rpm</th><th>Calor<br>J</th><th>Estado</th></tr></thead><tbody id="friccion"></tbody></table></div>
       <p>El piloto indica la presión neta de las cámaras. Selecciona un elemento para ver sus piezas.</p>
     </div>
-    <details><summary>Intervalos de 50 ms y primer contacto de las estrías</summary>
-      <table><thead><tr><th>Tiempo · ms</th><th>Entrada · rad</th><th>Salida · rad</th><th>Relación</th></tr></thead><tbody id="intervalos"></tbody></table>
+    <details><summary>Giro por intervalo y primer contacto de las estrías</summary>
+      <div class="scroll"><table><thead><tr><th>Tiempo · ms</th><th>Entrada · rad</th><th>Salida · rad</th><th>Relación</th></tr></thead><tbody id="intervalos"></tbody></table></div>
       <p id="tomas"></p>
     </details>
     <p id="aviso" role="status"></p>
@@ -78,6 +87,7 @@
     <label>Carga · N·m·s/rad<select id="carga"><option value="0">0</option><option value=".02" selected>0,02</option><option value=".05">0,05</option></select></label>
   </div>
   <p id="apoyo"></p>
+  <p id="masa">La inercia de salida usa la masa equivalente de ensayo, la llanta y el diferencial de referencia. <a href="docs/armado-pistas.html#inercia">Ver el cálculo</a></p>
   <div id="red">
     <div id="senales">
       <h2>Presión y mando</h2>

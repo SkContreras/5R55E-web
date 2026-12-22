@@ -100,6 +100,12 @@ input[type=range]{width:100%}
 #flujoPar{color:var(--claro);margin:10px 0 0}
 #sentido{margin:4px 0 0}
 #verEstable{border-color:#317968;color:var(--verde)}
-#transitorio{display:block;font-size:13px;padding-top:12px}
+#antes{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:16px}
+#antes label{font-weight:650}
+#antes select{background:#142c39;border-color:#2f625e}
+#inerciaExt{margin-left:auto;color:var(--verde);font-variant-numeric:tabular-nums}
+#condicion{margin:6px 0 0}#intervalos{white-space:nowrap}
+#masa{font-size:12px}
+@media(max-width:570px){#antes select{flex:1;min-width:0;padding-inline:5px}#inerciaExt{margin:0;font-size:12px}#condicion{font-size:12px}#mando button{font-size:12px;padding:6px}#mando #inicio{min-width:68px}.resumen output{overflow-wrap:anywhere}}
 #etiquetaMedia{position:absolute;z-index:2;bottom:10px;left:10px;background:#071820db;padding:6px 10px;border-radius:6px;color:var(--verde);font-size:12px;pointer-events:none}
 @media(max-width:660px){#ordenes{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:8px}#ordenes span{display:none}#equilibrio{padding:12px 10px}#balancePar div{font-size:11px}#balancePar output{font-size:18px}#verEstable{width:100%}#flujoPar,#sentido{font-size:12px}}
