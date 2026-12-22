@@ -1,3 +1,4 @@
+import {leerBanco} from "../trenes/archivo.mjs";
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {mkdtempSync,readFileSync,rmSync} from "node:fs";
@@ -9,7 +10,7 @@ import {banco,prepararBanco} from "../trenes/mecanica.js";
 import {masaEInercia} from "../od/inercia.mjs";
 
 const leer=r=>readFileSync(r,"utf8");
-const datos=JSON.parse(leer("trenes.html").split('id="modelo">')[1].split("</script>")[0]);
+const datos=leerBanco(leer("trenes.html"));
 const {o,f,b,ejes}=datos,geo={o,f,b,ejes};
 const pieza=id=>Object.values(geo).flatMap(t=>t.partes).find(p=>p.id===id);
 const dir=mkdtempSync(join(tmpdir(),"portas-"));
@@ -55,7 +56,12 @@ try{
     console.log("Sin dientes en",id,"se pierde el contacto con",otro);
     if(id===266){
       const t={...o,masas:masaEInercia(o)};
-      const s=banco(prepararBanco(structuredClone({...geo,o:t,enlaces}))).avanzar(1200);
+      // El banco de fricción añadió una segunda vía de par hacia 274.
+      // Comprobar primero esa vía y luego aislar la unión dentada en prueba.
+      const prueba=prepararBanco(structuredClone({...geo,o:t,enlaces,mandos:datos.mandos}));
+      const libre=banco(prueba).avanzar(1200);
+      assert.ok(libre.w[274]>0);
+      const s=banco(prueba,{ausentes:[273]}).avanzar(1200);
       assert.ok(s.w[266]>0);
       assert.equal(s.w[274],0);
       assert.equal(s.w[228],0);

@@ -1,3 +1,4 @@
+import {pistas, anchoRodillo, tapa, radioApoyo} from "./pistas.js";
 import {contorno,alojamiento,lenguetas,munon,centroSolar,solarDoble,abertura,estriarCamisa} from "./portas.js";
 import { Box3, BufferAttribute, BufferGeometry, Float32BufferAttribute, Mesh, SphereGeometry } from "three";
 import {
@@ -655,12 +656,16 @@ function buildClutchPack(section, base, length, count, key, shellRot, hubRot, re
     );
     addSpring(spring, 0.058, 0.051, 0.007, 4, "bright");
   });
+  // El sello entra por el diámetro entre las crestas del estriado,
+  // no por el fondo de la ranura. Trasladar el alojamiento y la falda
+  // juntos por el resalto que ya tiene el tambor. Conservar la carrera.
+  const punta = drum - .101, fondo = drum - .054, resalto = fondo - punta;
   const piston = ringPart(
     section,
     "Pistón" + suffix,
     "7A262",
     base + 0.079,
-    drum - 0.086,
+    drum - 0.086 - resalto,
     0.327,
     0.071,
     "al",
@@ -671,9 +676,14 @@ function buildClutchPack(section, base, length, count, key, shellRot, hubRot, re
     },
   );
   const tip = forward ? 0.227 : 0.252;
+  // Un único plano de diseño para el empujador y la primera cara del paquete.
+  piston.apoyoAxial = base+tip;
+  const apoyada = allParts.find(p=>p.role===key &&
+    (forward ? p.ref==="7B070" : p.n==="Disco de acero 1"+suffix));
+  apoyada.apoyoAxial = piston.apoyoAxial;
   addRing(piston, drum - 0.132, drum - 0.207, tip - 0.102, "bright", (tip + 0.102) / 2 - 0.079);
   addRing(piston, 0.378, 0.327, 0.089, "steel", 0.01);
-  for (const [j, r] of [0.314, drum - 0.071].entries()) {
+  for (const [j, r] of [0.314, drum - 0.071 - resalto].entries()) {
     const seal = axialPart(
       section,
       "Sello " + (j ? "exterior" : "interior") + suffix,
@@ -706,8 +716,13 @@ function buildClutchPack(section, base, length, count, key, shellRot, hubRot, re
     addRing(shell, 0.277, 0.198, 0.303, "bright", end - 0.089);
     radialPattern(3, 0.707, (y, z) => addRing(shell, 0.05, 0.023, 0.021, "bright", start - 0.006, y, z));
   } else {
-    teeth(shell, 12, 1.08, 1.163, 0.059, end + 0.027, "bright", 0.45);
+    teeth(shell, 12, fondo, 1.163, 0.059, end + 0.027, "bright", 0.45);
   }
+  // La entrada queda abierta hasta el canto. El tramo liso detrás
+  // del estriado recibe el labio y acaba donde empiezan los dientes.
+  const inicioDientes = length / 2 + .0785 - (length - .267) / 2;
+  const asiento = .021 + .041 / 2;
+  addRing(shell,fondo,punta,inicioDientes-asiento,"steel",start+(asiento+inicioDientes)/2);
 }
 function frictionPads(plate, count, inner, outer, thickness, side) {
   const half = (PI * 0.955) / count;
@@ -930,18 +945,27 @@ ringPart(3, "Pista de empuje del solar OD", "7D235", -2.454, 0.361, 0.206, 0.022
 planetary(3, "o", "OD", "7653", "7B446", "7D063");
 thrustBearing(3, -1.769, 0.463, "n.º 2", "7L495");
 // La pista interna de OD está en el porta. En baja está fija al cárter.
-function freewheel(section, x, ref, name, role, rotation, inner, outer, count) {
-  const cage = axialPart(section, name, ref, x, { rot: rotation, role, cut: true });
-  addRing(cage, outer, outer - 0.045, 0.131, "steel");
-  const span = outer - inner - 0.049,
-    mid = inner + span / 2;
-  radialPattern(count, mid, (y, z, a) => {
-    addBox(cage, 0.119, span * 0.91, span * 0.55, "brass", 0, y, z).rotation.x = a + 0.24;
+function freewheel(section,x,ref,name,role,rotation) {
+  const p=pistas[role];
+  const cage=axialPart(section,name,ref,x,{rot:rotation,role,cut:true,
+    note:p.nombre+". Los rodillos equivalentes y las luces se estiman. Ver el informe de armado."});
+  // El centro de cada rodillo está en el plano transversal. Envolvente
+  // poligonal circunscrita al diámetro de rodadura para que las caras
+  // planas de la pista no corten los cilindros.
+  const pasos=p.elementos*4, asiento=p.rodadura/Math.cos(PI/pasos);
+  addRing(cage,p.exterior,asiento,anchoRodillo,"steel",0,0,0,0,false,pasos,0).userData.pista="exterior";
+  radialPattern(p.elementos,p.centro,(y,z,a)=>{
+    const rod=addRing(cage,p.rodillo,0,anchoRodillo,"brass",0,y,z,0,false,24,0);
+    rod.rotation.x=a;
+    rod.userData.pista="rodillo";
   });
-  for (const end of [-1, 1]) addRing(cage, outer - 0.025, inner + 0.01, 0.012, "dark", end * 0.063);
+  // Las dos tapas empiezan en las testas, sin invadir los rodillos.
+  for(const lado of [-1,1])
+    addRing(cage,p.exterior-.025,p.interior+.01,tapa,"dark",lado*(anchoRodillo+tapa)/2)
+      .userData.pista="tapa";
   return cage;
 }
-freewheel(3, -1.655, "7C109", "Rueda libre de OD", "ofree", "h", 0.303, 0.504, 20);
+freewheel(3,-1.655,"7C109","Rueda libre de OD","ofree","h");
 const centerShaft = axialPart(3, "Flecha central de OD", "7A658", -0.729, { rot: "h", page: 78 });
 addRing(centerShaft, 0.154, 0.036, 1.526, "steel", 0.014);
 lenguetas(centerShaft,"o",-.821,.153,.068,-.822,"cast");
@@ -1082,7 +1106,7 @@ for (const end of [-0.404, 0.367]) addTorus(lowDrum, 1.165, 0.009, "bright", end
 teeth(lowDrum, 26, 0.653, 0.738, 0.112, 0.289, "dark", 0.57);
 ringPart(6, "Manguito de salida", "7B176", 2.558, 0.216, 0.164, 0.096, "steel", { rot: "out" });
 thrustBearing(6, 2.61, 0.415, "n.º 9", "7M153");
-freewheel(6, 2.814, "7C498 · conjunto", "Rueda libre trasera", "bfree", "bc", 0.483, 0.651, 26);
+freewheel(6,2.814,"7C498 · conjunto","Rueda libre trasera","bfree","bc");
 const outputHub = axialPart(6, "Cubo de salida", "7D164", 2.681, { rot: "out", cut: true });
 lenguetas(outputHub,"b",-.012,.195,.066,0,"steel");
 addRing(outputHub, 0.32, 0.196, 0.289, "bright", 0.105);
@@ -2155,7 +2179,7 @@ for (const [y, z] of pumpHoles) addRing(mainCase, 0.142, 0.079, 0.242, "al", -3.
 addRing(mainCase, 1.385, 1.319, 0.246, "cast", -1.361);
 addRing(mainCase, 1.34, 1.259, 0.047, "al", -1.245);
 // Apoyo fijo de la rueda libre trasera, alojamiento de la salida y brida de seis pasos.
-addRing(mainCase, 0.48, 0.347, 0.352, "steel", 2.895);
+addRing(mainCase, radioApoyo, 0.347, 0.352, "steel", 2.895).userData.pista="fija";
 axialPlate(
   mainCase,
   1.273,
@@ -2164,7 +2188,8 @@ axialPlate(
   "cast",
   3.122,
 );
-addRing(mainCase, 0.491, 0.244, 0.077, "bright", 3.167);
+mainCase.r.children.at(-1).userData.pista="brida";
+addRing(mainCase, 0.491, 0.244, 0.077, "bright", 3.167).userData.pista="collar";
 addRing(mainCase, 0.714, 0.481, 0.122, "al", 3.515);
 axialPlate(mainCase, xh, [yh, ...gh], 0.142, "al", 3.491);
 for (const [y, z] of extensionBolts) addRing(mainCase, 0.149, 0.077, 0.225, "al", 3.408, y, z);

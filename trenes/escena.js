@@ -33,7 +33,7 @@ export function escena(datos,zona){
         index===t.partes.length-1?0xe29a35:0xacbdcc;
       piezas.push({id,parte:t.partes[index],clave,satelite:!global(clave)&&index>=2&&index<t.partes.length-1,p,base:new T.Vector3(...centro)});
       const superficies=id===263?[...mallas,{...gMandos.base.cuello,original:true}]:mallas;
-      superficies.forEach(m=>{
+      superficies.forEach((m,indice)=>{
         const geo=new T.BufferGeometry();
         geo.setAttribute("position",new T.BufferAttribute(abrir(m.vertices,Float32Array),3));
         geo.setIndex(new T.BufferAttribute(abrir(m.indices,Uint16Array),1));
@@ -46,7 +46,7 @@ export function escena(datos,zona){
           m.material==="brass"?0xbd823f:t.partes[index].viaje==="spring"?0x4c7893:color;
         const mat=new T.MeshStandardMaterial({color:tono,metalness:.32,roughness:.43,flatShading:true,side:T.DoubleSide});
         const mesh=new T.Mesh(geo,mat);
-        mesh.userData={sub,tono,estimada:m.estimada,original:m.original,d,eje,mm:t.mmPerUnit,ocultar:porta&&(clave==="o"?!m.od?.sat:!d)};
+        mesh.userData={sub,tono,indice,pista:m.pista,estimada:m.estimada,original:m.original,d,eje,mm:t.mmPerUnit,ocultar:porta&&(clave==="o"?!m.od?.sat:!d)};
         p.add(mesh);
       });
     }
@@ -99,7 +99,8 @@ export function escena(datos,zona){
       // Mostrar las cabezas por el lado de inserción y la brida de baja por delante.
       const lado=vista==="b"&&!ruta.moviles?.some(id=>String(id).startsWith("V"))?-1:1;
       cam.position.set(lado*345,125,380);
-    }else if(aislado(vista))cam.position.set(-200,190,390);
+    }else if(ruta?.dx)cam.position.set(Math.sign(ruta.dx)*270,155,425);
+    else if(aislado(vista))cam.position.set(-200,190,390);
     else if(ruta||vista==="linea")cam.position.set(-220,170,425);
     else cam.position.set(-470,84,105);
     cam.zoom=1;
@@ -118,9 +119,9 @@ export function escena(datos,zona){
       const mando=s.periferia?.poses[id];
       p.visible=!r&&(s.ids.includes(id)||!!mando);
       if(!r&&detalle){
-        const involucrada=parte.role===vista||[detalle.a,detalle.b,detalle.tambor,detalle.cubo].includes(id)||
+        const involucrada=parte.role===vista||[detalle.a,detalle.b,detalle.pista,detalle.tambor,detalle.cubo].includes(id)||
           (detalle.discos&&id>=detalle.plato-1&&id<=detalle.piston+2);
-        p.visible&&=involucrada&&!(detalle.discos&&interior&&[detalle.tambor,detalle.cubo].includes(id));
+        p.visible&&=!!involucrada&&!(detalle.discos&&interior&&[detalle.tambor,detalle.cubo].includes(id));
       }
       p.scale.set(1,1,1);
       p.position.copy(base);
@@ -151,7 +152,13 @@ export function escena(datos,zona){
         if(!r){
           const reconstruido=s.periferia?.perfiles??true;
           m.visible=!(interior&&ocultar)&&!(m.userData.estimada&&!reconstruido)&&!(m.userData.original&&reconstruido);
-          m.material.color.setHex(tono);
+          if(interior&&detalle?.pista){
+            // Aislar el tramo de pista realmente utilizado, incluidos el
+            // muñón del porta OD y el apoyo fijo trasero.
+            m.visible=id===detalle.pista?m.userData.indice===detalle.malla:
+              id===detalle.i&&m.userData.pista==="rodillo";
+          }
+          m.material.color.setHex(m.userData.pista==="rodillo"?0xffb044:tono);
           continue;
         }
         if(m.userData.original){m.visible=false;continue;}

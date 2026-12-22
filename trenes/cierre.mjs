@@ -1,3 +1,4 @@
+import {leerBanco} from "./archivo.mjs";
 // Verificación independiente de la carrera de cada paquete. Usa las
 // mallas publicadas en el banco, sin sustituir el dentado por cilindros.
 import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
@@ -7,7 +8,7 @@ import {execFileSync} from "node:child_process";
 import {inspector} from "./medicion.mjs";
 import {banco} from "./mecanica.js";
 import {ensayo} from "../src/ordenes.js";
-const d=JSON.parse(readFileSync("trenes.html","utf8").split('id="modelo">')[1].split("</script>")[0]);
+const d=leerBanco(readFileSync("trenes.html","utf8"));
 const dir=mkdtempSync(join(tmpdir(),"cierre-"));
 try{
   execFileSync("g++",["-O3","-std=c++17","trenes/inspector.cpp","-o",dir+"/inspector"]);

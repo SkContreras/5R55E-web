@@ -1,3 +1,4 @@
+import {leerBanco} from "../trenes/archivo.mjs";
 import {comprobarGiro} from "../trenes/validacion.mjs";
 import {perfiles} from "./perfiles-trenes.mjs";
 import {continuidad} from "../trenes/medicion.mjs";
@@ -10,7 +11,7 @@ import {ensayo} from "../src/ordenes.js";
 import {proyectar} from "../trenes/proyeccion.js";
 
 const leer=r=>readFileSync(r,"utf8");
-const datos=prepararBanco(JSON.parse(leer("trenes.html").split('id="modelo">')[1].split("</script>")[0]));
+const datos=prepararBanco(leerBanco(leer("trenes.html")));
 
 test("Mismos 21 dentados, centros, hélices y contactos que en ddd87b4",()=>{
   const original=leer("docs/trenes-perfiles.csv");
@@ -227,9 +228,37 @@ test("Cierre medido, pérdida de una pasta, resorte, bomba y dos acoples estimad
   const {paquetes,inspeccion}=datos.mandos;
   const s=banco(datos);
   const e=s.periferia.elementos;
-  assert.equal(inspeccion.poses,12931);
+  assert.equal(inspeccion.poses,13095);
   assert.deepEqual(inspeccion.cruces,[]);
-  assert.ok(inspeccion.fallos.some(r=>r.estado===1&&r.a===291&&r.b===317));
+  const {revision,montadas,fallos}=inspeccion;
+  assert.equal(inspeccion.rutas,1465);
+  assert.equal(revision.length,22);
+  assert.equal(revision.filter(r=>r.antes==="cruce"&&!r.estado).length,13);
+  assert.equal(revision.filter(r=>r.antes==="indeterminado"&&!r.estado).length,3);
+  assert.equal(fallos.length,6);
+  for(const {a,b,dx,estado} of fallos){
+    assert.equal(estado,1);
+    const r=revision.find(r=>r.a===a&&r.b===b&&r.dx===dx);
+    assert.equal(r.etapa,"pareja");
+    assert.equal(r.alternativa.estado,0);
+    assert.equal(r.alternativa.a,a);
+    assert.equal(r.alternativa.b,b);
+    assert.ok(r.alternativa.dx*dx<0);
+  }
+  assert.equal(montadas.length,4);
+  assert.ok(montadas.every(r=>!r.estado));
+  for(const [clave,n,fija,soporte] of [["ofree",20,267,274],["bfree",26,402,382]]){
+    const r=datos.mandos.ruedas[clave];
+    assert.equal(r.pista,fija);
+    assert.equal(r.a,soporte);
+    assert.equal(r.n,n);
+    assert.ok(r.longitud>0&&r.longitud<=r.ancho);
+    assert.equal(r.longitud,r.fin-r.inicio);
+    const grupo=montadas.filter(m=>m.b===fija);
+    assert.deepEqual(grupo.map(m=>m.a),[r.i,soporte]);
+    assert.equal(grupo[0].dx,grupo[1].dx);
+    assert.equal(datos.mandos.partes.find(p=>p.id===r.i).mallas.filter(m=>m.pista==="rodillo").length,n);
+  }
   assert.equal(inspeccion.rutas,leer("docs/friccion-montaje.csv").trim().split("\n").length-1);
   assert.ok(inspeccion.enlaces.every(r=>!r.cruce&&r.lo<0&&r.hi>0&&r.hi<2*Math.PI));
   assert.equal(s.rotores.length,64);

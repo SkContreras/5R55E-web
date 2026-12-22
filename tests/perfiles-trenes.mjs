@@ -1,9 +1,10 @@
+import {leerBanco} from "../trenes/archivo.mjs";
 import {createHash} from "node:crypto";
 
 // Una fila por dentado de trabajo. La referencia se obtuvo del HTML de
 // ddd87b4. No regenerar la referencia al reconstruir el banco.
 export function perfiles(html){
-  const datos=JSON.parse(html.split('id="modelo">')[1].split("</script>")[0]);
+  const datos=leerBanco(html);
   const huella=valor=>createHash("sha256").update(JSON.stringify(valor)).digest("hex");
   const filas=["tren,pieza,dientes,x_tren_mm,y_local_mm,z_local_mm,pendiente_montaje_rad_mm,sha256_perfil_ddd87b4,sha256_contactos_ddd87b4"];
   for(const k of ["o","f","b"]){

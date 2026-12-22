@@ -8,8 +8,8 @@
 </head>
 <body>
 <header><div><strong>5R55E</strong> <span>Banco de transmisión</span></div>
-<nav><button id="giro" aria-pressed="true">Giro por contacto</button><button id="armado">Armado</button></nav>
-<a href="docs/friccion.md">Informe</a></header>
+<nav><button id="giro" aria-pressed="true">Giro por contacto</button><button id="armado">Armado</button><button id="rutas22">22 recorridos</button></nav>
+<a href="docs/armado-pistas.html">Informe</a></header>
 <main>
 <section class="banco">
   <div class="barra">
@@ -31,6 +31,7 @@
   </div>
   <div id="lienzo"><div id="rotulos"><b>OD</b><b>Avance</b><b>Baja / reversa</b></div></div>
   <div id="pie"><span class="sol">Solar</span><span class="satelite">Satélites</span><span class="porta">Porta</span><span class="aro">Corona</span><span class="contacto">Contacto con carga</span></div>
+  <p id="fichaPista" hidden></p>
   <div id="mando">
     <div class="barra">
       <div class="grupo"><button id="inicio" class="primario">Iniciar</button><button id="paso">+ 0,05 ms</button><button id="reiniciar">Reiniciar</button></div>
@@ -86,18 +87,24 @@
     <h2>Uniones entre piezas</h2>
     <p id="estado"></p>
     <details><summary>Inspeccionar los flancos</summary><div id="uniones"></div></details>
-    <p id="alerta">Armado pendiente. Consulta los cruces de los paquetes en Armado.</p>
+    <p id="alerta"><a href="#revision">Revisar los 22 recorridos</a> y los dos conjuntos de rueda libre.</p>
   </div>
   <details><summary>Retirar satélites</summary><div id="satelites"></div></details>
   <p class="nota">Cambiar las piezas, la fricción o la carga reinicia el ensayo. El par entra por el porta. Las fuerzas y las capacidades son estimaciones.</p>
 </aside>
-<aside id="revision" hidden>
+<aside id="panelRevision" hidden>
   <h2>Inspección de armado</h2>
-  <label>Vista<select id="analisis"><option value="secuencia">Secuencia de montaje</option><option value="diagnostico">Pruebas de interferencia</option><option value="friccion">Cruces de los actuadores</option></select></label>
+  <label>Vista<select id="analisis"><option value="secuencia">Secuencia de montaje</option><option value="diagnostico">Pruebas de interferencia</option><option value="friccion">22 recorridos y ruedas libres</option></select></label>
   <div id="bloqueos" hidden>
-    <label>Movimiento<select id="obstaculo"></select></label>
+    <div class="cuentas"><div><b>13</b>Cruces resueltos</div><div><b>3</b>Apoyos verificados</div><div><b>6</b>Entradas opuestas</div></div>
+    <label>Recorrido<select id="obstaculo"></select></label>
+    <div class="grupo"><button id="previo" aria-label="Recorrido anterior">←</button><button class="primario" id="repetir">Reproducir</button><button id="proximo" aria-label="Recorrido siguiente">→</button></div>
+    <p id="historia"></p>
+    <button id="contrario" hidden></button>
+    <div class="dos"><button id="frontal">Rodillos OD</button><button id="trasera">Traseros</button></div>
     <p id="resumenMontaje"></p>
-    <a href="docs/friccion-montaje.csv">Consultar todos los recorridos</a>
+    <a href="docs/armado-pistas.html">Fotos, manuales y resultados</a><br>
+    <a href="docs/friccion-montaje.csv">Todos los barridos · CSV</a>
   </div>
   <div id="plan">
     <label>Paso<select id="etapa"></select></label>

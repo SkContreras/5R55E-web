@@ -4,16 +4,36 @@ import {LatheGeometry,Vector2} from "three";
 import {abrir} from "../od/superficies.js";
 import {masaEInercia} from "../od/inercia.mjs";
 import {extraerGrupo} from "../od/extraer.mjs";
+import {pistas} from "../src/pistas.js";
 import {mkdirSync} from "node:fs";
 
 const serie=(i,j)=>Array.from({length:j-i+1},(_,n)=>i+n);
-const ids=[51,...serie(167,188),...serie(232,264),273,...serie(280,317),...serie(319,354),385,390];
+const ids=[51,...serie(167,188),...serie(232,264),273,...serie(280,317),...serie(319,354),385,390,402];
 export function extraerMandos(dir,inv){
   const ruta=dir+"/mandos";mkdirSync(ruta);
-  const lista=inv.filter(p=>ids.includes(+p.number)),g=extraerGrupo(ruta,lista);
+  // La carcasa entra al banco sólo por su asiento, la brida y el collar.
+  // Se usan las mismas superficies ya mecanizadas del visor general.
+  const lista=inv.filter(p=>ids.includes(+p.number)).map(p=>+p.number!==402?p:
+    {...p,r:{children:p.r.children.filter(m=>m.userData.pista)}});
+  const g=extraerGrupo(ruta,lista);
   for(const [i,p] of g.partes.entries()){
     const v=lista[i];
+    for(const [j,m] of v.r.children.entries())if(m.userData.pista)
+      p.mallas[j].pista=m.userData.pista;
     p.centro=v.b.toArray().map(x=>x*g.mmPerUnit);
+    if(v.apoyoAxial!==undefined){
+      // La coordenada se declara una vez en el diseño. Sólo se recupera
+      // si el extremo exportado es la misma coordenada local en Float32.
+      const lado=v.travel==="clutch"&&v.ref==="7A262"?"x1":"x0";
+      const extremo=(lado==="x1"?Math.max:Math.min)(...p.mallas.map(m=>limites(m)[lado]));
+      const plano=v.apoyoAxial*g.mmPerUnit;
+      // El vértice se almacena en Float32 antes y después de la
+      // traslación local del labio. Reproducir ambas operaciones.
+      const offset=v.r.children[lado==="x1"?1:0].position.x;
+      const local=Math.fround(v.apoyoAxial-v.b.x-offset);
+      if(extremo!==Math.fround(local+offset))throw Error("Cara desplazada en "+p.id);
+      p.apoyo={lado,extremo,plano,original:p.centro[0]+extremo*g.mmPerUnit};
+    }
     Object.assign(p,{nombre:v.n,rot:v.rot,role:v.role,viaje:v.travel,esc:v.appliedScale,stroke:v.stroke});
   }
   return g;
@@ -102,7 +122,7 @@ export function datosMecanismos(g,geo){
       const {ri,re}=limites(forro??piezas[i].mallas[0],mm);
       return {i,pasta:!!forro,ri,re,izq:izq(i),der:der(i)};
     });
-    const inicio=der(piston),fin=izq(plato),ondulado=id==="fwd"?der(334)-izq(334):0;
+    const inicio=piezas[piston].apoyo.plano,fin=izq(plato),ondulado=id==="fwd"?der(334)-izq(334):0;
     // El bisel del anillo no se solapa con la cara plana del seguro.
     // Las pestañas sí lo hacen. Comprobar después el contacto en 3D.
     const seguro=radio(plato-1);
@@ -140,17 +160,28 @@ export function datosMecanismos(g,geo){
     bandas[id]={i,tambor,piston,arco,r,ri,nominal,area:Math.PI*rp**2,juego:ri-r,restante:ri*p.esc-r};
   }
   const ruedas={};
-  for(const [id,i,a,b] of [["ofree",273,274,267],["bfree",385,382,0]]){
-    const p=piezas[i],levas=p.mallas.filter(m=>m.material==="brass");
-    const u=abrir(levas[0].vertices,Float32Array);
-    const dist=(k,j)=>Math.hypot(u[k]-u[j],u[k+1]-u[j+1],u[k+2]-u[j+2]);
-    // Eje largo de la primera leva (caja rectangular, radial en +Y).
-    const caras=[];
-    for(let j=0;j<u.length;j+=3)if(u[j]===u[0]&&j)caras.push(j);
-    caras.sort((a,b)=>dist(0,a)-dist(0,b));
-    const j=caras[1],ang=Math.atan((u[j+2]-u[2])/(u[j+1]-u[1]));
-    const {x0,x1,ri}=limites(levas[0],mm);
-    ruedas[id]={i,a,b,n:levas.length,angulo:ang,longitud:x1-x0,radio:ri};
+  for(const [id,i] of [["ofree",273],["bfree",385]]){
+    const {soporte:a,fija,angulo,elementos}=pistas[id];
+    const rodillos=piezas[i].mallas.filter(m=>m.pista==="rodillo");
+    if(rodillos.length!==elementos)throw Error("Faltan rodillos "+i);
+    const perfil=limites(rodillos[0],mm);
+    // La pista interior es la banda cilíndrica del muñón del porta
+    // o el apoyo fijo de la carcasa. Excluir chaflanes y zonas al aire.
+    const host=i===273?geo.o.partes.find(p=>p.id===fija):piezas[fija];
+    const cx=host.centro[0]+(i===273?geo.o.x:0);
+    const desde=x(i)+perfil.x0,hasta=x(i)+perfil.x1;
+    const bandas=host.mallas.map((m,j)=>({m,j,...limites(m,mm)}))
+      .filter(m=>cx+m.x1>desde&&cx+m.x0<hasta&&m.re<perfil.ri).sort((a,b)=>b.re-a.re);
+    const pista=bandas[0],v=abrir(pista.m.vertices,Float32Array);
+    const secciones=new Map();
+    for(let k=0;k<v.length;k+=3)
+      secciones.set(v[k],Math.max(secciones.get(v[k])??0,Math.hypot(v[k+1],v[k+2])));
+    const max=Math.max(...secciones.values());
+    const caras=[...secciones].filter(([,r])=>r===max).map(([u])=>u*mm+cx);
+    const inicio=Math.max(desde,Math.min(...caras)),fin=Math.min(hasta,Math.max(...caras));
+    if(!(fin>inicio))throw Error("Sin tramo cilíndrico de apoyo en "+fija);
+    ruedas[id]={i,a,b:fija===402?0:fija,pista:fija,malla:pista.j,n:elementos,angulo,
+      inicio,fin,longitud:fin-inicio,ancho:hasta-desde,radio:perfil.ri,radioPista:pista.re};
   }
   return {paquetes,bandas,ruedas};
 }

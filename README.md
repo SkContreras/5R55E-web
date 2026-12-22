@@ -1,14 +1,20 @@
-# Ford 5R55E · Revisión 5
+# Ford 5R55E · Fase 6
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
-## Fase 6 · Embragues, bandas y ruedas libres
+## Armado y pistas de las ruedas libres
 
-[Descargar el banco 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/codex/5r55e-friccion/trenes.html) · [Informe de fricción](docs/friccion.md) · [Armado](docs/friccion-montaje.csv) · [Cierre](docs/friccion-cierre.csv) · [Par y deslizamiento](docs/friccion-ensayos.csv) · [Relaciones](docs/trenes-ensayos.csv)
+[Probar los 22 recorridos](https://skcontreras.github.io/5R55E-web/trenes.html#revision) · [Informe y fotos de referencia](https://skcontreras.github.io/5R55E-web/docs/armado-pistas.html) · [Comparar antes y después](docs/friccion-revision.csv)
+
+Se corrigieron 13 interferencias en tres paquetes y se comprobaron tres contactos de apoyo. Los seis intentos desde el lado bloqueado se conservan. En cada uno, pulsa **Ver entrada libre** para probar el otro lado. Las últimas dos opciones reproducen el desplazamiento de las ruedas libres con sus soportes. Las formas y holguras siguen siendo aproximadas.
+
+### Banco de embragues, bandas y ruedas libres
+
+[Descargar el banco 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/main/trenes.html) · [Informe de fricción](docs/friccion.md) · [Armado](docs/friccion-montaje.csv) · [Cierre](docs/friccion-cierre.csv) · [Par y deslizamiento](docs/friccion-ensayos.csv) · [Relaciones](docs/trenes-ensayos.csv)
 
 En [Giro por contacto](trenes.html) cada disco gira por separado. La presión, las holguras y la fricción determinan cuánto par pueden transmitir los tres paquetes y las tres bandas. Las dos ruedas libres reaccionan al movimiento relativo de sus pistas. Se pueden cambiar las señales durante el giro, retirar piezas, invertir ruedas y comparar dos acoples estimados con las mallas originales.
 
-**El armado completo sigue pendiente.** En [Armado](trenes.html#armado) elige *Cruces de los actuadores* para localizar las interferencias de inserción. Las 73 etapas anteriores cubren el subconjunto de los tres trenes. El [informe de portas y planetarios](docs/trenes.md) identifica sus hipótesis y conserva la verificación previa. El visor general de 410 referencias conserva la simulación de la fase 5.
+El [armado de 73 pasos](trenes.html#armado) cubre los tres trenes. El visor general conserva la simulación anterior. El banco de contacto calcula el giro a partir del par, la presión, la geometría y las holguras. **Las relaciones nominales siguen sin validar.** En la prueba R, la salida permanece inmóvil los primeros 100 ms y gira en negativo entre 150 y 200 ms. Los resultados son de simulación.
 
 ## Fase 6 · Banco de sobremarcha OD
 

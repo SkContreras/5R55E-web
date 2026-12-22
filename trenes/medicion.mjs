@@ -11,12 +11,13 @@ export function inspector(dir,datos) {
     for(const m of mallas)bloques.push(Buffer.from(m.buffer));
   }
   for(const [tren,{mmPerUnit,x,partes}] of Object.entries(datos)){
-    for(const {id,centro,mallas} of partes){
+    for(const {id,centro,mallas,apoyo} of partes){
       const piezas=mallas.map(m=>{
         const pos=abrir(m.vertices,Float32Array),ix=abrir(m.indices,Uint16Array);
         const t=new Float64Array(ix.length*3);
         for(let i=0;i<ix.length;i++)for(let j=0;j<3;j++)
-          t[3*i+j]=pos[3*ix[i]+j]*mmPerUnit+centro[j]+(!j&&tren!=="ejes"?x:0);
+          t[3*i+j]=!j&&apoyo&&pos[3*ix[i]]===apoyo.extremo ? apoyo.plano :
+            pos[3*ix[i]+j]*mmPerUnit+centro[j]+(!j&&tren!=="ejes"?x:0);
         return t;
       });
       agregar(id,piezas);

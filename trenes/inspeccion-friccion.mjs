@@ -45,6 +45,10 @@ function medir(d,g,dir,base){
   for(const [a,b] of [[263,271],[274,354],[264,267],[317,368],[273,267],[274,273],[385,382],[177,263],[188,317],[390,382]]){
     for(const s of [-1,1])meter("pareja",[a],[b],s);
   }
+  // Dos subconjuntos solidarios, ya montados. Comprobar cada
+  // componente contra el miembro opuesto durante la misma traslación.
+  meter("OD montada",[273,274],[267],1);
+  meter("Baja montada",[385,382],[402],-1);
   const res=consultar(rutas.map(({a,b,dx})=>"ruta "+[a,b,dx,0,0,0,0,0,0].join(" ")));
   rutas.forEach((r,i)=>{
     r.estado=+res[i][0];
@@ -62,9 +66,26 @@ function medir(d,g,dir,base){
     ...rutas.map(r=>[r.etapa,r.a,r.b,r.dx,["libre","cruce","indeterminado"][r.estado],r.t,...r.punto??["","",""]])]);
   csv("enlaces",[["perfil","a","b","distancia_mm","cruce","limite_min_rad","limite_max_rad"],
     ...base.map((r,i)=>["base",...pares[i],...r]),...enlaces.map(({a,b,mm,cruce,lo,hi})=>["banco",a,b,mm,cruce,lo,hi])]);
-  const pistas=[[273,274],[273,267],[385,382],[177,263],[188,317],[390,382]];
+  const pistas=[[273,274],[273,267],[385,382],[385,402],[177,263],[188,317],[390,382]];
   const dist=consultar(pistas.map(([a,b])=>"separar "+a+" "+b));
-  return {enlaces,cruces,poses:poses.length,rutas:rutas.length,fallos:rutas.filter(r=>r.estado),
+  const historial=readFileSync("trenes/recorridos-base.csv","utf8").trim().split("\n").slice(1);
+  const revision=historial.map(fila=>{
+    const [etapa,a,b,x,antes]=fila.split(",");
+    const registro=rutas.find(r=>r.etapa===etapa&&r.a===+a&&r.b===+b&&r.dx*x>0);
+    if(!registro)throw Error("Falta revisión de "+fila);
+    const alternativa=registro.estado?rutas.find(r=>r.a===+a&&r.b===+b&&r.dx*x<0&&!r.estado):undefined;
+    return {...registro,antes,alternativa};
+  });
+  const montadas=rutas.filter(r=>r.etapa.endsWith("montada"));
+  csv("revision",[["grupo","movil","obstaculo","antes","inicio_mm","ahora","entrada_alterna_mm"],
+    ...revision.map(r=>[r.etapa,r.a,r.b,r.antes,r.dx,["libre","cruce","indeterminado"][r.estado],r.alternativa?.dx])]);
+  csv("planos",[["pieza","x_exportada_mm","x_diseno_mm","diferencia_mm"],
+    ...g.partes.filter(p=>p.apoyo).map(({id,apoyo:r})=>[id,r.original,r.plano,r.original-r.plano])]);
+  console.log("Revisión",revision.length,"fallos",rutas.filter(r=>r.estado).map(r=>[r.a,r.b,r.estado]),"estáticas",estaticas.length,cruces);
+  if(cruces.length||rutas.some(r=>r.estado&&(r.etapa!=="pareja"||r.estado!==1||
+    !rutas.some(q=>q.a===r.a&&q.b===r.b&&q.dx*r.dx<0&&!q.estado))))
+    throw Error("Revisar armado, hay cruces sin alternativa o recorridos sin certificar");
+  return {enlaces,cruces,revision,montadas,poses:poses.length,rutas:rutas.length,fallos:rutas.filter(r=>r.estado),
     pistas:pistas.map(([a,b],i)=>({a,b,mm:+dist[i][0]}))};
 }
 export function prepararMandos(d,g,dir,repetir=false){

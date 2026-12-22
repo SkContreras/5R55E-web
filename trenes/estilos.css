@@ -61,7 +61,7 @@ input[type=range]{width:100%}
 #error{color:#ff8c91;padding:12px}
 #resultado{font-size:16px}
 #plan .grupo{justify-content:space-between}
-#revision select{text-overflow:ellipsis}
+#panelRevision select{text-overflow:ellipsis}
 .banco:has(#trayecto:not([hidden])) #lienzo{height:clamp(300px,52vh,720px)}
 @media(max-width:960px){main{grid-template-columns:1fr}header,main{padding-inline:12px}header span{display:none}#lienzo{height:35vw;min-height:245px}}
 @media(max-width:570px){header{flex-wrap:wrap;gap:9px;padding-block:10px}nav{order:3;width:100%}nav button{flex:1}button,select{padding:6px 9px}main{padding-inline:7px}#lienzo{min-height:205px}.barra{padding:10px}.resumen{grid-template-columns:repeat(2,1fr);gap:10px}.resumen div:nth-child(odd){border:0;padding:0}#mando,#trayecto{padding-inline:10px}th,td{font-size:11px;padding:5px 2px}#rotulos b{font-size:11px}.grupo{gap:5px}#vistas{font-size:12px}}
@@ -78,3 +78,13 @@ input[type=range]{width:100%}
 #uniones{max-height:220px;overflow:auto}
 #mediciones th{font-size:12px;line-height:1.3}
 #mediciones h2{margin-bottom:0}
+
+#bloqueos .grupo{justify-content:space-between}
+#contrario{width:100%;color:var(--verde);border-color:#297769}
+.cuentas{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--linea);padding:10px 0;margin:14px 0;color:var(--suave);font-size:12px}
+.cuentas div{text-align:center;padding:0 4px}
+.cuentas div+div{border-left:1px solid var(--linea)}
+.cuentas b{display:block;color:var(--verde);font-size:22px}
+.cuentas div:last-child b{color:var(--ambar)}
+#fichaPista{margin:10px 16px;color:var(--ambar)}
+@media(max-width:570px){nav{gap:4px}nav button{font-size:12px;flex:1 1 auto;padding:8px 3px}.banco:has(#trayecto:not([hidden])) #lienzo{height:32vh}#resultado{font-size:14px}}

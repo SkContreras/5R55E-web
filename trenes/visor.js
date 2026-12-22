@@ -1,9 +1,11 @@
+import {gunzipSync,strFromU8} from "three/addons/libs/fflate.module.js";
+import {abrir} from "../od/superficies.js";
 import {escena} from "./escena.js";
 import {prepararBanco,banco,dt} from "./mecanica.js";
 
 import {mandoInicial,desmontables} from "./friccion.js";
 const $=id=>document.getElementById(id);
-const datos=prepararBanco(JSON.parse($("modelo").textContent));
+const datos=prepararBanco(JSON.parse(strFromU8(gunzipSync(abrir($("modelo").textContent,Uint8Array)))));
 const vista=escena(datos,$("lienzo"));
 const nombres={o:"OD",f:"Avance",b:"Baja / reversa"};
 const numero=(n,k=1)=>{
@@ -57,7 +59,7 @@ function arrancar(){
     "Freno auxiliar de 1 N·m en "+({b:374,o:271,f:367})[modo]+". Par a "+s.entrada+".";
   $("red").hidden=$("mediciones").hidden=!conjunto;
   $("estado").textContent=s.estrias.length+" uniones por flancos · solar doble 7D063 en tres secciones.";
-  $("aviso").textContent=conjunto&&!s.periferia.perfiles?"Acoples originales. Los pares 263–271 y 354–274 giran sin tocar flancos.":"Geometría estimada. El banco parte con la presión estabilizada. El armado completo sigue pendiente.";
+  $("aviso").textContent=conjunto&&!s.periferia.perfiles?"Acoples originales. Los pares 263–271 y 354–274 giran sin tocar flancos.":"El banco parte con la presión estabilizada. Las pistas aún requieren medición física.";
   $("ent").textContent=s.entrada;$("sal").textContent=s.salida;
   pintar();
 }
@@ -78,8 +80,12 @@ function pintar(){
   const {q,w,entrada:x,salida:y,pasos}=s;
   const v=montaje?(ruta.k??$("tren").value):$("vista").value;
   $("rotulos").hidden=v!=="tres";
-  $("interior").parentElement.hidden=v==="linea"||!!g.bandas[v]||!!g.ruedas[v];
-  $("corte").textContent=g.paquetes[v]?"Ocultar tambor y cubo":"Ocultar mejillas";
+  $("interior").parentElement.hidden=v==="linea"||!!g.bandas[v];
+  const rueda=g.ruedas[v];
+  $("fichaPista").hidden=!rueda;
+  if(rueda)$("fichaPista").textContent=rueda.n+" rodillos equivalentes · "+(rueda.pista===402?"Apoyo fijo 402":"Muñón OD 267")+
+    " · Apoyo axial estimado "+numero(rueda.longitud,3)+" de "+numero(rueda.ancho,3)+" mm. Sin medición física.";
+  $("corte").textContent=rueda?"Mostrar rodillos":g.paquetes[v]?"Ocultar tambor y cubo":"Ocultar mejillas";
   $("pie").hidden=montaje||!!etiquetas[v];
   vista.actualizar(s,v,$("interior").checked&&v!=="linea",montaje?ruta:null,+$("cursor").value);
   if(montaje){
@@ -185,7 +191,7 @@ let animacion;
 function pararPaso(){
   cancelAnimationFrame(animacion);
   animacion=null;
-  $("reproducir").textContent="Reproducir";
+  $("repetir").textContent=$("reproducir").textContent="Reproducir";
 }
 function etapa(){
   pararPaso();
@@ -209,30 +215,69 @@ for(const [id,n] of [["anterior",-1],["siguiente",1]])$(id).onclick=()=>{
 };
 $("reproducir").onclick=()=>{
   if(animacion!=null)return pararPaso();
-  $("reproducir").textContent="Pausa";
-  const inicio=performance.now(),t=+$("cursor").value%1;
+  $("repetir").textContent=$("reproducir").textContent="Pausa";
+  const final=ruta.punto?ruta.t:1;
+  const inicio=performance.now(),t=+$("cursor").value>=final?0:+$("cursor").value;
   function cuadroPaso(ahora){
-    const f=Math.min(1,t+(ahora-inicio)/3000);
+    const f=Math.min(final,t+(ahora-inicio)/3000);
     $("cursor").value=f;
     pintar();
-    if(f<1)animacion=requestAnimationFrame(cuadroPaso);else pararPaso();
+    if(f<final)animacion=requestAnimationFrame(cuadroPaso);else pararPaso();
   }
   animacion=requestAnimationFrame(cuadroPaso);
 };
-const {fallos,rutas:total}=g.inspeccion;
-for(const [i,r] of fallos.entries())$("obstaculo").add(new Option(r.a+" → "+r.b+" · "+(r.dx<0?"−X":"+X")+" · "+(r.estado===1?"cruce":"duda"),i));
-$("resumenMontaje").textContent=(total-fallos.length)+" de "+total+" barridos libres. Se ensayaron ambos sentidos en las parejas externas.";
-function bloqueo(){
-  const r=fallos[+$("obstaculo").value];
+$("repetir").onclick=$("reproducir").onclick;
+const {revision,montadas,fallos,rutas:total}=g.inspeccion;
+const recorridos=revision.slice();
+for(const nombre of new Set(montadas.map(r=>r.etapa))){
+  const par=montadas.filter(r=>r.etapa===nombre);
+  recorridos.push({...par[0],moviles:par.map(r=>r.a),fijas:[par[0].b],estado:Math.max(...par.map(r=>r.estado))});
+}
+const selector=$("obstaculo");
+const camino=r=>(r.moviles?.join(" + ")??r.a)+" → "+r.b;
+let grupo,alterno=false;
+for(const [i,r] of recorridos.entries()){
+  if(i===0||i===16||i===22){
+    grupo=document.createElement("optgroup");
+    grupo.label=i===0?"Entradas verificadas":i===16?"Comparar ambos lados":"Conjuntos montados";
+    selector.append(grupo);
+  }
+  grupo.append(new Option((r.moviles?r.etapa:i+1)+" · "+camino(r),i));
+}
+$("resumenMontaje").textContent=(total-fallos.length)+" de "+total+" barridos libres. Los seis choques se conservan para comparar el lado de entrada.";
+const nombrePieza=id=>g.partes.find(p=>p.id===id)?.nombre??({267:"Porta OD",271:"Solar OD",274:"Flecha central",368:"Camisa del solar",382:"Tambor de baja"}[id]??"");
+function bloqueo(otro=false){
+  pararPaso();
+  const i=selector.selectedIndex,base=recorridos[i];
+  alterno=otro&&!!base.alternativa;
+  const r=alterno?base.alternativa:base;
   ruta={...r,k:"linea",d:[r.dx,0,0],punto:r.estado===1?r.punto:null};
-  $("titulo").textContent=r.a+" → "+r.b+" · "+(etiquetas[r.etapa]??"Pareja");
-  $("resultado").textContent=r.estado===1?"Interferencia":"Sin resolver";
-  $("resultado").style.color="var(--ambar)";
+  $("titulo").textContent=camino(r)+" · "+(r.moviles?r.etapa:nombrePieza(r.a));
+  $("resultado").textContent=(r.estado===1?"Interferencia":r.estado?"Sin resolver":"Recorrido libre")+" · desde "+(r.dx<0?"−X":"+X");
+  $("resultado").style.color=r.estado?"var(--ambar)":"var(--verde)";
   $("testigo").hidden=!ruta.punto;
+  $("contrario").hidden=!base.alternativa;
+  $("contrario").textContent=alterno?"Volver al cruce":"Ver entrada libre";
+  $("previo").disabled=i===0;
+  $("proximo").disabled=i===recorridos.length-1;
+  const texto=r.moviles?"La rueda libre se desplaza junto con su soporte.":base.alternativa?
+    "El choque depende del lado de entrada. Compara las dos trayectorias.":r.antes==="indeterminado"?
+    "Las dos caras llegan al mismo plano de apoyo. Se verificó la pérdida de precisión al exportarlas.":
+    "El cruce anterior quedó libre al corregir el perfil del tambor y su alojamiento.";
+  $("historia").textContent=texto+" Se mantiene fija la pieza "+r.b+" ("+nombrePieza(r.b)+").";
   $("cursor").disabled=false;
   ir();
 }
-$("obstaculo").onchange=bloqueo;
+selector.onchange=()=>bloqueo();
+$("contrario").onclick=()=>bloqueo(!alterno);
+for(const [id,n] of [["previo",-1],["proximo",1]])$(id).onclick=()=>{
+  selector.selectedIndex+=n;
+  bloqueo();
+};
+for(const [id,v] of [["frontal","ofree"],["trasera","bfree"]])$(id).onclick=()=>{
+  if($("modo").value!=="conjunto"){$("modo").value="conjunto";cambiarModo();}
+  $("vista").value=v;$("interior").checked=true;location.hash="giro";
+};
 function analisis(){
   pararPaso();
   const plan=$("analisis").value==="secuencia";
@@ -242,9 +287,14 @@ function analisis(){
   $("bloqueos").hidden=!fallos;
   if(plan)etapa();else if(fallos)bloqueo();else opciones();
 }
-$("analisis").onchange=analisis;
+$("analisis").onchange=()=>{
+  const ver=$("analisis").value==="friccion";
+  history.replaceState(null,"",ver?"#revision":"#armado");
+  marca("armado",!ver);marca("rutas22",ver);
+  analisis();
+};
 function ir(){
-  $("cursor").value=ruta.t??1;
+  $("cursor").value=ruta.t??(ruta.dx!=null?0:1);
   pintar();
 }
 function seleccionar(){
@@ -273,13 +323,18 @@ $("maniobra").onchange=seleccionar;
 $("testigo").onclick=ir;$("cursor").oninput=()=>{pararPaso();pintar();};
 function seccion(){
   pausa();
-  montaje=location.hash==="#armado";
-  marca("armado",montaje);marca("giro",!montaje);
+  const ver=location.hash==="#revision";
+  montaje=ver||location.hash==="#armado";
+  if(ver)$("analisis").value="friccion";
+  else if(montaje)$("analisis").value="secuencia";
+  marca("rutas22",ver);
+  marca("armado",montaje&&!ver);marca("giro",!montaje);
   for(const id of ["ajustes","mando","vistas","pie"])$(id).hidden=montaje;
-  for(const id of ["revision","trayecto","titulo"])$(id).hidden=!montaje;
+  for(const id of ["panelRevision","trayecto","titulo"])$(id).hidden=!montaje;
   pararPaso();
   if(montaje)analisis();else pintar();
 }
+$("rutas22").onclick=()=>location.hash="revision";
 $("armado").onclick=()=>location.hash="armado";
 $("giro").onclick=()=>location.hash="giro";
 window.addEventListener("hashchange",seccion);

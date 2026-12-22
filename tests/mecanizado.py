@@ -88,6 +88,15 @@ def drill(ids, axis, c, x, y, r):
         cuts[i].append(tool)
 
 
+def despejar_tambor(inicio, fin, radio):
+    # Cajeado anular alrededor del apoyo integral. El paso interior
+    # coincide con el taladro de la pista 10A y conserva la unión de
+    # la espiga de radio 0,48 con la brida de la carcasa.
+    exterior = bore(0, zero, inicio, fin, radio, 72)
+    interior = bore(0, zero, inicio, fin, 0.523, 72)
+    cuts[402].append(exterior - interior)
+
+
 def pocket(ids, lo, hi):
     tool = box(lo, hi)
     for i in ids:
@@ -179,7 +188,7 @@ drill([402], 0, zero, 3.51, 3.588, 0.486)
 drill([402], 0, zero, 3.555, 3.604, 1.75)
 pocket([402], (3.293, -0.721, 0.68), (3.468, 0.731, 1.35))
 drill([402], 0, zero, -1.463, -1.25, 1.327)
-drill([402], 0, zero, 2.943, 3.06, 0.799)
+despejar_tambor(2.943, 3.06, 0.799)
 drill([402], 0, zero, -3.49, -3.361, 1.314)
 # Servos laterales, pivotes, pasadores, ajuste de bandas y paso hasta la placa.
 for x in [-2.91, -0.747]:
@@ -293,14 +302,14 @@ for i in range(45, 49):
 for x in [-2.91, -0.747]:
     pocket([402], (x - 0.093, -1.247, 0.948), (x + 0.093, -0.505, 1.327))
 drill([402], 0, zero, -3.492, -3.356, 1.329)
-drill([402], 0, zero, 3.025, 3.074, 0.737)
-drill([402], 0, zero, 2.833, 2.95, 1.193)
+despejar_tambor(3.025, 3.074, 0.737)
+despejar_tambor(2.833, 2.95, 1.193)
 drill([222], 0, b(224), 3.54, 3.612, 0.239)
 for i in [408, 409]:
     drill([402], 2, b(i), 1.115, 1.89, 0.136)
 pocket([402], (0.058, -1.453, 1.86), (0.466, -1.21, 2.058))
 drill([404], 1, (0.582, 0, 1.213), -1.057, -0.774, 0.092)
-drill([402], 0, zero, 2.761, 2.957, 1.188)
+despejar_tambor(2.761, 2.957, 1.188)
 drill([402], 0, b(224), 3.499, 3.626, 0.24)
 pocket([100], (2.817, -2.11, -1.78), (3.194, -1.44, -1.451))
 pocket([404], (0.51, -1.018, 1.135), (0.802, -0.788, 1.269))
