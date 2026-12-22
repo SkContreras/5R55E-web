@@ -90,7 +90,7 @@ def drill(ids, axis, c, x, y, r):
 
 def despejar_tambor(inicio, fin, radio):
     # Cajeado anular alrededor del apoyo integral. El paso interior
-    # coincide con el taladro de la pista 10A y conserva la unión de
+    # conserva el núcleo de la carcasa y la unión de
     # la espiga de radio 0,48 con la brida de la carcasa.
     exterior = bore(0, zero, inicio, fin, radio, 72)
     interior = bore(0, zero, inicio, fin, 0.523, 72)

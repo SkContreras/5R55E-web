@@ -273,15 +273,15 @@ function ringPart(i, e, t, n, s, r, a, o, l = {}) {
   let c = axialPart(i, e, t, n, l);
   return (addRing(c, s, r, a, o), c);
 }
-function thrustBearing(i, e, t, n, s) {
+function thrustBearing(i, e, t, n, s, escalaRadial=1) {
   let r = axialPart(i, "Rodamiento axial " + n, s, e, {
     page: 15,
     note: "Verifica el número y la orientación de las pistas en el plano de rodamientos del manual.",
   });
-  for (let a of [-1, 1]) addRing(r, t + 0.085, t - 0.08, 0.018, "bright", a * 0.028);
+  for (let a of [-1, 1]) addRing(r, t + 0.085*escalaRadial, t - 0.08*escalaRadial, 0.018, "bright", a * 0.028);
   return (
     radialPattern(20, t, (a, o, l) => {
-      addRing(r, 0.021, 0, 0.126, "gold", 0, a, o, 1, false, 10, 0.002).rotateY(-l);
+      addRing(r, 0.021, 0, 0.126*escalaRadial, "gold", 0, a, o, 1, false, 10, 0.002).rotateY(-l);
     }),
     r
   );

@@ -74,12 +74,12 @@ export function mecanismos(g,{ausentes,invertidas,perfiles,mu,mando},inercia,est
   for(const [id,p] of Object.entries(g.ruedas)){
     const e=nuevo(id,"rueda");
     const c=cara(e,p.a,p.b,p.radio/1000);
-    // Leva equivalente. Hasta agotar el juego radial no hay reacción.
-    e.sentido=Math.sign(p.angulo)*(invertidas.includes(p.i)?-1:1);
-    e.juego=g.inspeccion.pistas.filter(r=>r.a===p.i).reduce((d,r)=>d+r.mm,0);
-    e.pendiente=p.radio*Math.abs(Math.tan(p.angulo));
+    // Levas polarizadas por resorte. El juego entre las piezas de
+    // montaje no es una carrera radial libre de cada leva. En este
+    // límite ideal se mantienen en contacto, sin imponer velocidades.
+    e.sentido=invertidas.includes(p.i)?-1:1;
+    e.juego=e.holgura=0;
     e.limite=presente(p.i)?mu*50*p.n*p.longitud*c.r:0;
-    e.holgura=e.juego;
   }
 
   function aplicar(){
@@ -134,7 +134,7 @@ export function mecanismos(g,{ausentes,invertidas,perfiles,mu,mando},inercia,est
       const c=e.caras[0];
       c.min=e.sentido<0?-e.limite:0;
       c.max=e.sentido>0?e.limite:0;
-      c.hueco=e.sentido*e.holgura/(dt*e.pendiente);
+
     }
   }
   function registrar(w,contactos){
@@ -144,10 +144,6 @@ export function mecanismos(g,{ausentes,invertidas,perfiles,mu,mando},inercia,est
       e.par=e.potencia=e.neg=e.pos=e.deslizamiento=0;
       for(const c of e.caras){
         const v=w[c.a]-w[c.b];
-        if(e.tipo==="rueda"){
-          e.holgura=limitar(e.holgura+dt*e.pendiente*e.sentido*v,e.juego);
-          e.carrera=e.juego-e.holgura;
-        }
         e.neg-=c.min;e.pos+=c.max;
         if(Math.abs(v)>Math.abs(e.deslizamiento))e.deslizamiento=v;
         e.par+=c.par;

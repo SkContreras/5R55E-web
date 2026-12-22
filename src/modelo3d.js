@@ -1,4 +1,4 @@
-import {pistas, anchoRodillo, tapa, radioApoyo} from "./pistas.js";
+import {pistas, perfilLeva, carasPista, taladro, radioApoyo} from "./pistas.js";
 import {contorno,alojamiento,lenguetas,munon,centroSolar,solarDoble,abertura,estriarCamisa} from "./portas.js";
 import { Box3, BufferAttribute, BufferGeometry, Float32BufferAttribute, Mesh, SphereGeometry } from "three";
 import {
@@ -834,8 +834,11 @@ function planetary(section, key, label, annulusRef, carrierRef, sunRef) {
     const ports = Array.from({ length: 8 }, (_, j) => arcPoints(0.919, 1.176, (j * TAU) / 8, 0.694));
     axialPlate(carrier, 1.221, [0.837, ...ports], 0.034, "bright", 0.325);
     addRing(carrier, 1.225, 1.195, 0.048, "steel", 0.325);
-    addRing(carrier, 0.296, 0.132, 0.158, "bright", 0.325);
-    addRing(carrier, 0.293, 0.131, 0.079, "steel", 0.413);
+    // El muñón anterior acababa dentro de la jaula y se estrechaba
+    // bajo las levas. Usar una superficie continua hasta la cara de salida.
+    const odP=pistas.ofree, pie=.325-.158/2, largo=odP.fin-x-pie;
+    const radio=odP.contacto;
+    addRing(carrier,radio,.131,largo,"bright",pie+largo/2,0,0,0,false,carasPista,0);
     teeth(carrier, 12, 0.649, 0.725, 0.116, -0.316, "bright", 0.39);
   }
   radialPattern(
@@ -943,34 +946,35 @@ ringPart(3, "Pista de empuje del solar OD", "7D235", -2.454, 0.361, 0.206, 0.022
   page: 15,
 });
 planetary(3, "o", "OD", "7653", "7B446", "7D063");
-thrustBearing(3, -1.769, 0.463, "n.º 2", "7L495");
-// La pista interna de OD está en el porta. En baja está fija al cárter.
-function freewheel(section,x,ref,name,role,rotation) {
+// El rodamiento de empuje nº 2 queda alrededor del alojamiento de OD.
+const collarOD=.548;
+const pasoOD=115.5/(2*mmPerUnit)-.045;
+thrustBearing(3,-1.769,(collarOD+pasoOD)/2,"n.º 2","7L495");
+function freewheel(section,ref,name,role,rotation){
   const p=pistas[role];
-  const cage=axialPart(section,name,ref,x,{rot:rotation,role,cut:true,
-    note:p.nombre+". Los rodillos equivalentes y las luces se estiman. Ver el informe de armado."});
-  // El centro de cada rodillo está en el plano transversal. Envolvente
-  // poligonal circunscrita al diámetro de rodadura para que las caras
-  // planas de la pista no corten los cilindros.
-  const pasos=p.elementos*4, asiento=p.rodadura/Math.cos(PI/pasos);
-  addRing(cage,p.exterior,asiento,anchoRodillo,"steel",0,0,0,0,false,pasos,0).userData.pista="exterior";
-  radialPattern(p.elementos,p.centro,(y,z,a)=>{
-    const rod=addRing(cage,p.rodillo,0,anchoRodillo,"brass",0,y,z,0,false,24,0);
-    rod.rotation.x=a;
-    rod.userData.pista="rodillo";
+  const cage=axialPart(section,name,ref,p.centro,{rot:rotation,role,cut:true,
+    note:p.nombre+". "+p.codigo+" · "+p.elementos+" levas. Jaula de catálogo Ø "+p.de+" × Ø "+p.di+" × "+p.ancho+" mm. "+(role==="ofree"?"Pistas estimadas.":"Pista interior 4.0 L · Sonnax 56600B Ø 2.70″. Pista exterior estimada.")});
+  const leva=perfilLeva(p);
+  radialPattern(p.elementos,1,(_y,_z,a)=>{
+    const m=axialPlate(cage,leva,[],p.anchoLeva,"steel",0,0,0);
+    m.rotation.x=a;
+    m.userData.pista="leva";
   });
-  // Las dos tapas empiezan en las testas, sin invadir los rodillos.
+  // La jaula contiene las levas. La pista exterior forma parte del
+  // alojamiento y conserva su propio giro aunque se quite la jaula.
   for(const lado of [-1,1])
-    addRing(cage,p.exterior-.025,p.interior+.01,tapa,"dark",lado*(anchoRodillo+tapa)/2)
-      .userData.pista="tapa";
+    addRing(cage,p.exterior,p.interior,p.tapa,role==="ofree"&&lado>0?"brass":"dark",
+      lado*(p.anchoLeva+p.tapa)/2,0,0,0,false,carasPista,0).userData.pista="tapa";
   return cage;
 }
-freewheel(3,-1.655,"7C109","Rueda libre de OD","ofree","h");
+freewheel(3,"F77Z-7A089-AB","Rueda libre de OD","ofree","h");
 const centerShaft = axialPart(3, "Flecha central de OD", "7A658", -0.729, { rot: "h", page: 78 });
 addRing(centerShaft, 0.154, 0.036, 1.526, "steel", 0.014);
 lenguetas(centerShaft,"o",-.821,.153,.068,-.822,"cast");
 addRing(centerShaft, 0.29, 0.151, 0.116, "bright", -0.799);
-addRing(centerShaft, 0.548, 0.508, 0.087, "steel", -0.89);
+const asientoOD=pistas.ofree.inicio, fondoOD=-.729-.89+.087/2;
+addRing(centerShaft,collarOD,taladro(pistas.ofree.exterior),fondoOD-asientoOD,"steel",
+  (fondoOD+asientoOD)/2-centerShaft.b.x,0,0,0,false,carasPista,0);
 teeth(centerShaft, 22, 0.152, 0.174, 0.335, 0.565, "bright");
 for (const [x, r, name, ref] of [
   [-1.495, 0.781, "del eje central", "W702037-S300"],
@@ -1106,24 +1110,33 @@ for (const end of [-0.404, 0.367]) addTorus(lowDrum, 1.165, 0.009, "bright", end
 teeth(lowDrum, 26, 0.653, 0.738, 0.112, 0.289, "dark", 0.57);
 ringPart(6, "Manguito de salida", "7B176", 2.558, 0.216, 0.164, 0.096, "steel", { rot: "out" });
 thrustBearing(6, 2.61, 0.415, "n.º 9", "7M153");
-freewheel(6,2.814,"7C498 · conjunto","Rueda libre trasera","bfree","bc");
+// Casquillo solidario del tambor. La pista rectificada se representa
+// mediante la envolvente de la jaula. La pista 56600B se agrupa con 402.
+const bajaP=pistas.bfree;
+addRing(lowDrum,.656,taladro(bajaP.exterior),bajaP.largo,"steel",
+  bajaP.centro-lowDrum.b.x,0,0,0,false,carasPista,0);
+freewheel(6,"7C498 · A56654HA","Rueda libre trasera","bfree","bc");
 const outputHub = axialPart(6, "Cubo de salida", "7D164", 2.681, { rot: "out", cut: true });
 lenguetas(outputHub,"b",-.012,.195,.066,0,"steel");
 addRing(outputHub, 0.32, 0.196, 0.289, "bright", 0.105);
 teeth(outputHub, 28, 0.182, 0.204, 0.212, 0.07, "bright", 0.42, PI / 28);
+// La corona de empuje 10A se aloja entre el hombro del tambor
+// y el fondo del cajeado anular 402. Mantener la posición axial,
+// la sección de los rodillos y la proporción radial original.
+const paso10=.679/Math.cos(PI/56), exterior10=.737*Math.cos(PI/72), factor10=(exterior10-paso10)/(.708-.523);
 for (const side of [-1, 1])
   ringPart(
     6,
     "Pista del rodamiento 10A " + (side < 0 ? "delantera" : "trasera"),
     "7M150",
     3.01 + side * 0.049,
-    0.708,
-    0.523,
+    exterior10,
+    paso10,
     0.017,
     "bright",
     { page: 15 },
   );
-thrustBearing(6, 3.01, 0.612, "n.º 10", "7M150");
+thrustBearing(6,3.01,paso10+(.612-.523)*factor10,"n.º 10","7M150",factor10);
 
 // En una banda liberada existe holgura radial. Aplicada, el forro
 // apoya en el diámetro exterior del tambor, sin hundirse en su pared.
@@ -2179,7 +2192,7 @@ for (const [y, z] of pumpHoles) addRing(mainCase, 0.142, 0.079, 0.242, "al", -3.
 addRing(mainCase, 1.385, 1.319, 0.246, "cast", -1.361);
 addRing(mainCase, 1.34, 1.259, 0.047, "al", -1.245);
 // Apoyo fijo de la rueda libre trasera, alojamiento de la salida y brida de seis pasos.
-addRing(mainCase, radioApoyo, 0.347, 0.352, "steel", 2.895).userData.pista="fija";
+addRing(mainCase, radioApoyo, 0.347, 0.352, "steel", 2.895,0,0,0,false,carasPista,0).userData.pista="fija";
 axialPlate(
   mainCase,
   1.273,

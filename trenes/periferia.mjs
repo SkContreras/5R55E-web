@@ -161,17 +161,20 @@ export function datosMecanismos(g,geo){
   }
   const ruedas={};
   for(const [id,i] of [["ofree",273],["bfree",385]]){
-    const {soporte:a,fija,angulo,elementos}=pistas[id];
-    const rodillos=piezas[i].mallas.filter(m=>m.pista==="rodillo");
-    if(rodillos.length!==elementos)throw Error("Faltan rodillos "+i);
-    const perfil=limites(rodillos[0],mm);
+    const {soporte:a,fija,elementos,codigo,de,di,ancho:anchoJaula}=pistas[id];
+    const levas=piezas[i].mallas.filter(m=>m.pista==="leva");
+    if(levas.length!==elementos)throw Error("Faltan levas "+i);
+    const perfil=limites(levas[0],mm);
     // La pista interior es la banda cilíndrica del muñón del porta
     // o el apoyo fijo de la carcasa. Excluir chaflanes y zonas al aire.
     const host=i===273?geo.o.partes.find(p=>p.id===fija):piezas[fija];
     const cx=host.centro[0]+(i===273?geo.o.x:0);
     const desde=x(i)+perfil.x0,hasta=x(i)+perfil.x1;
+    // Comparar radios tangentes con la precisión de los vértices Float32.
+    const tolerancia=perfil.ri*2**-22;
     const bandas=host.mallas.map((m,j)=>({m,j,...limites(m,mm)}))
-      .filter(m=>cx+m.x1>desde&&cx+m.x0<hasta&&m.re<perfil.ri).sort((a,b)=>b.re-a.re);
+      .filter(m=>cx+m.x1>desde&&cx+m.x0<hasta&&Math.abs(m.re-perfil.ri)<=tolerancia).sort((a,b)=>b.re-a.re);
+    if(bandas.length!==1)throw Error("Revisar contacto de la pista "+fija);
     const pista=bandas[0],v=abrir(pista.m.vertices,Float32Array);
     const secciones=new Map();
     for(let k=0;k<v.length;k+=3)
@@ -180,8 +183,8 @@ export function datosMecanismos(g,geo){
     const caras=[...secciones].filter(([,r])=>r===max).map(([u])=>u*mm+cx);
     const inicio=Math.max(desde,Math.min(...caras)),fin=Math.min(hasta,Math.max(...caras));
     if(!(fin>inicio))throw Error("Sin tramo cilíndrico de apoyo en "+fija);
-    ruedas[id]={i,a,b:fija===402?0:fija,pista:fija,malla:pista.j,n:elementos,angulo,
-      inicio,fin,longitud:fin-inicio,ancho:hasta-desde,radio:perfil.ri,radioPista:pista.re};
+    ruedas[id]={i,a,b:fija===402?0:fija,pista:fija,malla:pista.j,n:elementos,codigo,de,di,anchoJaula,
+      inicio,fin,longitud:fin-inicio,ancho:hasta-desde,radio:pista.re,radioPista:pista.re};
   }
   return {paquetes,bandas,ruedas};
 }

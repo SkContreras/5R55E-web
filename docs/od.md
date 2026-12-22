@@ -82,17 +82,19 @@ La [dinámica](../od/contacto.js) conserva un ángulo y una velocidad independie
 
 ### Respuestas medidas del banco
 
+Se actualizó el muñón del 267 para dar apoyo continuo a las 24 levas de la [rueda libre OD](armado-pistas.html). Su diámetro es estimado. Se recalcularon las inercias y los ensayos.
+
 La [conexión de la corona 266 con la flecha 274](trenes.md) añade alojamientos al lado del cubo. Se recalcularon la masa, la inercia de la corona, los recorridos y la respuesta del banco OD. El dentado de trabajo frente a los satélites conserva los mismos triángulos.
 
 Condiciones **estimadas** de ensayo de +1 N·m en 267, carga resistente máxima de 0,4 N·m en 266 y solar sujeto, partiendo del reposo. El tiempo y las velocidades de la tabla se **midieron en el modelo**.
 
 | Satélites instalados | Primer contacto con 266 | Porta a 50 ms | Corona a 50 ms |
 |---|---:|---:|---:|
-| 268, 269 y 270 | 4,25 ms | 30,23 rpm | 40,15 rpm |
-| 268 y 269 | 4,15 ms | 31,25 rpm | 41,51 rpm |
-| Ninguno | Sin contacto | 144,04 rpm | 0,00 rpm |
+| 268, 269 y 270 | 4,30 ms | 29,92 rpm | 39,74 rpm |
+| 268 y 269 | 4,20 ms | 30,92 rpm | 41,07 rpm |
+| Ninguno | Sin contacto | 140,18 rpm | 0,00 rpm |
 
-En la configuración completa, el primer contacto con el solar ocurre a 4,95 ms. Los dos tiempos de inicio se repitieron con el par invertido y se invirtieron los sentidos de giro. La prueba contrasta el primer impulso con el paso en que el movimiento libre invadiría un flanco. La corona permanece inmóvil hasta recibir reacción.
+En la configuración completa, el primer contacto con el solar ocurre a 5,00 ms. Los dos tiempos de inicio se repitieron con el par invertido y se invirtieron los sentidos de giro. La prueba contrasta el primer impulso con el paso en que el movimiento libre invadiría un flanco. La corona permanece inmóvil hasta recibir reacción.
 
 Quitar un satélite conserva caminos redundantes. Cambian la inercia orbital, el momento propio disponible y el reparto de reacciones. Quitar todos los satélites elimina las seis vías de contacto. También se ensayó conservar las masas y retirar solo los contactos con la corona. En ese caso la salida tampoco arranca.
 
@@ -105,7 +107,7 @@ Quitar un satélite conserva caminos redundantes. Cambian la inercia orbital, el
 | Revisión anterior con interpolación periódica | 48 | 720 | 89 |
 | Cálculo directo en las caras candidatas del diente actual | 48 | 720 | 0 |
 
-La primera versión del banco, previa al despiece del 267, introducía errores de interpolación y acumulaba la diferencia entre los extremos de cada paso. Se preserva [el CSV histórico](od-interpolacion.csv) como evidencia del fallo. En la versión final hubo 194 observaciones con carga. La separación máxima medida en esas observaciones fue de 1,95 × 10⁻⁶ mm o menos. Es un residuo numérico. La comprobación independiente es discreta y no certifica ausencia de contacto indeseado en cada instante. Las columnas de distancia vacías corresponden a parejas para las que solo se buscó cruce.
+La primera versión del banco, previa al despiece del 267, introducía errores de interpolación y acumulaba la diferencia entre los extremos de cada paso. Se preserva [el CSV histórico](od-interpolacion.csv) como evidencia del fallo. En la versión final hubo 192 observaciones con carga. La separación máxima medida en esas observaciones fue de 1,95 × 10⁻⁶ mm o menos. Es un residuo numérico. La comprobación independiente es discreta y no certifica ausencia de contacto indeseado en cada instante. Las columnas de distancia vacías corresponden a parejas para las que solo se buscó cruce.
 
 Como comprobación adicional se sustituyeron únicamente los triángulos del 267 en la geometría archivada de la auditoría y se reaplicaron sus 26 transformaciones de ensamble, incluido el reposo. Se comparó el porta con las otras 409 referencias en cada posición mediante el mismo criterio de cruces. Se detectaron cero cruces transversales. Esta comprobación no cubre la inserción del OD dentro de la carcasa.
 

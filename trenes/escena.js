@@ -156,9 +156,9 @@ export function escena(datos,zona){
             // Aislar el tramo de pista realmente utilizado, incluidos el
             // muñón del porta OD y el apoyo fijo trasero.
             m.visible=id===detalle.pista?m.userData.indice===detalle.malla:
-              id===detalle.i&&m.userData.pista==="rodillo";
+              id===detalle.i&&m.userData.pista==="leva";
           }
-          m.material.color.setHex(m.userData.pista==="rodillo"?0xffb044:tono);
+          m.material.color.setHex(m.userData.pista==="leva"?0xffb044:tono);
           continue;
         }
         if(m.userData.original){m.visible=false;continue;}

@@ -6,11 +6,12 @@
 
 ## Cómo repetir un ensayo
 
-1. En *Giro por contacto*, elige **Tres trenes conectados**. El par actúa en el porta 267. La carga viscosa se aplica en la flecha 228. El ensayo arranca con el circuito estabilizado y los ejes en reposo.
+1. En *Marchas*, elige **Tres trenes conectados**. El par actúa en el porta 267. La carga viscosa se aplica en la flecha 228. El ensayo arranca con el circuito estabilizado y los ejes en reposo.
 2. Selecciona palanca D, activa SSA y SSC, deja SSB y SSD apagados y EPC en 0,32. Pulsa **Iniciar**. Elige una fila de la tabla para ver sus piezas. Al ocultar tambor y cubo se ven el paquete, el pistón y los resortes.
 3. Con el banco en movimiento cambia las señales. Se conservan las posiciones, velocidades y el calor. El relevo de las cámaras usa la transición estimada del modelo de actuadores. La tabla muestra la presión neta de pilotaje, la holgura, los dos límites de par, el mayor deslizamiento entre caras y la energía disipada. El par es el que recibe el lado de acero, el tambor o la pista interior.
 4. Para observar patinamiento, prueba 40 N·m y μ de 0,01. Para desmontar una pieza abre **Fallas mecánicas**. Compara los resultados con la pasta 331 retirada, sin el resorte 336 o con una rueda libre invertida. Al cambiar componentes o cargas se inicia un ensayo desde reposo.
 5. En **22 recorridos** la reproducción de los seis casos bloqueados se detiene en la intersección calculada. Pulsa **Ver entrada libre** para comparar. Un recorrido bloqueado en una dirección puede estar libre por el extremo contrario. La secuencia de 73 pasos pertenece al subconjunto de planetarios.
+6. Los botones D1 a D5, R, M1, M2, N y P establecen únicamente las órdenes del circuito. **Animar régimen** muestra una copia a 1/20 de la velocidad calculada. **Volver al arranque** recupera el estado de la integración paso a paso.
 
 ## Evidencia y procedencia
 
@@ -76,37 +77,33 @@ Los dos pares originales giran una vuelta completa en ambos sentidos sin encontr
 
 - **Embragues.** Cada disco y plato tiene su propia inercia y ángulo. Para dos caras vecinas de distinto material se toma la intersección de sus coronas. Con presión uniforme, el radio medio es ⅔ (R³ − r³)/(R² − r²). El par de cada cara está entre −μ F Rmedio y +μ F Rmedio, con radios en metros. Se suman los pares de las caras, sin multiplicar de nuevo por su número.
 - **Bandas.** Los radios de los tambores 263, 317 y 382 son 82,999, 82,999 y 83,783 mm. El interior se mide sobre las aristas de la cinta. Los arcos son 5,973, 5,973 y 5,877 rad. Se proyecta el cierre sobre una envolvente circular. Con la carrera anterior quedaban unos 0,022 mm. La tracción T usa la ventaja estimada 117/58 de las palancas laterales y 1 en la varilla trasera. La ecuación de freno de banda da límites −R T (exp(μθ) − 1) y +R T (1 − exp(−μθ)). Las palancas y puntales del visor acompañan el servo mediante sus carreras gráficas previas. Falta validar los contactos de esos apoyos y la flexión de la cinta.
-- **Ruedas libres.** Se muestran 20 rodillos equivalentes en 273 y 26 en 385. Las separaciones mínimas de 273 a 274 y 267 son de 0,2280 y 0,4987 mm. Entre 385 y 382 y entre 385 y 402 son de 0,1381 y 0,2137 mm. El juego equivalente suma ambas separaciones por rueda. La hipótesis de cuña conserva el ángulo de 0,24 rad y la carga de 50 N/mm. La capacidad es μ × carga lineal × longitud axial apoyada × cantidad de rodillos × radio. La longitud se limita al solapamiento de la cara cilíndrica y el rodillo, 0,677 mm en OD y 8,478 mm en baja. Se simula el acuñamiento unilateral con inversión opcional. La jaula acompaña al soporte. El modelo no calcula el giro individual de cada rodillo, la deformación ni la presión local.
+- **Ruedas libres.** La jaula de sobremarcha [B56650H](https://at-cvt.com/product/B56650H/) tiene 24 levas y mide 71 × 55 × 16,6 mm. La trasera [A56654HA](https://at-cvt.com/product/A56654HA/) tiene 26 levas y mide 84 × 69 × 23 mm. Para la pista trasera, [Sonnax 56600B, p. 1](https://d2q1ebiag300ih.cloudfront.net/uploads/instruction/file/1796/56600B-IN.pdf) especifica 2,70 pulgadas en el 4.0 L, equivalentes a 68,58 mm nominales. Se representa como un inserto fijo unido a 402. El asiento del porta 267 se aproxima mediante el polígono inscrito en los 55 mm de abertura de la jaula OD. El contorno de trabajo de cada leva alcanza el radio de su pista. El ancho de cada leva se estimó con la proporción previa entre rodillo y jaula. Se comprobaron 15,079 y 20,893 mm de apoyo axial en el modelo. Los alojamientos de los empujes 272 y 387–389 se estimaron en el espacio anular disponible.
+- **Contacto.** Antes se sumaban dos distancias mínimas de montaje y se convertían en juego angular con la pendiente de un perfil ilustrativo. El muñón OD apenas solapaba la jaula. Ahora se adopta el límite de levas mantenidas en contacto por resorte, siguiendo el [principio de funcionamiento de una rueda de levas](https://www.gmnbt.com/products/clutches/sprag-clutch-elements-400-series/). Se desconoce la curva elástica real. Se permite giro libre en un sentido y reacción limitada en el otro. Se mantiene el límite estimado μ × 50 N/mm × número de levas × apoyo axial × radio de pista en metros. La fuerza unitaria y μ son supuestos del modelo. La inversión cambia el sentido de reacción. La extracción elimina la capacidad.
 
 ## Integración y pruebas
 
 El [integrador](../trenes/mecanica.js) usa 64 coordenadas de rotor antes de agrupar las tres secciones continuas del mismo solar. Las inercias proceden de las mallas, con aproximación por material y posible doble conteo de submallas. Los sellos, retenedores y resortes acompañan a su cuerpo. Un mismo [solucionador de impulsos](../trenes/proyeccion.js) resuelve dientes, estrías y límites de Coulomb cada 0,05 ms. Dentro del intervalo hay adherencia. Al saturar, el par se opone al deslizamiento. El calor se integra por cara con −τ Δω Δt. La disipación numérica y la de los choques inelásticos no se cuentan como calor de fricción. Los ensayos aislados llevan un freno auxiliar de capacidad finita de 1 N·m.
 
-Los nombres de marcha identifican [vectores de prueba](../src/ordenes.js). Las relaciones nominales sólo aparecen al [comparar resultados](../trenes/validacion.mjs). La prueba aplica 1 N·m y una carga de 0,02 N·m·s/rad. La relación es Δθ de entrada dividida entre Δθ de salida en la ventana original de 50–100 ms. Una razón transitoria no es una certificación de régimen.
+Los nombres de marcha identifican [vectores de prueba](../src/ordenes.js). Se aplican 1 N·m al porta 267 y una carga viscosa de 0,02 N·m·s/rad al eje 228. La [tabla de Ford](https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/5R44E%20and%205R55E%20Automatic%20Transmission/Geartrain/) se usa en la [comparación](../trenes/referencia.js), después del cálculo. El [cuadro de aplicación](https://charm.li/Ford/2001/Ranger%202WD%20V6-4.0L%20VIN%20E/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Specifications/Mechanical%20Specifications/Automatic%20Transaxle%2FTransmission/Band%2FClutch%20Application%20Chart/) permite comprobar los elementos activos.
 
-| Vector de ensayo | Medida de 50 a 100 ms | Referencia | Diferencia relativa |
-|---|---:|---:|---:|
-| D1 | 2,6319 | 2,47 | 6,55 % |
-| D2 | 2,0806 | 1,87 | 11,26 % |
-| D3 | 2,6319 | 1,47 | 79,04 % |
-| D4 | 4,7694 | 1,00 | 376,94 % |
-| D5 | 3,2332 | 0,75 | 331,09 % |
-| R | Sin giro de salida | −2,10 | — |
-| M1 | 2,4817 | 2,47 | 0,47 % |
+| Ensayo | Arranque 50–100 ms | Equilibrio | Ford | Diferencia de equilibrio |
+|---|---:|---:|---:|---:|
+| D1 | 1,9008 | 2,4737 | 2,47 | +0,15 % |
+| D2 | 1,7619 | 1,8553 | 1,87 | −0,79 % |
+| D3 | 1,9008 | 1,4737 | 1,47 | +0,25 % |
+| D4 | 2,1444 | 1,0000 | 1,00 | 0,00 % |
+| D5 | 1,9639 | 0,7500 | 0,75 | 0,00 % |
+| R | — | −2,1111 | −2,10 | +0,53 % |
 
-La unión 374–382 no recibió impulso en los primeros 100 ms de D2. En las pruebas de 200 ms ya se puede medir su primera reacción. Se conserva el resultado de las cuatro ventanas para mostrar cómo cambia la relación al agotarse distintos juegos.
+**Arranque por contacto.** Se divide el incremento angular de 267 entre el de 228 en la ventana original. En D2 la unión 374–382 recibe el primer impulso a 118,2 ms. En R lo recibe a 148,3 ms y en M1 a 122,7 ms. La raya indica que la salida no giró durante ese intervalo. En R el cociente de 150 a 200 ms es −1,9827. La [serie ampliada de seis arranques](trenes-arranque.csv) conserva 14 ventanas consecutivas de 50 ms por ensayo. Entre 650 y 700 ms resultan 1,4754 · 1,1972 · 1,3678 · 1,0000 · 0,7500 y −2,1107. En ese punto las primeras tres marchas no han demostrado convergencia a la solución media. Al final de D1 y D2 la rueda libre trasera no está transmitiendo par. Las velocidades siguen variando bajo la carga elegida.
 
-| Vector | Primer impulso 374–382 | 0–50 ms | 50–100 ms | 100–150 ms | 150–200 ms |
-|---|---:|---:|---:|---:|---:|
-| D2 | 127,85 ms | — | 2,0806 | 1,2143 | 1,1982 |
-| R | 163,15 ms | — | — | 17,3457 | −3,6168 |
-| M1 | 128,35 ms | — | 2,4817 | 1,6775 | 2,5852 |
+**Equilibrio por separado.** El [cálculo estacionario](../trenes/equilibrio.js) empieza sin giro. Parte de los cuerpos presentes en el banco, las estrías con topes en ambos sentidos y los contactos posibles de cada engrane. Usa el paso medio de cada pareja y el signo obtenido del mapa de contacto. Proyecta los movimientos sobre las restricciones geométricas y resuelve las reacciones de embragues, bandas y ruedas libres dentro de sus límites de fricción. El tiempo de relajación de la iteración se obtiene de la inercia total dividida por la carga y no representa el tiempo de cambio. Se exige un residuo de par relativo de 10⁻¹⁰ y un error relativo de potencia de 10⁻⁸ como máximo. Si falta camino de par, carga, movimiento de salida o convergencia, no se presenta una relación. La animación media no corrige el integrador transitorio ni garantiza que éste alcance el equilibrio en un plazo determinado.
 
-La raya indica salida inmóvil. **Las relaciones de fábrica quedan sin validar.** En D2 el cociente varía incluso después de que el porta trasero haya tomado carga. En reversa no se registra giro de salida durante los primeros 100 ms. Luego se observa un giro positivo antes del cambio de signo. El banco no tiene un criterio de régimen permanente. No se modificaron el par de prueba, la carga ni el paso para reducir esas diferencias.
+**Verificación por dentado.** Para las dos coronas iguales, la ecuación de Willis da k = 27/57 y el factor de sobremarcha es u = 72/(72 + 24). Las razones ideales son 2 + k, (2 + k)u, 1 + k, 1, u y −1/k. Estas fórmulas sólo se emplean en las pruebas. En segunda, 1,855263 redondea a 1,86, como explica [ATRA](https://atracom.blob.core.windows.net/manuals/individual/2000/2000_web_ford.pdf#page=6), frente al 1,87 que aparece en la [tabla de Ford para 1ª y 2ª](https://charm.li/images/DM05Q313/ford20/458602509/). En reversa, −57/27 da −2,111111 frente a 2,10 en magnitud en la [segunda lámina de Ford](https://charm.li/images/DM05Q313/ford20/458603381/). Falta confirmar el dentado de la unidad. Se conservaron los perfiles, las presiones y las inercias derivadas de la geometría.
 
-La comprobación geométrica independiente revisó 23.703 pares en las poses de control hasta 100 ms. Detectó 0 cruces. En las 552 comprobaciones de flancos con impulso, la mayor separación fue 6,62 × 10⁻¹² mm.
+**Controles.** Con 10 N·m y 0,05 N·m·s/rad varían los giros y se conservan las seis razones. Al retirar 385 pierden el equilibrio de tracción D1 y D2. Sin 273 lo pierden D1, D3, D4 y R. Sin par, sin fricción o en N/P el banco no devuelve una relación de tracción. La comprobación geométrica de 23 703 pares hasta 100 ms no detectó cruces. Se registraron 568 contactos directos con carga y 22 indirectos. Las pruebas de geometría no cubren todo el giro continuo de la animación.
 
-**Prueba de desmontaje.** Al quitar los satélites 268–270 todavía hay un camino entre el porta 267 y la flecha 274 por la rueda libre 273. A los 100 ms transmite 0,466 N·m y la flecha arrastra a la corona 266. En los cuatro registros de fricción de esa prueba, los 4,1678 mm del CSV corresponden a la distancia entre 267 y 274. La rueda libre va entre ellos. Se verificaron la holgura residual de la cuña equivalente y su impulso frente al registro del par, sin exigir contacto directo entre pistas. Al quitar también la 273, tanto la corona 266 como la salida 228 permanecen inmóviles.
+[Equilibrio y residuos](trenes-equilibrio.csv) · [Medidas y catálogos](armado-pistas.html#relaciones)
 
 **Prueba de deslizamiento.** A 40 N·m y μ de 0,01 se detectó disipación en avance y en la banda OD antes de los 20 ms. La prueba comprueba en cada paso los límites en ambos sentidos, el signo de la potencia disipada y el balance de energía. Al retirar el resorte 336 aumenta la fuerza de apriete del paquete de avance a igual presión. Al anular la presión de bomba se descargan los seis elementos hidráulicos. Las ruedas libres conservan su acción mecánica. Los [ensayos de componentes](../tests/trenes.test.js) comprueban los dos sentidos de ambas ruedas, incluida su inversión.
 
@@ -123,6 +120,8 @@ Con Node, las dependencias del proyecto, Chromium y g++ disponibles, ejecutar de
 ```sh
 npm run inspeccion:friccion
 npm run inspeccion:cierre
+node trenes/medir-equilibrio.mjs
+node trenes/medir-arranque.mjs
 node tests/pistas.mjs
 npm run test:trenes
 npm run test:portas

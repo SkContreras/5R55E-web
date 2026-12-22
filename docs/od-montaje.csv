@@ -143,7 +143,7 @@ paso,movil,fija,prueba,resultado,dx0,dy0,dz0,dx1,dy1,dz1,rad_por_mm,t_cruce,x_mm
 18,P268_2,A270,recorrido,separado_o_apoyo,0,0,0,0,0,0,0,,,,,medido en modelo
 18,P268_2,B270,recorrido,separado_o_apoyo,0,0,0,0,0,0,0,,,,,medido en modelo
 18,P269_2,267,recorrido,separado_o_apoyo,0,0,0,0,0,0,0,,,,,medido en modelo
-18,P269_1,267,extraccion_menos,cruce,0,0,0,-1.9948292682926827,0,0,0,0.25,18.52341395471,-22.88806276569,29.63294125262,medido en modelo
+18,P269_1,267,extraccion_menos,cruce,0,0,0,-1.9948292682926827,0,0,0,0.25,18.52341395471,-21.45262265721,25.73704204737,medido en modelo
 18,P269_0,267,libre_menos,separado_o_apoyo,0,0,0,-1.9948292682926827,0,0,0,,,,,medido en modelo
 18,P269_1,267,extraccion_mas,cruce,0,0,0,1.9948292682926827,0,0,0,0.125,-18.52341395471,-22.88806276569,29.64142636248,medido en modelo
 18,P269_0,267,libre_mas,separado_o_apoyo,0,0,0,1.9948292682926827,0,0,0,,,,,medido en modelo
@@ -158,9 +158,9 @@ paso,movil,fija,prueba,resultado,dx0,dy0,dz0,dx1,dy1,dz1,rad_por_mm,t_cruce,x_mm
 18,P269_2,B270,recorrido,separado_o_apoyo,0,0,0,0,0,0,0,,,,,medido en modelo
 18,P269_2,P268_2,recorrido,separado_o_apoyo,0,0,0,0,0,0,0,,,,,medido en modelo
 18,P270_2,267,recorrido,separado_o_apoyo,0,0,0,0,0,0,0,,,,,medido en modelo
-18,P270_1,267,extraccion_menos,cruce,0,0,0,-1.9948292682926827,0,0,0,0.5,17.52599932057,-22.60654859829,-30.90960539758,medido en modelo
+18,P270_1,267,extraccion_menos,cruce,0,0,0,-1.9948292682926827,0,0,0,0.25,18.52341395471,-21.45262265721,-33.57903639817,medido en modelo
 18,P270_0,267,libre_menos,separado_o_apoyo,0,0,0,-1.9948292682926827,0,0,0,,,,,medido en modelo
-18,P270_1,267,extraccion_mas,cruce,0,0,0,1.9948292682926827,0,0,0,0.0625,-18.52341395471,-21.3052653403,-33.69654999594,medido en modelo
+18,P270_1,267,extraccion_mas,cruce,0,0,0,1.9948292682926827,0,0,0,0.125,-18.52341395471,-20.86429419056,-34.04821292934,medido en modelo
 18,P270_0,267,libre_mas,separado_o_apoyo,0,0,0,1.9948292682926827,0,0,0,,,,,medido en modelo
 18,P270_2,268,recorrido,separado_o_apoyo,0,0,0,0,0,0,0,,,,,medido en modelo
 18,P270_2,269,recorrido,separado_o_apoyo,0,0,0,0,0,0,0,,,,,medido en modelo

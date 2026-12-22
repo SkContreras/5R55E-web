@@ -2,6 +2,12 @@
 
 Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
 
+## Marchas y medidas de las pistas
+
+[Probar el banco de marchas](https://skcontreras.github.io/5R55E-web/trenes.html#giro) · [Medidas y comparación con Ford](https://skcontreras.github.io/5R55E-web/docs/armado-pistas.html#relaciones) · [Equilibrio y residuos](docs/trenes-equilibrio.csv) · [Arranques](docs/trenes-arranque.csv)
+
+Elige D1 a D5 o R. **Iniciar** integra el giro desde reposo. **Animar régimen** muestra el equilibrio calculado por separado con las cargas y los contactos del modelo. El banco obtiene 2,4737 · 1,8553 · 1,4737 · 1,0000 · 0,7500 y −2,1111. Segunda y reversa difieren de la tabla de Ranger 2001 a dos decimales. El informe identifica las cotas de las dos jaulas y la pista interior de baja de 2,70 pulgadas para el motor 4.0 L. La pista interior de sobremarcha sigue estimada.
+
 ## Armado y pistas de las ruedas libres
 
 [Probar los 22 recorridos](https://skcontreras.github.io/5R55E-web/trenes.html#revision) · [Informe y fotos de referencia](https://skcontreras.github.io/5R55E-web/docs/armado-pistas.html) · [Comparar antes y después](docs/friccion-revision.csv)
@@ -12,9 +18,9 @@ Se corrigieron 13 interferencias en tres paquetes y se comprobaron tres contacto
 
 [Descargar el banco 3D](https://raw.githubusercontent.com/SkContreras/5R55E-web/main/trenes.html) · [Informe de fricción](docs/friccion.md) · [Armado](docs/friccion-montaje.csv) · [Cierre](docs/friccion-cierre.csv) · [Par y deslizamiento](docs/friccion-ensayos.csv) · [Relaciones](docs/trenes-ensayos.csv)
 
-En [Giro por contacto](trenes.html) cada disco gira por separado. La presión, las holguras y la fricción determinan cuánto par pueden transmitir los tres paquetes y las tres bandas. Las dos ruedas libres reaccionan al movimiento relativo de sus pistas. Se pueden cambiar las señales durante el giro, retirar piezas, invertir ruedas y comparar dos acoples estimados con las mallas originales.
+En [Marchas](trenes.html#giro) cada disco gira por separado. La presión, las holguras y la fricción determinan cuánto par pueden transmitir los tres paquetes y las tres bandas. Las dos ruedas libres reaccionan al movimiento relativo de sus pistas. Se pueden cambiar las señales durante el giro, retirar piezas, invertir ruedas y comparar dos acoples estimados con las mallas originales.
 
-El [armado de 73 pasos](trenes.html#armado) cubre los tres trenes. El visor general conserva la simulación anterior. El banco de contacto calcula el giro a partir del par, la presión, la geometría y las holguras. **Las relaciones nominales siguen sin validar.** En la prueba R, la salida permanece inmóvil los primeros 100 ms y gira en negativo entre 150 y 200 ms. Los resultados son de simulación.
+El [armado de 73 pasos](trenes.html#armado) cubre los tres trenes. El visor general conserva la simulación anterior. El banco de contacto calcula el giro a partir del par, la presión, la geometría y las holguras. En la prueba R, la salida permanece inmóvil los primeros 100 ms y gira en negativo entre 150 y 200 ms. Los resultados son de simulación.
 
 ## Fase 6 · Banco de sobremarcha OD
 

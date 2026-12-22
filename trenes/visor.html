@@ -8,7 +8,7 @@
 </head>
 <body>
 <header><div><strong>5R55E</strong> <span>Banco de transmisión</span></div>
-<nav><button id="giro" aria-pressed="true">Giro por contacto</button><button id="armado">Armado</button><button id="rutas22">22 recorridos</button></nav>
+<nav><button id="giro" aria-pressed="true">Marchas</button><button id="armado">Armado</button><button id="rutas22">22 recorridos</button></nav>
 <a href="docs/armado-pistas.html">Informe</a></header>
 <main>
 <section class="banco">
@@ -29,16 +29,28 @@
     <strong id="titulo" hidden></strong>
     <button id="centrar">Centrar</button>
   </div>
-  <div id="lienzo"><div id="rotulos"><b>OD</b><b>Avance</b><b>Baja / reversa</b></div></div>
+  <div id="ordenes" aria-label="Ensayos de solenoides"><span>Ensayo</span></div>
+  <div id="lienzo"><b id="etiquetaMedia" hidden>Régimen · cámara lenta × 1/20</b><div id="rotulos"><b>OD</b><b>Avance</b><b>Baja / reversa</b></div></div>
   <div id="pie"><span class="sol">Solar</span><span class="satelite">Satélites</span><span class="porta">Porta</span><span class="aro">Corona</span><span class="contacto">Contacto con carga</span></div>
   <p id="fichaPista" hidden></p>
+  <div id="equilibrio">
+    <div id="balancePar">
+      <div>Régimen calculado<output id="estable"></output></div>
+      <div>Ford 2001<output id="nominal"></output></div>
+      <div>Diferencia<output id="diferencia"></output></div>
+      <button id="verEstable">Animar régimen</button>
+    </div>
+    <p id="flujoPar"></p>
+    <p id="sentido"><span id="observacion"></span> <a href="docs/armado-pistas.html#relaciones">Ver medidas y resultados</a></p>
+  </div>
   <div id="mando">
+    <b id="transitorio">Arranque desde reposo · contacto entre mallas</b>
     <div class="barra">
       <div class="grupo"><button id="inicio" class="primario">Iniciar</button><button id="paso">+ 0,05 ms</button><button id="reiniciar">Reiniciar</button></div>
       <div class="grupo"><select id="ritmo" aria-label="Pasos por cuadro"><option value="1">Lento ×1</option><option value="5" selected>×5</option><option value="20">×20</option><option value="100">×100</option></select><output id="tiempo"></output></div>
     </div>
     <progress id="progreso" max="4000" value="0"></progress>
-    <div class="resumen"><div>Entrada <b id="ent"></b><output id="rpmE"></output></div><div>Salida <b id="sal"></b><output id="rpmS"></output></div><div>Flancos activos<output id="cuenta"></output></div><div>Relación Δθ <b id="desde"></b><output id="rel"></output></div></div>
+    <div class="resumen"><div>Entrada <b id="ent"></b><output id="rpmE"></output></div><div>Salida <b id="sal"></b><output id="rpmS"></output></div><div>Flancos activos<output id="cuenta"></output></div><div>Relación transitoria <b id="desde"></b><output id="rel"></output></div></div>
     <table><thead><tr><th>Tren · rpm</th><th>Solar</th><th>Porta</th><th>Corona</th><th>Satélite 1</th></tr></thead><tbody id="rpm"></tbody></table>
     <div id="mediciones">
       <h2>Transmisión de par</h2>
@@ -74,7 +86,7 @@
         <label>EPC<select id="epc"><option value="0">0</option><option value=".22">0,22</option><option value=".32" selected>0,32</option><option value=".52">0,52</option><option>1</option></select></label>
       </div>
       <div id="bobinas"></div>
-      <p>Las señales cambian durante el giro. El relevo estimado dura 100 ms. La relación se mide en los ejes.</p>
+      <p>Las señales cambian durante el giro. El relevo estimado dura 100 ms. Cada botón de marcha configura la palanca y los solenoides. El giro se calcula a partir del par.</p>
     </div>
     <div class="dos">
       <label>Fricción μ<select id="mu"><option value="0">0</option><option value=".01">0,01</option><option value=".1" selected>0,10</option><option value=".15">0,15</option></select></label>
@@ -101,7 +113,7 @@
     <div class="grupo"><button id="previo" aria-label="Recorrido anterior">←</button><button class="primario" id="repetir">Reproducir</button><button id="proximo" aria-label="Recorrido siguiente">→</button></div>
     <p id="historia"></p>
     <button id="contrario" hidden></button>
-    <div class="dos"><button id="frontal">Rodillos OD</button><button id="trasera">Traseros</button></div>
+    <div class="dos"><button id="frontal">Levas OD</button><button id="trasera">Levas traseras</button></div>
     <p id="resumenMontaje"></p>
     <a href="docs/armado-pistas.html">Fotos, manuales y resultados</a><br>
     <a href="docs/friccion-montaje.csv">Todos los barridos · CSV</a>

@@ -88,3 +88,18 @@ input[type=range]{width:100%}
 .cuentas div:last-child b{color:var(--ambar)}
 #fichaPista{margin:10px 16px;color:var(--ambar)}
 @media(max-width:570px){nav{gap:4px}nav button{font-size:12px;flex:1 1 auto;padding:8px 3px}.banco:has(#trayecto:not([hidden])) #lienzo{height:32vh}#resultado{font-size:14px}}
+#ordenes,#balancePar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#ordenes{border-top:1px solid var(--linea);padding:10px 16px}
+#ordenes span{margin-right:5px;color:var(--suave)}
+#ordenes button{padding:6px 10px;min-width:39px;font-weight:640}
+#equilibrio{border-block:1px solid var(--linea);padding:14px 18px;background:#102632}
+#balancePar{justify-content:space-between}
+#balancePar div{font-size:13px;color:var(--suave)}
+#balancePar output{font-size:22px;display:block;color:var(--claro);font-weight:650}
+#balancePar #estable{color:var(--verde)}
+#flujoPar{color:var(--claro);margin:10px 0 0}
+#sentido{margin:4px 0 0}
+#verEstable{border-color:#317968;color:var(--verde)}
+#transitorio{display:block;font-size:13px;padding-top:12px}
+#etiquetaMedia{position:absolute;z-index:2;bottom:10px;left:10px;background:#071820db;padding:6px 10px;border-radius:6px;color:var(--verde);font-size:12px;pointer-events:none}
+@media(max-width:660px){#ordenes{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:8px}#ordenes span{display:none}#equilibrio{padding:12px 10px}#balancePar div{font-size:11px}#balancePar output{font-size:18px}#verEstable{width:100%}#flujoPar,#sentido{font-size:12px}}

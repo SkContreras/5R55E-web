@@ -1,6 +1,6 @@
 import {leerBanco} from "../trenes/archivo.mjs";
 // Medir por separado los elementos de las ruedas libres en la malla publicada.
-// Los barridos de los rodillos son controles geométricos, no pasos de taller.
+// Los barridos de las levas son controles geométricos, no pasos de taller.
 import {readFileSync,mkdtempSync,rmSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {tmpdir} from "node:os";
@@ -14,7 +14,7 @@ try{
   const partes=[...d.ejes.partes,...d.mandos.partes];
   for(const {i,n} of Object.values(d.mandos.ruedas)){
     const p=partes.find(p=>p.id===i);
-    for(const [tipo,prefijo,cantidad] of [["rodillo","R",n],["tapa","T",2],["exterior","E",1]]){
+    for(const [tipo,prefijo,cantidad] of [["leva","R",n],["tapa","T",2]]){
       const mallas=p.mallas.filter(m=>m.pista===tipo);
       assert.equal(mallas.length,cantidad);
       partes.push({...p,id:prefijo+i,mallas});
@@ -28,7 +28,7 @@ try{
   }
   const pruebas=[];
   for(const [id,b,s] of [[273,267,1],[273,274,-1],[385,402,-1],[385,382,-1]]){
-    for(const parte of ["R","T","E"]){
+    for(const parte of ["R","T"]){
       const a=parte+id;
       const dx=s*(1+Math.max(0,extremo(b,s)+extremo(a,-s)));
       pruebas.push(["ruta",a,b,dx,0,0,0,0,0,0].join(" "),["pose",a,b,0,0,0,0,0].join(" "));

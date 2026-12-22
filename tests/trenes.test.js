@@ -1,3 +1,5 @@
+import {equilibrio} from "../trenes/equilibrio.js";
+import {abrir} from "../od/superficies.js";
 import {leerBanco} from "../trenes/archivo.mjs";
 import {comprobarGiro} from "../trenes/validacion.mjs";
 import {perfiles} from "./perfiles-trenes.mjs";
@@ -200,7 +202,7 @@ test("Medición independiente de triángulos en las poses de control",()=>{
       assert.deepEqual([a,b],["267","274"]);
       const e=leer("docs/friccion-ensayos.csv").split("\n").find(f=>f.startsWith(nombre+","+ms+",ofree,"));
       const campos=e.split(",");
-      // Residuo de la integración de holgura, en mm.
+      // Las levas están en contacto en el límite de precarga ideal.
       assert.ok(Math.abs(+campos[5])<=Number.EPSILON);
       assert.ok(Math.abs(+campos[9]*dt-impulso)<1e-12);
     }else if(+impulso>0){
@@ -247,7 +249,7 @@ test("Cierre medido, pérdida de una pasta, resorte, bomba y dos acoples estimad
   }
   assert.equal(montadas.length,4);
   assert.ok(montadas.every(r=>!r.estado));
-  for(const [clave,n,fija,soporte] of [["ofree",20,267,274],["bfree",26,402,382]]){
+  for(const [clave,n,fija,soporte] of [["ofree",24,267,274],["bfree",26,402,382]]){
     const r=datos.mandos.ruedas[clave];
     assert.equal(r.pista,fija);
     assert.equal(r.a,soporte);
@@ -257,7 +259,7 @@ test("Cierre medido, pérdida de una pasta, resorte, bomba y dos acoples estimad
     const grupo=montadas.filter(m=>m.b===fija);
     assert.deepEqual(grupo.map(m=>m.a),[r.i,soporte]);
     assert.equal(grupo[0].dx,grupo[1].dx);
-    assert.equal(datos.mandos.partes.find(p=>p.id===r.i).mallas.filter(m=>m.pista==="rodillo").length,n);
+    assert.equal(datos.mandos.partes.find(p=>p.id===r.i).mallas.filter(m=>m.pista==="leva").length,n);
   }
   assert.equal(inspeccion.rutas,leer("docs/friccion-montaje.csv").trim().split("\n").length-1);
   assert.ok(inspeccion.enlaces.every(r=>!r.cruce&&r.lo<0&&r.hi>0&&r.hi<2*Math.PI));
@@ -299,7 +301,7 @@ test("El relevo de presiones preserva el estado angular y descarga los elementos
   assert.deepEqual(s.q,q);
   assert.deepEqual(s.w,w);
 });
-test("Ruedas libres con holgura, sentido de acuñamiento y capacidad finita",()=>{
+test("Ruedas libres con precarga, sentido de acuñamiento y capacidad finita",()=>{
   // Ensayo de componente. Un impulso de prueba sobre una inercia unitaria
   // excita ambos sentidos. Sólo la proyección determina la reacción.
   for(const [id,r] of Object.entries(datos.mandos.ruedas))for(const signo of [-1,1]){
@@ -307,22 +309,22 @@ test("Ruedas libres con holgura, sentido de acuñamiento y capacidad finita",()=
     const e=p.elementos[id],c=e.caras[0],w=new Float64Array(400);
     const probar=v=>{
       p.preparar();
-      const f={n:[1],min:dt*c.min,max:dt*c.max,b:c.hueco,impulso:0,cara:c};
+      const f={n:[1],min:dt*c.min,max:dt*c.max,b:0,impulso:0,cara:c};
       const {x,activas}=proyectar([f],[v]);
       w[c.a]=x[0];
       p.registrar(w,activas);
     };
-    probar(-signo);
+    probar(signo);
     assert.equal(e.par,0);
-    assert.ok(e.holgura>0);
-    probar(-signo*(1+e.juego/(dt*e.pendiente)));
+    assert.equal(w[c.a],signo);
+    probar(-signo*(1+dt*e.limite));
     assert.ok(e.par*signo>0&&e.holgura===0);
     assert.ok(e.calor>0);
     probar(-signo*dt*e.limite/2);
     assert.ok(e.par*signo>0&&Math.abs(w[c.a])<1e-10);
     probar(signo);
     assert.equal(e.par,0);
-    assert.ok(e.holgura>0);
+    assert.equal(e.holgura,0);
   }
 });
 test("El calor procede del trabajo de deslizamiento con par de entrada y baja fricción",()=>{
@@ -355,5 +357,80 @@ test("Las pestañas tocan su seguro y las caras contiguas se alcanzan sin atrave
   for(const p of Object.values(datos.mandos.paquetes)){
     const ids=[p.piston,...(p.ondulado?[334]:[]),...p.discos.map(d=>d.i),p.plato,p.plato-1];
     for(let i=1;i<ids.length;i++)assert.ok(contactos.has(ids[i-1]+"-"+ids[i]));
+  }
+});
+
+test("Las tapas conservan las cotas de catálogo y las levas alcanzan la pista de trabajo",()=>{
+  const {mmPerUnit,ruedas,partes}=datos.mandos;
+  for(const [k,de,di,ancho] of [["ofree",71,55,16.6],["bfree",84,69,23]]){
+    const r=ruedas[k],p=partes.find(p=>p.id===r.i);
+    let a=Infinity,b=-Infinity;
+    for(const m of p.mallas){
+      const v=abrir(m.vertices,Float32Array);
+      let ri=Infinity,re=0;
+      for(let j=0;j<v.length;j+=3){
+        const radio=mmPerUnit*Math.hypot(v[j+1],v[j+2]);
+        ri=Math.min(ri,radio);re=Math.max(re,radio);
+        a=Math.min(a,v[j]*mmPerUnit);b=Math.max(b,v[j]*mmPerUnit);
+      }
+      assert.ok(Math.abs(re*2-de)<1e-4);
+      assert.ok(Math.abs(ri*2-(m.pista==="tapa"?di:r.radioPista*2))<1e-4);
+    }
+    assert.ok(Math.abs(b-a-ancho)<1e-4);
+    assert.ok(Math.abs(r.longitud-r.ancho)<1e-4);
+  }
+  assert.ok(Math.abs(ruedas.bfree.radioPista*2-2.70*25.4)<1e-4);
+});
+
+const estacionario=(id,opciones={})=>{
+  const {par=1,carga=.02}=opciones;
+  const s=banco(datos,{mando:ensayo(id),...opciones});
+  const q=s.q.slice(),w=s.w.slice(),e=equilibrio(s,par,carga);
+  assert.deepEqual(s.q,q);assert.deepEqual(s.w,w);
+  return e;
+};
+test("Willis con las dos coronas iguales reproduce el equilibrio sin recurrir a la tabla de Ford",()=>{
+  const z=(g,id)=>g.pares.find(p=>p.central===id).z;
+  const k=z(datos.f,367)/z(datos.f,359),od=1/(1+z(datos.o,271)/z(datos.o,266));
+  assert.equal(k,z(datos.b,381)/z(datos.b,373));
+  const teoricos={D1:2+k,D2:(2+k)*od,D3:1+k,D4:1,D5:od,R:-1/k};
+  for(const [id,valor] of Object.entries(teoricos)){
+    for(const [par,carga] of [[1,.02],[10,.05]]){
+      const e=estacionario(id,{par,carga});
+      assert.ok(Math.abs(e.relacion-valor)<1e-8,id);
+      assert.ok(Math.abs(e.salida*carga/par-valor)<1e-8,id);
+      assert.ok(e.residuo<=par*1e-10);
+      assert.ok(Math.abs(e.errorPotencia)<Math.abs(e.entrada*par)*1e-8);
+      assert.ok(Math.abs(e.calor)<1e-7);
+    }
+  }
+});
+test("Sin reacción, carga o camino de par no aparece una marcha prefijada",()=>{
+  for(const id of ["N","P"])assert.equal(estacionario(id).relacion,null);
+  for(const o of [{par:0},{mu:0},{carga:0},{ausentes:[268,269,270,273]}])
+    assert.equal(estacionario("D2",o).relacion,null);
+  for(const [i,dependen] of [[385,["D1","D2"]],[273,["D1","D3","D4","R"]]]){
+    for(const id of ["D1","D2","D3","D4","D5","R"]){
+      const e=estacionario(id,{ausentes:[i]});
+      if(dependen.includes(id))assert.equal(e.relacion,null,id);
+      else assert.ok(Math.abs(e.relacion-estacionario(id).relacion)<1e-8,id);
+    }
+  }
+});
+
+test("El informe conserva los 14 intervalos por marcha y el arranque original de 50 a 100 ms",()=>{
+  const csv=nombre=>leer("docs/trenes-"+nombre+".csv").trim().split("\n").slice(1).map(f=>f.split(","));
+  const extendido=csv("arranque"),original=csv("ensayos");
+  assert.equal(extendido.length,6*14);
+  for(const id of ["D1","D2","D3","D4","D5","R"]){
+    const serie=extendido.filter(f=>f[0]===id);
+    assert.equal(serie.length,14);
+    const corto=original.find(f=>f[4]===id&&!f[5]);
+    assert.deepEqual(serie[1].slice(3,6),corto.slice(6,9));
+    for(const [j,[,a,b,x,y,r]] of serie.entries()){
+      assert.equal(+a,50*j);assert.equal(+b,50*(j+1));
+      assert.ok(Number.isFinite(+x)&&Number.isFinite(+y));
+      assert.equal(r,+y?String(+x/+y):"");
+    }
   }
 });

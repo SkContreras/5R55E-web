@@ -3,6 +3,9 @@ import {abrir} from "../od/superficies.js";
 import {escena} from "./escena.js";
 import {prepararBanco,banco,dt} from "./mecanica.js";
 
+import {equilibrio} from "./equilibrio.js";
+import {ford} from "./referencia.js";
+import {ensayo} from "../src/ordenes.js";
 import {mandoInicial,desmontables} from "./friccion.js";
 const $=id=>document.getElementById(id);
 const datos=prepararBanco(JSON.parse(strFromU8(gunzipSync(abrir($("modelo").textContent,Uint8Array)))));
@@ -44,22 +47,94 @@ for(const {a,b,tipo="flancos",hi,lo} of [...datos.enlaces,...g.inspeccion.enlace
     tipo==="sección"?"sección del solar único":tipo);
   $("uniones").append(p);
 }
+// El selector sólo configura las señales. El equilibrio se resuelve
+// también con señales manuales, piezas ausentes y cargas distintas.
+let estable,objetivo,animacionMedia;
+const botones=new Map();
+for(const id of ["D1","D2","D3","D4","D5","R","M1","M2","N","P"]){
+  const btn=document.createElement("button");
+  btn.textContent=id;btn.id="prueba"+id;
+  btn.onclick=()=>{
+    const r=ensayo(id);
+    $("palanca").value=r.palanca;
+    for(const c of lista("bobinas"))c.checked=!!r.solenoides[c.value];
+    for(const op of $("epc").options)if(+op.value===r.solenoides.EPC)$("epc").value=op.value;
+    arrancar();
+  };
+  $("ordenes").append(btn);botones.set(id,btn);
+}
+function pararMedia(){
+  cancelAnimationFrame(animacionMedia);animacionMedia=null;
+  $("etiquetaMedia").hidden=true;
+  $("verEstable").textContent="Animar régimen";
+  $("mando").hidden=montaje;
+}
+function actualizarEquilibrio(opciones){
+  pararMedia();
+  const visible=!montaje&&opciones.modo==="conjunto";
+  $("equilibrio").hidden=$("ordenes").hidden=!visible;
+  if(!visible)return;
+  const r=opciones.mando;
+  let vector;
+  for(const [id,boton] of botones){
+    const orden=ensayo(id);
+    const coincide=r.palanca===orden.palanca&&Object.keys(r.solenoides).every(k=>r.solenoides[k]===orden.solenoides[k]);
+    boton.setAttribute("aria-pressed",String(coincide));
+    if(coincide)vector=id;
+  }
+  // El objeto de régimen es independiente del estado angular transitorio.
+  objetivo=banco(datos,opciones);
+  try{estable=equilibrio(objetivo,opciones.par,opciones.carga);}
+  catch(error){estable={relacion:null,motivo:"No se pudo cerrar el balance. "+error.message};}
+  const rel=estable.relacion,refFord=ford[vector];
+  $("estable").textContent=rel==null?"—":numero(rel,4);
+  $("nominal").textContent=refFord==null?"—":numero(refFord,2);
+  $("diferencia").textContent=rel==null||refFord==null?"—":numero(100*(rel/refFord-1),2)+" %";
+  $("verEstable").disabled=rel==null;
+  $("observacion").textContent=vector==="D2"
+    ?"La segunda combina primera y sobremarcha. ATRA publica 1,86 y Ford 2001 indica 1,87."
+    :vector==="R"?"El signo negativo indica giro inverso. La corona tiene 57 dientes y el solar 27."
+    :"El cálculo usa el paso medio de los dientes y las fuerzas de los embragues.";
+  const aplicados=Object.entries(estable.pares??{}).filter(([,par])=>Math.abs(par)>1e-8).map(([id])=>etiquetas[id]);
+  $("flujoPar").textContent=(vector??"Señales manuales")+" · "+(estable.motivo??
+    rpm(estable.entrada)+" → "+rpm(estable.salida)+" rpm · "+aplicados.join(" + "));
+}
+$("verEstable").onclick=()=>{
+  if(animacionMedia!=null){pararMedia();pintar();return;}
+  pausa();
+  $("etiquetaMedia").hidden=false;$("mando").hidden=true;
+  $("verEstable").textContent="Volver al arranque";
+  const t0=performance.now();
+  function mover(t){
+    // Girar una copia de presentación. No alimentar el integrador de contactos.
+    for(const id of objetivo.rotores)objetivo.q[id]=estable.velocidades[id]*((t-t0)/20000);
+    vista.actualizar(objetivo,$("vista").value,$("interior").checked&&$("vista").value!=="linea");
+    animacionMedia=requestAnimationFrame(mover);
+  }
+  animacionMedia=requestAnimationFrame(mover);
+};
+function parametros(){
+  const invertidas=lista("invertir").filter(i=>i.checked).map(i=>+i.value);
+  const ausentes=lista("satelites").filter(i=>i.checked).map(i=>+i.value);
+  const modo=$("modo").value;
+  if(modo==="conjunto"&&+$("retirar").value)ausentes.push(+$("retirar").value);
+  return {modo,mando:mando(),invertidas,mu:+$("mu").value,perfiles:!!+$("perfiles").value,ausentes,par:+$("par").value,carga:+$("carga").value};
+}
 function arrancar(){
   pausa();
   $("inicio").textContent="Iniciar";
   $("error").hidden=true;
   const modo=$("modo").value,conjunto=modo==="conjunto";
-  const invertidas=lista("invertir").filter(i=>i.checked).map(i=>+i.value);
-  const ausentes=lista("satelites").filter(i=>i.checked).map(i=>+i.value);
-  if(conjunto&&+$("retirar").value)ausentes.push(+$("retirar").value);
-  s=banco(datos,{modo,mando:mando(),invertidas,mu:+$("mu").value,perfiles:!!+$("perfiles").value,ausentes,par:+$("par").value,carga:+$("carga").value});
+  const opciones=parametros();
+  s=banco(datos,opciones);
+  actualizarEquilibrio(opciones);
   ref={x:0,y:0,ms:0};
   tomas.clear();$("intervalos").replaceChildren();
   $("apoyo").textContent=conjunto?"Entrada por el porta OD. Carga viscosa en la flecha de salida.":
     "Freno auxiliar de 1 N·m en "+({b:374,o:271,f:367})[modo]+". Par a "+s.entrada+".";
   $("red").hidden=$("mediciones").hidden=!conjunto;
   $("estado").textContent=s.estrias.length+" uniones por flancos · solar doble 7D063 en tres secciones.";
-  $("aviso").textContent=conjunto&&!s.periferia.perfiles?"Acoples originales. Los pares 263–271 y 354–274 giran sin tocar flancos.":"El banco parte con la presión estabilizada. Las pistas aún requieren medición física.";
+  $("aviso").textContent=conjunto&&!s.periferia.perfiles?"Acoples originales. Los pares 263–271 y 354–274 giran sin tocar flancos.":"El banco parte con la presión estabilizada. Falta medir la pista de OD y verificar esta unidad.";
   $("ent").textContent=s.entrada;$("sal").textContent=s.salida;
   pintar();
 }
@@ -83,11 +158,11 @@ function pintar(){
   $("interior").parentElement.hidden=v==="linea"||!!g.bandas[v];
   const rueda=g.ruedas[v];
   $("fichaPista").hidden=!rueda;
-  if(rueda)$("fichaPista").textContent=rueda.n+" rodillos equivalentes · "+(rueda.pista===402?"Apoyo fijo 402":"Muñón OD 267")+
-    " · Apoyo axial estimado "+numero(rueda.longitud,3)+" de "+numero(rueda.ancho,3)+" mm. Sin medición física.";
-  $("corte").textContent=rueda?"Mostrar rodillos":g.paquetes[v]?"Ocultar tambor y cubo":"Ocultar mejillas";
+  if(rueda)$("fichaPista").textContent=rueda.n+" levas · "+rueda.codigo+" · Jaula Ø "+rueda.de+" × Ø "+rueda.di+" × "+numero(rueda.anchoJaula)+" mm · "+(rueda.pista===402?"Apoyo 402 · Pista 56600B Ø "+numero(rueda.radioPista*2,2)+" mm nominal (4.0 L)":"Muñón OD 267 · Pista estimada")+
+    " · Apoyo axial estimado "+numero(rueda.longitud,3)+" de "+numero(rueda.ancho,3)+" mm. Pista exterior estimada.";
+  $("corte").textContent=rueda?"Mostrar levas":g.paquetes[v]?"Ocultar tambor y cubo":"Ocultar mejillas";
   $("pie").hidden=montaje||!!etiquetas[v];
-  vista.actualizar(s,v,$("interior").checked&&v!=="linea",montaje?ruta:null,+$("cursor").value);
+  if(animacionMedia==null)vista.actualizar(s,v,$("interior").checked&&v!=="linea",montaje?ruta:null,+$("cursor").value);
   if(montaje){
     const t=+$("cursor").value;
     $("porcentaje").textContent=numero(t*100,3)+" %";
@@ -173,6 +248,7 @@ $("ajustes").onchange=e=>{
   if(e.target.closest("#senales")&&s.pasos&&s.pasos<tMax){
     try{
       s.periferia.actualizar(mando());
+      actualizarEquilibrio(parametros());
       $("aviso").textContent="Cambio de señales a los "+numero(s.pasos*dt*1000,2)+" ms. Se conservan los giros y el calor acumulado.";
       $("error").hidden=true;
     }catch(error){pausa();$("error").hidden=false;$("error").textContent=error.message;}
@@ -332,6 +408,7 @@ function seccion(){
   for(const id of ["ajustes","mando","vistas","pie"])$(id).hidden=montaje;
   for(const id of ["panelRevision","trayecto","titulo"])$(id).hidden=!montaje;
   pararPaso();
+  actualizarEquilibrio(parametros());
   if(montaje)analisis();else pintar();
 }
 $("rutas22").onclick=()=>location.hash="revision";
