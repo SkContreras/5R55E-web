@@ -1,50 +1,32 @@
 import { AnimationClip, Group, Quaternion, QuaternionKeyframeTrack, VectorKeyframeTrack } from "three";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
-import { TAU, gearKeys, mmPerUnit } from "./datos.js";
-import { actuator, orbitOf } from "./cinematica.js";
+import { mmPerUnit } from "./datos.js";
+import { pose } from "../fisica/piezas.js";
 import { axisX, makeMaterial } from "./escena.js";
-import { command, oilState, spoolFraction } from "./hidraulica.js";
+
 import { fullOffsets, inventory } from "./modelo3d.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 
-function gearAnimation(i) {
-  let t = [],
-    n = new Quaternion();
-  const cmd = command(i);
-  const pressure = oilState(cmd, 1000, 0, 0);
-  const e = pressure.tren.rpm;
-  for (let s of inventory) {
-    let r = spoolFraction(s, pressure);
-    if (s.travel) {
-      const { angle, position, scale } = actuator(s, r);
-      t.push(new VectorKeyframeTrack(s.r.uuid + ".position", [0, 4], [...position, ...position]));
-      t.push(new VectorKeyframeTrack(s.r.uuid + ".scale", [0, 4], [...scale, ...scale]));
-      if (!s.rot) {
-        const q = n.setFromAxisAngle(axisX, angle).toArray();
-        t.push(new QuaternionKeyframeTrack(s.r.uuid + ".quaternion", [0, 4], [...q, ...q]));
-      }
+// Sólo muestras capturadas. No reconstruir el giro con una marcha de catálogo.
+function captura(frames) {
+  if(frames.length<2)return [];
+  const t=frames.map(f=>f.m.t-frames[0].m.t);
+  const tracks=[], q=new Quaternion();
+  for(const p of inventory){
+    if(!p.rot&&!p.travel&&!frames[0].c.pos[+p.number]?.giro)continue;
+    const giros=[],centros=[],pos=[],escalas=[];
+    for(const {c,m} of frames){
+      const a=pose(p,c,m);
+      giros.push(...q.setFromAxisAngle(axisX,a.angle).toArray());
+      centros.push(...p.b.clone().applyAxisAngle(axisX,a.orbita).toArray());
+      pos.push(...a.position);escalas.push(...a.scale);
     }
-    if (!s.rot) continue;
-    let a = [],
-      o = [],
-      l = [],
-      c = orbitOf(s);
-    for (let h = 0; h <= 80; h++) {
-      let u = (h * TAU) / (40 * pressure.engine);
-      (a.push(h * 0.05),
-        o.push(...n.setFromAxisAngle(axisX, e[s.rot] * u).toArray()),
-        c &&
-          l.push(
-            ...s.b
-              .clone()
-              .applyAxisAngle(axisX, e[c] * u)
-              .toArray(),
-          ));
-    }
-    (t.push(new QuaternionKeyframeTrack(s.r.uuid + ".quaternion", a, o)),
-      c && t.push(new VectorKeyframeTrack(s.g.uuid + ".position", a, l)));
+    tracks.push(new QuaternionKeyframeTrack(p.r.uuid+".quaternion",t,giros),
+      new VectorKeyframeTrack(p.g.uuid+".position",t,centros));
+    if(p.travel)tracks.push(new VectorKeyframeTrack(p.r.uuid+".position",t,pos),
+      new VectorKeyframeTrack(p.r.uuid+".scale",t,escalas));
   }
-  return new AnimationClip("Marcha_" + i, 4, t);
+  return [new AnimationClip("Ensayo_fisico",t.at(-1),tracks)];
 }
 function exportGeometry(source) {
   let mesh = source.clone();
@@ -66,7 +48,7 @@ function exportGeometry(source) {
   }
   return mesh;
 }
-async function exportGLB() {
+async function exportGLB(frames=[]) {
   let i = new Group(),
     e = [],
     t = [],
@@ -133,7 +115,7 @@ async function exportGLB() {
     new AnimationClip("Vista_explotada", 8, e),
     new AnimationClip("Desarmar", s, t),
     new AnimationClip("Armar", s, n),
-    ...gearKeys.map(gearAnimation),
+    ...captura(frames),
   ];
   return await new GLTFExporter().parseAsync(i, {
     binary: true,

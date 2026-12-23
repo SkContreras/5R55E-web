@@ -10,11 +10,11 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-# Poses con las coronas en su fase de referencia, en giro y a media aplicación.
+# Señales desde reposo y tiempos físicos. La etapa 9 no prescribe presiones de llenado ni cierre del TCC.
 STATES = (
-    "P R N 1 2 3 4 5 M1 M2 D4off TCC "
+    "P R N 1 2 3 4 5 M1 M2 D4off "
     "1_0.17 2_0.23 3_0.34 4_0.48 5_0.61 R_0.75 "
-    "1_23_fwd 2_23_od 3_23_int 4_23_direct R_23_low M1_23_coast TCC_23_tcc"
+    "1_0.03 2_0.03 3_0.03 4_0.03 5_0.03 R_0.03 M1_0.03 M2_0.03"
 ).split()
 N = 410
 

@@ -1213,3 +1213,52 @@ dialog a {
 #tresTrenes, #bancoOD { color: var(--accent); text-decoration: none; white-space: nowrap; font-weight: 600; margin-right: 6px; }
 @media (max-width: 1210px) { #bancoOD { display: none; } }
 @media (max-width: 1100px) { #tresTrenes { display: none; } }
+
+/* Banco de contactos. Los controles de marcha no se desplazan con la ficha. */
+#driveBottom {padding:11px 18px 13px}
+.liveStrip,#reviewBar,.liveHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.liveStrip{font-size:12px;color:#b4c3d3;font-variant-numeric:tabular-nums;margin-bottom:10px;flex-wrap:wrap}
+.liveStrip b,#partState b{color:#f1f7fe;font-weight:600}
+#liveState,#simTime{color:var(--aqua)}
+#liveState[data-warn]{color:#ffad82}
+#liveState{max-width:100%;overflow-wrap:anywhere}
+#driveBottom .spread{margin-top:9px;gap:6px;flex-wrap:wrap}
+#driveBottom .spread>*{flex:1 auto;white-space:nowrap;padding:7px 6px}
+#driveBottom .gears button{padding:8px 4px;font-size:15px}
+#driveBottom button.on{color:#092624}
+#reviewBar{margin-top:6px}
+#reviewBar button,#reviewBar>button:not(.gears button),#train,#focusPart{font-size:12px;padding:6px 9px}
+#reviewBar button{white-space:nowrap}
+#history{flex:1;min-width:30px;height:14px}
+#simulation{padding-top:12px}
+#simulation p,#partState{font-size:12px;line-height:1.5;margin:7px 0;color:#b8cad9}
+.liveHeading h2#modeTitle{font-size:18px;margin:7px 0}
+#detected{color:var(--aqua);border:1px solid #29635d;background:#113431;font:600 12px monospace;padding:5px 7px;border-radius:6px}
+#simulation .metrics{margin:10px 0 13px}
+#simulation .metric{padding:9px 10px}
+#simulation .metric b {font-size:20px}
+#simulation .oilControls{grid-template-columns:96px minmax(0,1fr)}
+#simulation .oilControls select,#livePart{max-width:100%;min-width:0}
+.partMeter{border:1px solid #354958;border-radius:9px;background:#172330;margin:12px 0;padding:9px 12px}
+#livePart{width:100%;font-size:12px;padding:8px 4px;margin:6px 0 1px}
+#partState{margin-bottom:0;font-variant-numeric:tabular-nums}
+#solState button{font-size:11px;white-space:nowrap;padding:7px 3px;flex:1}
+#active button.slipping{color:#ff9082;background:#49282d;border-color:#914238}
+#active button.slipping:before{color:#ff9082}
+#simulation .oil{padding:12px;margin:11px 0 15px}
+#simulation .oilMeters b{font-size:17px}
+.limits{font-size:12px;padding:10px 0 15px;line-height:1.5}
+.limits summary{color:var(--aqua);cursor:pointer}
+body.fisica #warning{display:none}
+body.fisica #sectionArea{padding:10px 18px 3px}
+@media(max-width:820px){
+  #driveBottom{padding:10px 11px}
+  .liveStrip{font-size:11px;gap:5px}
+  #driveBottom .spread>*{padding:7px 4px}
+  #driveBottom .spread button:not(.gears button),#driveBottom .spread select{font-size:11px}
+  body.fisica #stage{height:clamp(260px,44dvh,520px)}
+}
+
+#cierres:not(:empty){display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+#cierres button{flex:1 0 30%;font-size:11px;padding:5px 3px;font-variant-numeric:tabular-nums;color:#71e5d8}
+#partFunction{color:#b0c5d6;font-size:12px;line-height:1.45}

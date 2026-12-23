@@ -14,7 +14,7 @@ import {
   trains,
   twoDigits,
 } from "./datos.js";
-import { actuator, orbitOf } from "./cinematica.js";
+
 import {
   addBolt,
   addBox,
@@ -46,7 +46,7 @@ import { buildValveBody } from "./cuerpo-valvulas.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { caraOD, ejeOD, extremoOD, taladrosOD } from "./porta-od.js";
 import { seats } from "./alojamientos.js";
-import { spoolFraction } from "./hidraulica.js";
+import { pose } from "../fisica/piezas.js";
 
 for (let i = 0; i < 4; i++) {
   let e = (TAU * i) / 4 + 0.5,
@@ -2546,19 +2546,15 @@ function explodedOffsets(i, e) {
 }
 let fullOffsets = explodedOffsets(0, inventory);
 
-function applyPose(angles, oil, trainsOnly) {
+function applyPose(config, muestra, trainsOnly) {
   for (const part of allParts) {
     if (!part.g.visible) continue;
-    const orbit = orbitOf(part);
+    const {angle,position,scale,orbita}=pose(part,config,muestra);
     part.g.position.copy(part.b);
-    if (orbit) part.g.position.applyAxisAngle(axisX, angles[orbit] || 0);
-    part.r.rotation.x = angles[part.rot] || 0;
-    if (part.travel) {
-      const { angle, position, scale } = actuator(part, spoolFraction(part, oil));
-      part.r.rotation.x += angle;
-      part.r.position.fromArray(position);
-      part.r.scale.fromArray(scale);
-    }
+    if(orbita)part.g.position.applyAxisAngle(axisX,orbita);
+    part.r.rotation.x=angle;
+    part.r.position.fromArray(position);
+    part.r.scale.fromArray(scale);
     if (trainsOnly && part.train) {
       part.g.position.x -= part.train.x;
       part.g.position.applyAxisAngle(axisY, -PI / 2);

@@ -16,10 +16,11 @@ async function main() {
       if (msg.type() === "error") errors.push(msg.text());
     });
     await page.goto("about:blank#qa");
+    await page.evaluate(()=>{window.requestAnimationFrame=()=>0;});
     await page.setContent(readFileSync(join(__dirname, "..", "index.html"), "utf8"), { timeout: 120_000 });
     if (errors.length) throw new Error(errors.join("\n"));
-    await page.waitForFunction(() => window.qa, null, { timeout: 60000 });
-    const info = await page.evaluate(() => {
+    await page.waitForFunction(() => !!window.qa, null, { timeout: 60000 });
+    const info = await page.evaluate(async () => {
       const check = (ok, msg) => {
         if (!ok) throw new Error(msg);
       };
@@ -121,29 +122,27 @@ async function main() {
       qa.seek(3);
       click("sim");
       click("pause");
-      const opposite = { od: "os", int: "fs", low: "bc" };
-      const expected = { P: 0, N: 0, R: -2.1, 1: 2.47, 2: 1.87, 3: 1.47, 4: 1, 5: 0.75 };
-      for (const gear of ["1", "2", "3", "4", "5", "R", "N", "P"]) {
+      const estados={1:"D1000",2:"D1010",3:"D1100",4:"D0000",5:"D0010",R:"R1000",N:"N1000",P:"P1000"};
+      for(const [gear,bits] of Object.entries(estados)){
         qa.shift(gear);
-        qa.tick(0.17);
-        const v = qa.speeds();
-        if (expected[gear]) check(Math.abs(1 / v.out - expected[gear]) < 0.02, "Relación " + gear);
-        else near(v.out, 0, gear);
-        near(v.br, v.fc, "Salida compartida");
-        near(v.fs, v.bs, "Solar común");
-        near(v.or, v.h, "Flecha central");
-        for (const [key, { sun, ring, planet }] of Object.entries(qa.trains)) {
-          const solar = v[key + "s"],
-            c = v[key + "c"],
-            r = v[key + "r"],
-            p = v[key + "p"];
-          near((solar - c) * sun + (r - c) * ring, 0, "Willis " + key + gear);
-          near((solar - c) * sun + (p - c) * planet, 0, "Rotación del satélite " + key + gear);
+        const limite=performance.now()+20000;
+        while(true){
+          if(qa.fallo())throw Error(qa.fallo());
+          const s=qa.actual()?.c.solicitud;
+          if(s&&s.palanca+s.bits===bits)break;
+          if(performance.now()>limite)throw Error("Sin respuesta "+gear);
+          await new Promise(resolve=>setTimeout(resolve,10));
         }
-        for (const band of qa.master.filter((m) => m.travel === "band")) {
-          const held = { od: ["2", "5"], low: ["R"], int: ["3"] }[band.role].includes(gear);
-          near(band.r.scale.y, held ? band.appliedScale : 1, "Banda " + band.role + gear);
-          if (held) near(v[opposite[band.role]], 0, "Tambor frenado " + gear);
+        qa.actualizar();
+        const {c,m}=qa.actual();
+        for(const p of qa.master){
+          check([p.r.rotation.x,...p.r.position.toArray(),...p.r.scale.toArray(),...p.g.position.toArray()].every(Number.isFinite),"Pose "+p.number);
+          if(p.orbit)check(c.pos[+p.number]?.giro===+p.number,"Satélite "+p.number);
+          if(p.travel==="band"){
+            const held={od:["2","5"],low:["R"],int:["3"]}[p.role].includes(gear);
+            check((c.elementos[p.role].F>0)===held,"Aplicación de banda "+p.role+gear);
+            near(p.r.scale.y,c.pos[+p.number].esc,"Recorrido de banda "+p.number);
+          }
         }
         for (const role of ["fwd", "direct", "coast"]) {
           const plates = qa.master
@@ -154,20 +153,20 @@ async function main() {
               b = plates[j];
             const gap = b.bounds.min.x + b.r.position.x - a.bounds.max.x - a.r.position.x;
             check(gap >= -1e-6, "Discos superpuestos " + role);
-            if (a.r.position.x > 0) near(gap, 0, "Paquete acoplado " + role);
+            if (c.elementos[role].F > 0) near(gap, 0, "Paquete acoplado " + role);
           }
         }
       }
-      near(Math.sin(13 * qa.turn().out), 0, "Indexado de P");
+      near(qa.actual().m.q[228],0,"P desde reposo");
       near(part("Uña de estacionamiento").r.rotation.x, 0, "Posición P");
       click("train");
-      qa.tick(0);
+      qa.actualizar();
       check(qa.get().vis === 24, "Solo trenes");
       click("dis");
       check(qa.get().section === 4 && qa.get().count === 3, "Recuperar despiece");
       qa.seek(0);
       qa.chooseSection(0);
-      return { piezas: qa.master.length, marchas: Object.keys(expected).length, perfiles: 4 };
+      return { piezas: qa.master.length, marchas: Object.keys(estados).length, perfiles: 4 };
     });
     if (errors.length) throw new Error(errors.join("\n"));
     console.log(info);

@@ -272,7 +272,11 @@ function buildValveBody({ down, up, rearServoX, rearServoZ, coverBolts }) {
         (r = Math.max(r, a + 0.16)));
     }
     for (let a of [-1, 1]) {
-      const { name: o, branch } = valveDisplay[i * 2 + (a === 1 ? 1 : 0)];
+      const indice=i * 2 + (a === 1 ? 1 : 0);
+      const { name: o, branch } = valveDisplay[indice];
+      const carrete=["principal","refuerzo","acople","v23","modAvance","v34","kd43","retencion",
+        "temporizadora","td43","modReversa","manual","modTCC","limiteEPC","regTCC","v12_45",
+        "alivioCC","regSol"][indice];
       let l = bodyY - 0.248,
         { x: c, length: h } = valveLocation(e, t, n, a),
         u = [a, 0, 0];
@@ -321,14 +325,14 @@ function buildValveBody({ down, up, rearServoX, rearServoZ, coverBolts }) {
               travel: "valveSpring",
               stroke: a * stroke,
               compression: stroke / length,
-              branch,
+              branch,carrete,
               note: "El resorte se apoya entre el tapón y el carrete. El desplazamiento de estudio conserva el asiento del extremo fijo.",
             });
       const f = valvePart("Válvula " + o, "", c - a * 0.68 * h, l, n, {
         dir: u,
         travel: "spool",
         stroke: a * stroke,
-        branch,
+        branch,carrete,
         note: "Carrete de estudio. El desplazamiento indica la función hidráulica asociada. La carrera y los pasos internos requieren el plano de la variante.",
       });
       if (o !== "manual") {

@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
+    "test:fisica": "node --test tests/regimen.test.js tests/estacion.test.js tests/acuna.test.js tests/hertz.test.js tests/evidencia.test.js tests/diagnostico.test.js tests/regulacion.test.js tests/visor-fisica.test.js",
     "test:circuito": "node --test tests/circuito.test.js",
     "test": "npm run check && npm run test:circuito && node tests/ensamble.cjs && node tests/hidraulica.cjs",
     "build:flujo": "node fase3/compilar.mjs && node replica/compilar.mjs",
@@ -25,7 +26,15 @@
     "test:trenes": "node trenes/compilar.mjs --check && node trenes/medir-equilibrio.mjs --check && node --test tests/trenes.test.js tests/dinamica.test.js && node tests/visor-trenes.cjs && node tests/visor-arranque.cjs",
     "medir:arranque": "node trenes/medir-arranque.mjs --sin-vehiculo && node trenes/medir-arranque.mjs && node trenes/medir-arranque.mjs --freno",
     "inspeccion:arranque": "node tests/arranque-3d.mjs",
-    "test:portas": "node tests/portas.mjs"
+    "test:portas": "node tests/portas.mjs",
+    "test:regimen": "node --test tests/regimen.test.js",
+    "medir:regimen": "node regimen/serie.mjs",
+    "test:estacion": "node --test tests/estacion.test.js",
+    "medir:estacion": "node estacion/caso.mjs",
+    "test:acuna": "node --test tests/acuna.test.js",
+    "verificar:acuna": "node acuna/verificar.mjs",
+    "test:hertz": "node --test tests/hertz.test.js",
+    "verificar:hertz": "node hertz/verificar.mjs"
   },
   "dependencies": {
     "three": "0.160.0"

@@ -193,7 +193,11 @@ function createContactPass() {
     renderer.render(output, camera);
   };
 }
-const drawScene = createContactPass();
+const contacto = createContactPass();
+function drawScene(enMovimiento){
+  if(enMovimiento)renderer.render(scene,mainCamera);
+  else contacto();
+}
 // Grano de fundición y trazas de torneado ancladas a la superficie local.
 function metalFinish(mat, kind) {
   const cast = kind === "al" || kind === "cast";

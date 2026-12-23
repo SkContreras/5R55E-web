@@ -88,21 +88,20 @@ const { chromium } = require("playwright");
     fs.closeSync(fd);
     for (const state of process.argv.slice(3)) {
       if (!/^[A-Za-z0-9]+(?:_[0-9.]+(?:_[a-z]+)?)?$/.test(state)) throw Error("Estado inválido");
-      const matrices = await page.evaluate((state) => {
-        const [gear, phase, port] = state.split("_");
-        for (const name of Object.keys(qa.turn())) qa.turn()[name] = 0;
-        document.querySelector("#selector").value = "D";
-        document.querySelector("#lockup").checked = gear === "TCC";
-        qa.shift(gear === "TCC" ? "4" : gear);
-        if (port) {
-          document.querySelector("#replay").click();
-          for (let i = 0; i < 600 && qa.oil().p[port] < Number(phase); i++) qa.tick(0.01);
-          if (qa.oil().p[port] < Number(phase) || qa.oil().p[port] > Number(phase) + 4)
-            throw Error("Presión intermedia incorrecta");
-        } else {
-          qa.tick(Number(phase || 0));
-          if (!qa.oil().settled) throw Error("Sin estabilizar");
+      const matrices = await page.evaluate(async(state) => {
+        const [tecla,fase,puerto] = state.split("_");
+        if (puerto||tecla==="TCC")throw Error("Esta captura requiere el visor histórico de llenado");
+        const [k,selector]=({M1:["1","M1"],M2:["3","M2"],D4off:["4","OFF"]})[tecla]??[tecla,"D"];
+        qa.iniciarPausado(k,selector);
+        const pasos=Math.round(Number(fase||0)*20000);
+        if(pasos)qa.avanzarPasos(pasos);
+        const inicio=performance.now();
+        while(!qa.actual()||qa.actual().m.t+1e-12<pasos/20000){
+          if(qa.fallo())throw Error(qa.fallo());
+          if(performance.now()-inicio>240000)throw Error("Sin captura "+state);
+          await new Promise(ok=>setTimeout(ok,30));
         }
+        qa.actualizar();
         return qa.master
           .slice()
           .sort((a, b) => a.number - b.number)

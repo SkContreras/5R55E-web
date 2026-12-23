@@ -6,7 +6,7 @@ const vuelta = 2 * Math.PI;
 export const dt = 1 / 20000;
 const clip = (x, a, b) => Math.min(Math.max(x, a), b);
 
-export function perfil(par, u, v) {
+export function perfil(par, u, v, solo) {
   // Continuación de las dos fronteras medidas por barrido. El sentido y
   // el avance de la frontera salen de los contactos del principio y final.
   const m = par.muestras, n = m.length - 1;
@@ -16,6 +16,7 @@ export function perfil(par, u, v) {
   const avance = ciclos * Math.sign(m[n][0] - m[0][0]) * vuelta / par.zp;
   const limites = [];
   for (let l = 0; l < 2; l++) {
+    if(solo!==undefined&&solo!==l)continue;
     const delta = b[l] - a[l];
     const angulo = avance + a[l] + t * delta;
     const radio = Math.abs(delta);

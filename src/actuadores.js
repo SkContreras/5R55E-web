@@ -143,3 +143,20 @@ export function muestrear(plan, fraccion) {
   const simultaneo = plan.entra.some(activo) && plan.sale.some(activo);
   return { t, presiones, piezas, aplicados, simultaneo };
 }
+
+// Pistón dimensional del banco. La fuerza sólo aparece después de tomar
+// el juego físico y antes de agotar la carrera útil. La precarga y la
+// rigidez se expresan como presiones referidas a la cara del pistón.
+export function empuje(pieza, presiones, geometria, fraccion=1) {
+  const {pilotos, resorte}=pieza;
+  const {juego,referencia,tope,area,anterior}=geometria;
+  const psi=Object.entries(pilotos).reduce((s,[k,a])=>s+a*presiones[k],0);
+  const neta=psi-resorte.precarga*fraccion;
+  const k=resorte.rigidez*fraccion;
+  const fin=Math.min(juego,tope??Infinity);
+  const carrera=k ? Math.max(0,Math.min(fin,neta*referencia/k))
+                  : neta>0 ? fin : Math.min(fin,neta<0 ? 0 : anterior);
+  const holgura=juego-carrera;
+  const fuerza=holgura>0?0:Math.max(0,neta-k*carrera/referencia)*0.006894757293168*area;
+  return {psi,carrera,holgura,fuerza};
+}

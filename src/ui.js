@@ -3,16 +3,14 @@ import {
   PI,
   boltPlanURL,
   elementNames,
-  gearInfo,
   gearKeys,
-  pressureSpec,
   sections,
   sourceBase,
   sources,
   trains,
   twoDigits,
 } from "./datos.js";
-import { actuator, indexParking, integrateAngles } from "./cinematica.js";
+import { actuator } from "./cinematica.js";
 import { allParts, toothProfile } from "./geometria.js";
 import {
   applyPose,
@@ -43,7 +41,8 @@ import {
   stage,
   vec3,
 } from "./escena.js";
-import { command, emptyPressure, isActive, oilState, ports } from "./hidraulica.js";
+import {senal} from "../fisica/senales.js";
+import {coordenada,leerGiro,fraccion,estado,funcion} from "../fisica/piezas.js";
 import { exportGLB } from "./glb.js";
 import { initBoltPlan } from "./tornillos.js";
 
@@ -304,76 +303,221 @@ byId("sources").innerHTML = sources
   )
   .join(" ");
 
-let oil,
-  filling = false,
-  paintTime = 0;
-function refreshOil(dt = 0) {
-  const cmd = command(selectedGear, byId("selector").value, byId("lockup").checked);
-  oil = oilState(cmd, +byId("rpm").value, +byId("load").value / 100, +byId("slip").value / 100, oil, dt);
-  filling = !oil.settled;
-  return oil;
+let controlador,actual=null,config=null,registro=[],revision=-1,viendo=false,origenVideo=0,
+    ultimoDibujo=0,pendiente=false,fallo="",marca="",firma="",enviado=false;
+const ports=["fwd","direct","coast","od","int","low"];
+const fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d).replace(".",","):"—";
+const ver=(id,t)=>{const n=byId(id);if(n.textContent!==String(t))n.textContent=t;};
+function solicitud(){
+  return {...senal(selectedGear,byId("selector").value),epc:+byId("load").value/100,
+    carga:+byId("torque").value/100,modo:byId("wheelModel").value};
 }
-function showOil() {
-  const { cmd, engine, pump, aux, line, epc, bypass, used, drain, p } = oil;
-  const fmt = (x) => x.toFixed(1).replace(".", ",");
-  const ref = oil.source.spec.idle;
-  const moving = /^[1-5]$/.test(cmd.gear);
-  const blocked = cmd.selector === "OFF" || cmd.manual;
-  byId("linePressure").textContent = fmt(line);
-  byId("epcPressure").textContent = fmt(epc);
-  byId("pumpFlow").textContent = fmt(pump);
-  byId("oilMode").textContent = !pump
-    ? "Bomba parada"
-    : oil.waiting
-      ? "Descarga"
-      : filling
-        ? "Llenado"
-        : "Regulado";
-  byId("oilMode").classList.toggle("warn", !pump || filling);
-  byId("manualRange").textContent =
-    cmd.range === "M1" ? "1 manual" : cmd.range === "M2" ? "2 manual" : cmd.range;
-  byId("oilReference").textContent =
-    cmd.range === "P"
-      ? "Ford no especifica P en esta tabla. Se usa N como aproximación."
-      : "Ford a 1000 rpm · " +
-        cmd.range.replace("M", "") +
-        " · línea " +
-        ref[2] +
-        "–" +
-        ref[3] +
-        " psi · EPC " +
-        ref[0] +
-        "–" +
-        ref[1] +
-        " psi";
-  byId("oilBranches").textContent =
-    fmt(aux) +
-    " L/min a convertidor, enfriador y lubricación · " +
-    fmt(used) +
-    " a cámaras · " +
-    fmt(bypass) +
-    " al retorno del regulador · " +
-    fmt(drain) +
-    " a descarga.";
-  byId("loadRead").textContent = byId("load").value + " %";
-  byId("slipRead").textContent = Math.round((1 - (engine ? oil.turbine / engine : 1)) * 100) + " %";
-  byId("slip").disabled = oil.tren.convertidor.bloqueo === 1;
-  byId("lockup").disabled = !(moving && !cmd.manual && +cmd.gear >= 3);
-  byId("load").disabled = !moving && cmd.gear !== "R";
-  byId("tccNote").textContent = oil.tren.convertidor.estado + " · " + Math.round(oil.tren.convertidor.bloqueo * 100) + " %";
-  for (const key of ports) {
-    const row = byId("ch-" + key);
-    row.children[1].value = p[key];
-    row.children[2].textContent = fmt(p[key]);
-    row.classList.toggle("fed", cmd.routes[key] && line > 0 && !oil.waiting);
-    row.title = cmd.routes[key] ? "Presión de aplicación estimada, en psi" : "Descarga al cárter";
+function enviar(tipo,resto={}){
+  controlador?.postMessage({tipo,ritmo:+byId("slow").value,activo:running,ciclo:cycling,...resto});
+}
+function terminar(){
+  controlador?.terminate();controlador=null;actual=null;config=null;registro=[];
+  revision=-1;viendo=false;pendiente=false;fallo="";firma="";enviado=false;
+  byId("cierres").replaceChildren();
+}
+function errorBanco(s){
+  fallo=s;running=false;cycling=false;pendiente=false;
+  renderSimulation();
+}
+function iniciarBanco(aviso=""){
+  terminar();marca=aviso;
+  const url=URL.createObjectURL(new Blob([__FISICA__],{type:"text/javascript"}));
+  const w=controlador=new Worker(url);
+  URL.revokeObjectURL(url);
+  w.onerror=e=>{if(w===controlador)errorBanco(e.message||"El navegador bloqueó el banco");};
+  w.onmessage=({data:r})=>{
+    if(w!==controlador||!simulating)return;
+    if(r.error){errorBanco(r.error);return;}
+    if(r.config){
+      config=r.config;
+      const {bits,palanca}=config.solicitud;
+      config.tecla=["M1","M2"].includes(palanca)?(palanca==="M1"?"1":"3"):
+        palanca==="D"?(bits==="0001"?"4":gearKeys.find(k=>/^\d$/.test(k)&&senal(k).bits===bits)):palanca;
+      enviado=false;
+    }
+    const m=r.muestra;
+    const f={c:config,m,tasa:r.tasa};
+    const ultimo=registro.at(-1);
+    if(ultimo?.m.t===m.t&&ultimo.c===config)registro[registro.length-1]=f;
+    else if(registro.length>1&&m.t-registro.at(-2).m.t<.001&&!r.config&&!r.pasoHecho&&!r.pausa&&!m.fin
+      &&ultimo.c===registro.at(-2).c&&ultimo.m.validada?.t!==ultimo.m.t)registro[registro.length-1]=f;
+    else registro.push(f);
+    if(registro.length>5000&&revision<0){
+      registro.splice(0,500);
+      for(const boton of [...byId("cierres").children])if(boton.t<registro[0].m.t)boton.remove();
+    }
+    if(m.validada&&m.validada.nombre!==ultimo?.m.validada?.nombre){
+      const b=document.createElement("button"),v=m.validada;
+      b.t=m.t;b.title="Revisar a "+fmt(m.t,5)+" s";
+      b.textContent=v.nombre+" · "+fmt(v.relacion,4);
+      b.onclick=()=>{
+        const i=registro.findIndex(x=>x.m.t===b.t&&x.c===f.c);
+        if(i>=0){byId("history").value=i;byId("history").oninput();}
+      };
+      const hitos=byId("cierres");
+      if(hitos.children.length===6)hitos.firstElementChild.remove();
+      hitos.append(b);
+    }
+    if(m.fin){running=false;cycling=false;fallo=m.fin;}
+    if(revision<0)actual=f;
+    pendiente=true;
+    if(r.config||r.pausa||r.pasoHecho||m.fin)ultimoDibujo=0;
+    if(r.umbral&&cycling&&running&&!enviado&&config.solicitud.bits===solicitud().bits){
+      if(m.validada.nombre!=="D"+selectedGear){
+        marca="El estado detectado difiere de la orden";cycling=false;pausar();return;
+      }
+      if(+selectedGear<(byId("selector").value==="OFF"?4:5))shift(String(+selectedGear+1),true);
+      else{cycling=false;pausar();}
+    }
+  };
+  enviar("iniciar",{solicitud:solicitud()});
+  dirty=true;
+}
+function pausar(){
+  running=false;viendo=false;enviar("pausa");renderSimulation();
+}
+function volver(){
+  revision=-1;viendo=false;
+  actual=registro.at(-1)??null;
+  pendiente=true;ultimoDibujo=0;
+}
+function configurar(){
+  volver();enviado=true;
+  enviar("cambiar",{solicitud:solicitud()});
+  renderSimulation();
+}
+function shift(tecla,ciclo=false){
+  if(!simulating)return;
+  const previo=selectedGear;
+  const selector=byId("selector").value;
+  if(!ciclo)cycling=false;
+  if(/^\d$/.test(tecla)){
+    if(selector==="M1")tecla="1";
+    if(selector==="M2")tecla="3";
+    if(selector==="OFF"&&tecla==="5")tecla="4";
   }
-  for (const btn of byId("gears").children)
-    btn.disabled =
-      (btn.dataset.gear === "5" && blocked) ||
-      (cmd.manual && /^\d$/.test(btn.dataset.gear) && btn.dataset.gear !== cmd.gear);
-  byId("cycle").disabled = cmd.manual;
-  byId("cycle").textContent = cycling ? "■ Ciclo" : cmd.selector === "OFF" ? "▶ 1–4" : "▶ 1–5";
+  selectedGear=tecla;
+  const reinicio=previo!==tecla&&([tecla,previo].some(x=>x==="P"||x==="R"));
+  if((previo==="R")!==(tecla==="R"))byId("load").value=demanda[tecla==="R"?"R":"D"];
+  marca="";
+  if(reinicio||fallo||!controlador)iniciarBanco("Nuevo ensayo desde reposo");
+  else configurar();
+  renderSimulation();dirty=true;
+}
+function isActive(p){
+  if(!actual)return false;
+  return ["accionada","energizado","regulando","enclavada","patina","sostiene","aplicado"].includes(estado(p,actual.c,actual.m));
+}
+function ficha(c,m){
+  const p=selected??inventory[+byId("livePart").value-1];
+  if(!p)return;
+  const k=coordenada(p,c),id=p.role,d=c.elementos[id],u=estado(p,c,m);
+  ver("partFunction",funcion(p));
+  const partes=[];
+  if(k==="stator")partes.push("Estator sin rotor independiente");
+  else if(k)partes.push(fmt(leerGiro(k,m,true))+" rpm");
+  if(p.orbit)partes.push("órbita "+fmt(leerGiro(p.orbit,m,true))+" rpm");
+  if(p.carrete)partes.push("carrera del carrete "+fmt(100*fraccion(p,c))+" %");
+  if(u)partes.push(u);
+  if(d){
+    if(d.psi!=null)partes.push(fmt(d.psi)+" psi netos",fmt(d.F,0)+" N de aplicación",fmt(d.carrera,3)+" mm de carrera");
+    if(!m.cambio)partes.push("par del conjunto "+fmt(m.par[id]??0)+" N·m",fmt(m.Q[id],2)+" J");
+    if(m.ruedas[id])partes.push("Δ "+fmt(m.ruedas[id].dw*30/Math.PI)+" rpm");
+    if(m.ruedas[id])partes.push(d.limite==null?"Acuñamiento ideal":"Límite estimado "+fmt(d.limite)+" N·m");
+    else if(m.dw[id]!=null)partes.push("Δ máx. "+fmt(m.dw[id]*30/Math.PI)+" rpm");
+    if(id==="ofree"&&!m.cambio)partes.push("Hertz estimado "+fmt(m.presion273,0)+" MPa",fmt(m.local273,2)+" µm locales");
+  }
+  if(/^SS[1-4]$/.test(id))partes.push(fmt(c.p["SS"+"ABCD"[+id[2]-1]])+" psi");
+  if(p.role==="EPC")partes.push(fmt(c.p.EPC)+" psi");
+  if(k==="engine"&&!m.cambio)partes.push(fmt(m.Tm)+" N·m de motor");
+  if(!partes.length)partes.push("Sin movimiento independiente en el banco");
+  byId("partState").textContent=partes.join(" · ");
+}
+function renderSimulation(){
+  if(!simulating)return;
+  const selector=byId("selector").value,manual=selector.startsWith("M");
+  const verGrabacion=revision>=0;
+  const m=actual?.m,c=actual?.c;
+  const s=c?.solicitud??solicitud();
+  const rango=s.palanca;
+  const lectura=verGrabacion?"Revisión":fallo||(!actual?"Preparando…":enviado?"Conmutando":running?"En vivo":"Pausa");
+  if(!m)ver("liveState",lectura);
+  byId("liveState").toggleAttribute("data-warn",!!fallo);
+  ver("pause",running||viendo?"Ⅱ Pausa":"▶ Seguir");
+  ver("cycle",cycling?"■ Ciclo":selector==="OFF"?"▶ 1–4":"▶ 1–5");
+  byId("cycle").disabled=manual;
+  byId("stepPhysics").disabled=!!fallo;
+  byId("review").disabled=registro.length<2;
+  byId("history").max=Math.max(0,registro.length-1);
+  byId("history").value=verGrabacion?revision:registro.length-1;
+  byId("live").classList.toggle("on",!verGrabacion);
+  for(const o of byId("gears").children){
+    const tecla=o.dataset.gear;
+    o.classList.toggle("on",verGrabacion?c.tecla===tecla:selectedGear===tecla);
+    o.disabled=tecla==="5"&&selector==="OFF"||manual&&/^[1-5]$/.test(tecla)&&tecla!==(selector==="M1"?"1":"3");
+  }
+  ver("modeTitle", "Palanca "+rango+" · "+s.bits);
+  ver("detected",m?.validada?.nombre??"—");
+  ver("torqueRead",Math.round(100*s.carga)+" %");ver("loadRead",Math.round(100*s.epc)+" %");
+  const libre=rango==="N"||rango==="P";
+  ver("driveNote",fallo?fallo+" · Reinicia para continuar.":!m?"Iniciando la dinámica desde reposo…":
+    (marca?marca+" · ":"")+(libre?(rango==="P"?"Estacionamiento":"Neutral"):
+    m.cambio?"Mando nuevo · avanza para medir":m.patinan.length?"Patina · "+m.patinan.map(id=>elementNames[id]).join(", "):
+    m.validada?"Relación válida a "+fmt(m.validada.t,4)+" s":"En transición · midiendo 100 ms"));
+  if(!m){
+    for(const id of ["partFunction","ratio","out","speedOut","turboOut","axleOut","simTime","partState","calc","driveHow","linePressure","epcPressure","turbineTorque"])ver(id,"—");
+    return;
+  }
+  ver("simTime",fmt(m.t,4)+" s");
+  ver("liveState",lectura+(running&&!verGrabacion&&!fallo&&actual.tasa?" ×"+fmt(actual.tasa,3):""));
+  const rpm=k=>leerGiro(k,m,true);
+  ver("speedOut",fmt(m.rpm,0)+" rpm");ver("turboOut",fmt(rpm("in"),0));ver("axleOut",fmt(rpm("out"),0));
+  ver("out",fmt(rpm("out")));ver("outUnit",rpm("out")<0?"Giro inverso":rpm("out")>0?"Avance":"Reposo");
+  ver("ratio",libre||!Number.isFinite(m.relacion)?"—":Math.abs(m.relacion)>999?m.relacion.toExponential(1):fmt(m.relacion,4));
+  ver("ratioState",libre?"Sin tracción":m.validada?"Validada · 100 ms":"Instantánea");
+  ver("oilMode",rango+" · "+(s.modo==="hertz"?"Estimada":s.modo==="ideal"?"Ideal":"Mixta"));
+  ver("linePressure",fmt(c.p.LINEA));ver("epcPressure",fmt(c.p.EPC));ver("turbineTorque",m.cambio?"—":fmt(m.Tt));
+  ver("calc",(m.cambio?"Par pendiente":"Motor "+fmt(m.Tm)+" N·m")+" · Deslizamiento del convertidor "+fmt((1-rpm("in")/m.rpm)*100)+" %");
+  ver("driveHow","Residuo máximo "+m.error.toExponential(2)+" J · "+m.impactos+" impactos · Paso 0,05 ms");
+  for(const key of ports){
+    const fila=byId("ch-"+key),psi=c.elementos[key].psi;
+    fila.children[1].value=Math.max(0,psi);fila.children[2].textContent=fmt(psi);
+    fila.classList.toggle("fed",psi>0);
+  }
+  for(const btn of byId("solState").children){
+    const j=+btn.dataset.ss[2]-1;
+    btn.textContent="SS"+"ABCD"[j]+" "+s.bits[j];btn.classList.toggle("lit",s.bits[j]==="1");
+  }
+  for(const btn of byId("active").children){
+    const role=btn.dataset.role;
+    btn.classList.toggle("lit",isActive({role}));btn.classList.toggle("slipping",m.patinan.includes(role));
+    btn.title=estado({role},c,m)??"";
+  }
+  if(trainsOnly)byId("kinematics").innerHTML=["o","f","b"].map((k,j)=>
+    "<div><b>"+["OD","Avance","Baja / R"][j]+"</b><span>Solar "+fmt(rpm(k+"s"),0)+"</span><span>Corona "+fmt(rpm(k+"r"),0)+"</span><span>Porta "+fmt(rpm(k+"c"),0)+"</span></div>").join("");
+  if(selected?.number)byId("livePart").value=Number(selected.number);
+  byId("focusPart").textContent=isolated?"Volver":"Aislar";
+  ficha(c,m);
+}
+function dibujarBanco(ahora){
+  if(viendo){
+    const objetivo=(ahora-origenVideo)/1000;
+    while(revision<registro.length-1&&registro[revision+1].m.t<=objetivo)revision++;
+    actual=registro[revision];pendiente=true;
+    if(revision>=registro.length-1){viendo=false;ultimoDibujo=0;}
+  }
+  if(!actual||(!dirty&&!pendiente))return;
+  const {c,m}=actual;
+  const clave=[c.serie,m.patinan.join(),m.ruedas.ofree?.estado,m.ruedas.bfree?.estado].join("/");
+  if(clave!==firma){firma=clave;updateMaterials();}
+  applyPose(c,m,trainsOnly);
+  if(ahora-ultimoDibujo>65||!running&&!viendo){renderSimulation();ultimoDibujo=ahora;}
+  pendiente=false;dirty=true;
 }
 
 let savedView = null,
@@ -392,11 +536,9 @@ let savedView = null,
   selectedGear = "1",
   running = true,
   cycling = false,
-  shiftTime = 0,
   labelsEnabled = false,
   dirty = true,
   cameraGoal = null,
-  angles = {},
   lastTime = 0;
 let stepTime = 0,
   movingPart = null,
@@ -410,7 +552,7 @@ function listedParts() {
     ? allParts.filter((i) => i.s === 8 && (i.tool || i.travel === "rear"))
     : sectionParts(sectionId);
 }
-refreshOil();
+
 
 const cameraViews = {
   iso: [-0.455, 0.345, 1],
@@ -519,12 +661,12 @@ function resize() {
 function updateMaterials() {
   for (let i of allParts)
     for (let e of Object.values(i.mats)) {
-      let t = simulating && isActive(i, oil),
+      let t = simulating && isActive(i),
         n = i === selected && !isolated,
         s = !!(trainsOnly && i.train?.carrier && !n);
       (e.transparent !== s &&
         ((e.transparent = s), (e.opacity = s ? 0.145 : 1), (e.depthWrite = !s), (e.needsUpdate = true)),
-        e.emissive.setHex(n ? 16749086 : t ? 52391 : 0),
+        e.emissive.setHex(n ? 16749086 : t ? (actual.m.patinan.includes(i.role)?0xff4238:52391) : 0),
         (e.emissiveIntensity = n ? 0.75 : t ? 0.53 : 0));
       const sectionCut = e.userData.cut && ![7, 8].includes(sectionId);
       const r =
@@ -566,7 +708,7 @@ function layout(i = false, e = false) {
         !isolated &&
         (a = false),
       (r.wanted = a),
-      trainsOnly && simulating && (a = !!r.train),
+      trainsOnly && simulating && (a = !!r.train && (!isolated || r === selected)),
       (r.g.rotation.y = trainsOnly && r.train ? -PI / 2 : 0),
       !a)
     ) {
@@ -867,97 +1009,6 @@ function renderLabels() {
         byId("tags").appendChild(e));
     }
 }
-function renderSimulation() {
-  let [i, , , n, s] = gearInfo[selectedGear];
-  const t = oil.applied;
-  if (oil.cmd.manual) {
-    i = oil.cmd.range === "M1" ? "Primera manual" : "Selector 2 · manual";
-    n =
-      oil.cmd.range === "M1"
-        ? "La banda de baja y el embrague de retención permiten freno motor en primera."
-        : "La banda intermedia inmoviliza el solar común. Se obtiene la relación de tercera automática con freno motor.";
-    s = "El selector manual alimenta avance y retención. La sobremarcha queda inhibida.";
-  } else if (oil.cmd.selector === "OFF" && selectedGear === "4") {
-    n = "Con la sobremarcha cancelada, SS4 aplica el embrague de retención para dar freno motor en cuarta.";
-  }
-  const { rpm, convertidor, estado, relacion, resbala, conflicto } = oil.tren;
-  if (conflicto) n = "Los contactos impiden el giro de la turbina.";
-  else if (
-    !oil.settled ||
-    resbala ||
-    !oil.pump ||
-    (!relacion && oil.cmd.range !== "N" && !oil.cmd.estacionamiento)
-  ) {
-    n = estado + " · " + (t.map((k) => elementNames[k]).join(", ") || "Sin elementos aplicados");
-    s = "Las velocidades corresponden a los contactos actuales.";
-  }
-  if (convertidor.bloqueo === 1) s = "El pistón TCC une la cubierta a la turbina.";
-  showOil();
-  byId("modeTitle").textContent = "Orden · " + i;
-  byId("driveNote").textContent = n;
-  byId("driveHow").textContent = s;
-  byId("ratio").textContent = relacion && !resbala ? relacion.toFixed(3).replace(".",",") + " ∶ 1" : "—";
-  byId("out").textContent = Math.round(rpm.out);
-  byId("outUnit").textContent = "rpm · " + estado.toLowerCase();
-  byId("speedOut").textContent = oil.engine + " rpm";
-  byId("calc").textContent =
-    "Turbina " +
-    Math.round(rpm.in) +
-    " rpm · Estator " +
-    Math.round(rpm.stator) +
-    " rpm · Diferencia " +
-    Math.round(convertidor.diferencia) +
-    " rpm";
-  byId("kinematics").innerHTML = ["o", "f", "b"]
-    .map(
-      (o, l) =>
-        "<div><b>" +
-        ["OD", "Avance", "Baja / R"][l] +
-        "</b><span>Solar " +
-        Math.round(rpm[o + "s"]) +
-        "</span><span>Corona " +
-        Math.round(rpm[o + "r"]) +
-        "</span><span>Porta " +
-        Math.round(rpm[o + "c"]) +
-        "</span></div>",
-    )
-    .join("");
-  let a = oil.cmd.bits;
-  ((byId("solState").innerHTML = a
-    .split("")
-    .map(
-      (o, l) =>
-        '<button class="' +
-        (o === "1" ? "lit" : "") +
-        '" data-ss="SS' +
-        (l + 1) +
-        '">SS' +
-        (l + 1) +
-        " " +
-        (o === "1" ? "ON" : "OFF") +
-        "</button>",
-    )
-    .join("")),
-    (byId("pause").textContent = running ? "\u2161 Pausa" : "\u25B6 Girar"),
-    (byId("cycle").disabled = oil.cmd.manual));
-  for (let o of byId("gears").children) o.classList.toggle("on", selectedGear === o.dataset.gear);
-  for (let o of byId("active").children) o.classList.toggle("lit", t.includes(o.dataset.role));
-}
-function shift(i, e = false, animate = false) {
-  if (i === "M1" || i === "M2" || i === "D4off") {
-    byId("selector").value = i === "D4off" ? "OFF" : i;
-    i = i === "M1" ? "1" : i === "M2" ? "3" : "4";
-  }
-  i = command(i, byId("selector").value).gear;
-  if (i === "P") indexParking(angles, oil.tren.v);
-  (e || (cycling = false),
-    (selectedGear = i),
-    refreshOil(animate && running ? 0.001 : 0),
-    (shiftTime = performance.now()),
-    (selected = null),
-    refreshPanel(),
-    layout());
-}
 function setSimulation(i) {
   if (simulating !== i) {
     if (
@@ -973,12 +1024,16 @@ function setSimulation(i) {
       (byId("angle").value = "iso"),
       simulating)
     ) {
+      document.body.classList.add("fisica");
+      iniciarBanco();
       if (viewMode === "full") {
         viewMode = "cut";
         for (let e of byId("views").children) e.classList.toggle("on", e.dataset.v === viewMode);
       }
     } else {
-      if (((angles = {}), savedView)) {
+      terminar();
+      document.body.classList.remove("fisica");
+      if (savedView) {
         ((sectionId = savedView.section),
           (spread = savedView.spread),
           (viewMode = savedView.view),
@@ -1110,6 +1165,7 @@ byId("active").onclick = (i) => {
     ((trainsOnly || (sectionId && sectionId !== t.s)) && chooseSection(0),
     selectPart(t === selected ? null : t));
 };
+byId("solState").innerHTML=[1,2,3,4].map(j=>'<button data-ss="SS'+j+'"></button>').join("");
 byId("solState").onclick = (i) => {
   let e = i.target.dataset.ss;
   if (!e) return;
@@ -1150,31 +1206,55 @@ byId("locateOil").onclick = () => {
   chooseSection(2);
   selectPart(pumpBody);
 };
-byId("selector").onchange = () => shift("12345".includes(selectedGear) ? selectedGear : "1", false, true);
-function updateOil() {
-  refreshOil(running ? 0.001 : 0);
-  tick(0);
-  updateMaterials();
-  renderSimulation();
-  dirty = true;
-}
-for (const id of ["rpm", "load", "slip", "lockup"]) byId(id).oninput = updateOil;
-byId("replay").onclick = () => {
-  if (!oil.engine) byId("rpm").value = 1000;
-  cycling = false;
-  running = true;
-  oil.p = emptyPressure();
-  refreshOil(0.001);
-  tick(0);
-  updateMaterials();
-  renderSimulation();
-  dirty = true;
+byId("selector").onchange=()=>shift("12345".includes(selectedGear)?selectedGear:"1");
+const demanda={D:32,R:52};
+for(const id of ["torque","load"])byId(id).oninput=()=>{
+  if(id==="load")demanda[selectedGear==="R"?"R":"D"]=+byId(id).value;
+  if(!fallo)configurar();
 };
-byId("pause").onclick = () => {
-  ((running = !running), (shiftTime = performance.now()), renderSimulation());
+byId("wheelModel").onchange=()=>{cycling=false;iniciarBanco("Nuevo modelo de rueda");renderSimulation();};
+byId("slow").onchange=()=>enviar("ritmo");
+byId("replay").onclick=()=>{cycling=false;running=true;iniciarBanco();renderSimulation();};
+byId("pause").onclick=()=>{
+  if(viendo||running)pausar();
+  else if(revision>=0&&revision<registro.length-1){
+    viendo=true;origenVideo=performance.now()-registro[revision].m.t*1000;
+  }else if(fallo)byId("replay").click();
+  else{volver();running=true;enviar("ritmo");}
+  renderSimulation();
 };
-byId("cycle").onclick = () => {
-  ((cycling = !cycling), cycling && ((running = true), shift("1", true, true)), renderSimulation());
+byId("stepPhysics").onclick=()=>{
+  cycling=false;running=false;volver();enviar("paso",{n:200});renderSimulation();
+};
+byId("cycle").onclick=()=>{
+  if(cycling){cycling=false;enviar("ritmo");renderSimulation();return;}
+  cycling=true;running=true;selectedGear="1";byId("load").value=demanda.D;
+  iniciarBanco("Ciclo desde reposo");renderSimulation();
+};
+byId("history").oninput=()=>{
+  if(!registro.length)return;
+  if(running){running=false;enviar("pausa");}
+  viendo=false;revision=+byId("history").value;
+  actual=registro[revision];pendiente=true;renderSimulation();
+};
+byId("live").onclick=()=>{
+  volver();running=!fallo;enviar("ritmo");renderSimulation();
+};
+byId("review").onclick=()=>{
+  if(registro.length<2)return;
+  running=false;enviar("pausa");revision=0;viendo=true;actual=registro[0];
+  origenVideo=performance.now()-actual.m.t*1000;renderSimulation();
+};
+for(const p of inventory)byId("livePart").add(new Option(p.number+" · "+p.n,+p.number));
+byId("livePart").value="267";
+byId("livePart").onchange=()=>{
+  const p=inventory[+byId("livePart").value-1];
+  if((sectionId&&sectionId!==p.s)||trainsOnly&&!p.train)chooseSection(p.s);
+  selectPart(p);layout(false,true);frameView(true,true);
+};
+byId("focusPart").onclick=()=>{
+  if(!isolated)byId("livePart").onchange();
+  byId("solo").click();
 };
 byId("help").onclick = () => {
   (byId("guide").showModal(), autoStep && (stopSteps(), layout(), refreshPanel()));
@@ -1228,33 +1308,26 @@ window.addEventListener("keydown", (i) => {
       (stepAssembly(i.key === "ArrowRight" ? 1 : -1, true), i.preventDefault()));
 });
 
-// Volver a resolver el tren en cada paso de presión, incluso durante la descarga.
-function tick(seconds) {
-  if (filling && seconds > 0) {
-    const previous = oil.applied.join();
-    refreshOil(seconds * 0.22);
-    paintTime += seconds;
-    if (previous !== oil.applied.join()) updateMaterials();
-    if (paintTime >= 0.075 || !filling) {
-      renderSimulation();
-      paintTime = 0;
-    }
+// Evitar que la cola de fotogramas bloquee la interacción en GPU lentas.
+let pendienteGPU=null;
+function dibujarEscena(){
+  const gl=renderer.getContext();
+  if(pendienteGPU){
+    if(gl.clientWaitSync(pendienteGPU,0,0)===gl.TIMEOUT_EXPIRED)return;
+    gl.deleteSync(pendienteGPU);pendienteGPU=null;
   }
-  integrateAngles(angles, oil.tren.rpm, seconds, +byId("slow").value);
-  applyPose(angles, oil, trainsOnly);
+  renderer.info.reset();drawScene(simulating);dirty=false;
+  if(simulating&&gl.fenceSync){
+    pendienteGPU=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+    gl.flush();
+  }
 }
-
 function animateFrame(i) {
   requestAnimationFrame(animateFrame);
   let e = Math.min(0.18, (i - lastTime) / 1e3 || 0.016);
   if (((lastTime = i), byId("photoDialog").open || byId("boltDialog").open || byId("guide").open)) return;
   (autoStep && i > nextStepAt && (stepAssembly(autoStep), (nextStepAt = i + 950)),
-    simulating &&
-      cycling &&
-      running &&
-      i - shiftTime >= 4e3 &&
-      shift(String((+selectedGear % (byId("selector").value === "OFF" ? 4 : 5)) + 1), true, true),
-    simulating && (running || dirty) && (tick(running ? e : 0), (dirty = true)));
+    simulating && dibujarBanco(i));
   let t = 1 - Math.exp(-e * 11);
   if (!simulating) {
     movingPart &&
@@ -1289,7 +1362,7 @@ function animateFrame(i) {
           (n.style.top = (1 - r.y) * stage.clientHeight * 0.5 - 18 + "px"),
           (n.style.left = (r.x + 1) * stage.clientWidth * 0.5 + "px"));
       }
-    (renderer.info.reset(), drawScene(), (dirty = false));
+    dibujarEscena();
   }
 }
 
@@ -1297,7 +1370,7 @@ byId("export").onclick = async () => {
   let i = byId("export");
   ((i.disabled = true), (i.textContent = "Preparando…"));
   try {
-    let e = await exportGLB(),
+    let e = await exportGLB(simulating?registro.slice(-1000).filter((f,i,a)=>f.m.t!==a[i+1]?.m.t):[]),
       t = URL.createObjectURL(new Blob([e], { type: "model/gltf-binary" })),
       n = document.createElement("a");
     ((n.href = t),
@@ -1326,6 +1399,9 @@ layout(false, true);
 resize();
 new ResizeObserver(resize).observe(stage);
 requestAnimationFrame(animateFrame);
+function abrirEnlace(){if(location.hash==="#simulacion")setSimulation(true);}
+window.addEventListener("hashchange",abrirEnlace);
+abrirEnlace();
 location.hash === "#qa" &&
   (window.qa = {
     parts: allParts,
@@ -1335,17 +1411,21 @@ location.hash === "#qa" &&
     model: modelRoot,
     renderer,
     all: assembly,
-    speeds: () => oil.tren.v,
-    oilState,
-    command,
-    pressureSpec,
-    oil: () => oil,
+    actual:()=>actual,
+    frames:()=>registro.length,
+    actualizar:()=>dibujarBanco(performance.now()),
+    iniciarPausado:(tecla,selector="D")=>{
+      byId("selector").value=selector;
+      selectedGear=tecla;running=false;cycling=false;
+      byId("load").value=demanda[tecla==="R"?"R":"D"];
+      iniciarBanco();
+    },
+    avanzarPasos:n=>enviar("paso",{n}),
+    fallo:()=>fallo,
     trains,
     actuator,
     toothProfile,
-    tick,
     exportGLB,
-    turn: () => angles,
     step: stepAssembly,
     shift,
     layout,

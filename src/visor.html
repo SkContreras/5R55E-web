@@ -15,12 +15,12 @@
         </svg>
         <div>
           <h1>5R55E</h1>
-          <small>Ford Ranger 4.0 L · 4×2 · Fase 6</small>
+          <small>Ford Ranger 4.0 L · 4×2 · Etapa 9</small>
         </div>
       </div>
       <nav><button id="dis" class="on">Despiece</button><button id="sim">Simulación</button></nav>
       <div class="row">
-        <a id="tresTrenes" href="trenes.html#giro">Banco · Marchas</a>
+        <a id="tresTrenes" href="trenes.html#giro">Banco anterior</a>
         <a id="bancoOD" href="od.html">Banco OD</a>
         <button id="plot" title="Longitudes del control principal">Tornillos</button
         ><button id="export" class="plain" title="Exportar modelo y animaciones GLB">↓ GLB</button
@@ -99,18 +99,23 @@
           <div class="stepInfo"><span id="event"></span><span id="stepCount" class="mono"></span></div>
         </div>
         <div class="bottom" id="driveBottom" hidden>
-          <div class="gears" id="gears"></div>
+          <div class="liveStrip">
+            <span id="liveState" role="status">Preparando banco</span><b id="simTime">0,000 s</b>
+            <span>Motor <b id="speedOut">—</b></span><span>Turbina <b id="turboOut">—</b></span>
+            <span>Salida <b id="axleOut">—</b></span>
+          </div>
+          <div class="gears" id="gears" aria-label="Palanca y combinaciones de solenoides"></div>
           <div class="spread">
-            <label for="rpm">Motor</label
-            ><input id="rpm" type="range" min="0" max="4500" step="50" value="1000" /><output
-              id="speedOut"
-            ></output
-            ><button id="pause">Ⅱ Pausa</button><button id="cycle">▶ 1–5</button
-            ><select id="slow" aria-label="Velocidad visual">
-              <option value="0.005">× 1/200</option>
-              <option value="0.01" selected>× 1/100</option>
-              <option value="0.025">× 1/40</option>
+            <button id="pause">Ⅱ Pausa</button><button id="stepPhysics" title="Pausar y avanzar 10 ms simulados">+10 ms</button>
+            <button id="cycle">▶ 1–5</button><button id="replay" title="Nuevo ensayo desde reposo">↺ Reiniciar</button>
+            <select id="slow" aria-label="Ritmo de simulación">
+              <option value="1" selected>×1 máx.</option><option value=".25">×1/4</option>
+              <option value=".05">×1/20</option><option value=".01">×1/100</option>
             </select>
+          </div>
+          <div id="reviewBar"><button id="review">▶ Revisar ×1</button>
+            <input id="history" type="range" aria-label="Recorrer las muestras calculadas" min="0" max="0" value="0">
+            <button id="live">En vivo</button>
           </div>
         </div>
       </div>
@@ -173,68 +178,57 @@
         </div>
         <div id="simulation" hidden>
           <div class="row between">
-            <div class="eyebrow">Transmisión de potencia</div>
-            <button id="train" style="font-size: 12px; padding: 6px 8px">Solo trenes</button>
+            <div class="eyebrow">Banco físico · 09</div>
+            <button id="train">Solo trenes</button>
           </div>
-          <h2 id="modeTitle"></h2>
+          <div class="liveHeading"><h2 id="modeTitle">Preparando</h2><span id="detected">—</span></div>
           <p id="driveNote"></p>
+          <div id="cierres" aria-label="Revisar relaciones validadas"></div>
           <div class="metrics">
-            <div class="metric"><small>Relación</small><b id="ratio"></b><small>turbina / salida</small></div>
-            <div class="metric">
-              <small>Salida calculada</small><b id="out"></b><small id="outUnit"></small>
-            </div>
+            <div class="metric"><small>Turbina / salida</small><b id="ratio">—</b><small id="ratioState">Instantánea</small></div>
+            <div class="metric"><small>Salida · rpm</small><b id="out">—</b><small id="outUnit">—</small></div>
           </div>
-          <section class="oil" aria-label="Simulación hidráulica">
-            <div class="row between">
-              <span class="eyebrow">Hidráulica · estimación</span>
-              <strong id="oilMode">Regulado</strong>
-            </div>
-            <div class="oilMeters">
-              <div><small>Línea · psi</small><b id="linePressure"></b></div>
-              <div><small>EPC · psi</small><b id="epcPressure"></b></div>
-              <div><small>Bomba · L/min</small><b id="pumpFlow"></b></div>
-            </div>
-            <div class="oilControls">
-              <label for="selector">Selector</label>
-              <select id="selector">
-                <option value="D">D · automática</option>
-                <option value="OFF">D · OD cancelada</option>
-                <option value="M1">1 · manual</option>
-                <option value="M2">2 · manual</option>
-              </select>
-              <label for="load">Demanda EPC</label>
-              <span><input id="load" type="range" min="0" max="100" step="5" value="0"><output id="loadRead"></output></span>
-              <label for="slip">Desliz. abierto</label>
-              <span><input id="slip" type="range" min="0" max="100" step="1" value="8"><output id="slipRead"></output></span>
-              <label for="lockup">Bloqueo TCC</label>
-              <label class="oilLock"><input type="checkbox" id="lockup"><span id="tccNote"></span></label>
-            </div>
-            <div class="oilPath">Cárter → filtro → bomba → reguladora → válvula manual <b id="manualRange"></b></div>
-            <div id="chambers"></div>
-            <div class="row between oilActions">
-              <button id="replay">Ver llenado</button>
-              <button id="locateOil">Localizar bomba</button>
-            </div>
-            <p id="oilReference"></p>
-            <details>
-              <summary>Caudales y supuestos</summary>
-              <p id="oilBranches"></p>
-              <p>Las barras indican presión estimada en psi. Pulsa una para localizar su actuador. El llenado se muestra a cámara lenta.</p>
-              <p>La demanda interpola dos puntos de la tabla Ford. El segundo corresponde a plena carga con turbina calada. No es un mapa del PCM. El caudal, la carrera, la respuesta de las cámaras y el deslizamiento son hipótesis de estudio.</p>
-              <p>El mando TCC representa una solicitud de bloqueo completo en D3–D5. La luz TCIL indica cancelación de sobremarcha y es independiente del bloqueo.</p>
-              <a id="oilSource" href="https://charm.li/Ford/1999/Ranger%202WD%20V6-245%204.0L%20VIN%20X%20SFI/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Specifications/Automatic%20Transmission%2FTransaxle/Line%20Pressure%20Chart/" target="_blank" rel="noopener">Tabla de presión Ford · Ranger 1999 ↗</a>
-            </details>
+          <div class="oilControls">
+            <label for="selector">Selector</label>
+            <select id="selector"><option value="D">D · cinco cambios</option><option value="OFF">D · OD cancelada</option>
+              <option value="M1">1 · manual</option><option value="M2">2 · manual</option>
+            </select>
+            <label for="torque">Par motor</label>
+            <span><input id="torque" type="range" min="1" max="100" value="50"><output id="torqueRead">50 %</output></span>
+            <label for="load">Demanda EPC</label>
+            <span><input id="load" type="range" min="0" max="100" value="32"><output id="loadRead">32 %</output></span>
+            <label for="wheelModel">Ruedas libres</label>
+            <select id="wheelModel" title="Reinicia desde reposo"><option value="hertz">Capacidad estimada</option>
+              <option value="ideal">Acuñamiento ideal</option><option value="mixto">273 ideal · 385 estimada</option></select>
+          </div>
+          <p id="calc"></p>
+          <section class="partMeter">
+            <div class="row between"><label for="livePart" class="eyebrow">Inspección en vivo</label><button id="focusPart">Aislar</button></div>
+            <select id="livePart" aria-label="Inspeccionar pieza durante la simulación"></select>
+            <div id="partState"></div><div id="partFunction"></div>
           </section>
-          <div class="eyebrow">Elementos aplicados</div>
-          <div id="active"></div>
-          <div class="eyebrow">Mandos de cambio · SS1–SS4</div>
+          <div class="eyebrow">Mandos eléctricos · TCC abierto</div>
           <div id="solState" class="row"></div>
-          <p id="calc" class="small" style="margin-bottom: 8px"></p>
+          <section class="oil" aria-label="Simulación hidráulica">
+            <div class="row between"><span class="eyebrow">Presión y par</span><strong id="oilMode">—</strong></div>
+            <div class="oilMeters">
+              <div><small>Línea · psi</small><b id="linePressure">—</b></div>
+              <div><small>EPC · psi</small><b id="epcPressure">—</b></div>
+              <div><small>Turbina · N·m</small><b id="turbineTorque">—</b></div>
+            </div>
+            <div id="chambers"></div>
+            <div class="row between oilActions"><small>Presión neta · psi</small><button id="locateOil">Localizar bomba</button></div>
+          </section>
+          <div class="eyebrow">Elementos y contacto</div>
+          <div id="active"></div>
+          <div id="legend"><b>●</b> Activo <span style="color:#ff7770">●</span> Patina <span style="color:#ffbb62">●</span> Selección</div>
           <p id="driveHow"></p>
-          <div id="legend"><b>●</b> En servicio <span style="color: #ffbb62">●</span> Selección</div>
-          <p class="small">
-            Las velocidades del tren se calculan desde la turbina. La hidráulica es un modelo didáctico sin calibración de banco. El ciclo automático es una demostración.
-          </p>
+          <details class="limits"><summary>Método y límites del ensayo</summary>
+            <p>La palanca y los solenoides accionan el circuito. El cociente se valida con carga durante 100 ms sin patinar y con una variación inferior a 0,1 %. Se indica la marcha detectada por el estado de los tres trenes.</p>
+            <p>Las órdenes de avance conservan las inercias. P, la inversión de sentido y el cambio de modelo de rueda inician un ensayo desde reposo. Reiniciar conserva los mandos configurados.</p>
+            <p>La regulación es cuasiestática. La demanda de presión EPC es normalizada. El convertidor genérico con TCC abierto no reproduce el calado Ford. Las capacidades y los desplazamientos gráficos son estimados.</p>
+            <p>El reloj avanza a la velocidad que admite el equipo. Revisar ×1 reproduce las muestras ya calculadas. No se interpolan velocidades. Los colores indican contacto, no diagnóstico de avería.</p>
+          </details>
         </div>
       </aside>
     </main>
@@ -321,13 +315,11 @@
         la lista de la sección para marcar lo que encuentres físicamente en tu mesa de trabajo.
       </p>
       <p>
-        Simulación muestra la caja armada temporalmente. Elige P, R, N o una de las cinco marchas en D. El
-        control de rpm ajusta la velocidad del motor. El deslizamiento abierto y la carga real del TCC determinan las rpm de turbina. Los contactos del tren fijan la relación mediante Willis. El ciclo 1–5 recorre las marchas cada cuatro
-        segundos. Pulsa un elemento aplicado para localizarlo. Solo trenes coloca los tres planetarios de
-        frente para comparar las rpm del solar, la corona y el portaplanetas. Los signos negativos indican
-        giro contrario. Los puntos de color permiten seguir el giro de los tres trenes. Los botones SS1 a SS4 muestran
-        los mandos de referencia y abren la zona de los solenoides. Vuelve a Despiece para recuperar tu
-        progreso.
+        Simulación usa el banco de contactos con la caja armada. Las teclas 1 a 5, P, R y N seleccionan señales.
+        Pulsa 1–5 para encadenar los cambios al detectar una relación válida. El reloj muestra el tiempo físico.
+        Pulsa una relación validada para regresar a su muestra. Pausa, avanza 10 ms o recorre el historial del ensayo. En vivo vuelve al último estado calculado.
+        Solo trenes coloca los tres conjuntos de frente. Selecciona una pieza en el modelo o en Inspección en vivo
+        para consultar su giro, movimiento o presión. Despiece recupera el montaje anterior.
       </p>
       <h3>Comparación con fotos reales</h3>
       <p>
@@ -362,17 +354,10 @@
         unidad. No coloques canicas ni tornillos guiándote por las coordenadas 3D.
       </p>
       <p>
-        La hidráulica sigue las combinaciones de bandas y embragues de Ford para la Ranger 4.0 de 1999.
-        SS1–SS4 siguen la tabla de ATSG, página 7. El selector 2 manual emplea la relación de tercera.
-        OD cancelada limita el ciclo a cuarta y activa la retención en cuarta. Para la rueda libre trasera
-        en segunda se sigue el cuadro ATSG. La transmisión física y su calibración pueden variar.
-      </p>
-      <p>
-        Motor a cero detiene la bomba y libera los actuadores hidráulicos. La uña de P permanece mecánica.
-        A 1000 rpm y demanda cero se usan los puntos medios de presión Ford. El resto son estimaciones de
-        un circuito agrupado con regulador y cámaras de llenado. Las rampas no reproducen la estrategia
-        del PCM ni predicen el par o el tiempo real del cambio. El botón Ver llenado reinicia las cámaras
-        para observar su aplicación y descarga. El GLB exporta solo los ocho estados básicos en régimen estable.
+        Se utilizan la gráfica hidráulica, el equilibrio de los carretes, los actuadores y el par de fricción.
+        La presión responde por muestras. El tiempo de llenado, la regulación original del PCM, las levas y el
+        convertidor requieren mediciones de la variante. La TCC permanece abierta. La exportación GLB conserva
+        las animaciones de despiece e incluye una captura del ensayo si hay muestras disponibles.
       </p>
       <h3>Fuentes técnicas en línea</h3>
       <div id="sources"></div>

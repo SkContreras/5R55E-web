@@ -13,9 +13,13 @@ function sumar(a,b,t){
 function ortogonal(n,U){
   const d=n.slice(),l=[];
   for(const u of U){
-    const f=producto(d,u);
+    // Se omiten sólo los ceros exactos de cada vector normalizado.
+    // Se conserva el orden de los términos y la doble precisión.
+    let f=0;
+    const is=u.soporte;
+    for(let j=0;j<is.length;j++)f+=d[is[j]]*u[is[j]];
     l.push(f);
-    if(f)sumar(d,u,-f);
+    if(f)for(let j=0;j<is.length;j++)d[is[j]]-=f*u[is[j]];
   }
   return {d,l,cuadrado:producto(d,d)};
 }
@@ -30,7 +34,8 @@ export function proyectar(filas,libre){
   }
   function anexar({d,l,cuadrado}){
     const r=Math.sqrt(cuadrado);
-    for(let i=0;i<d.length;i++)d[i]/=r;
+    d.soporte=[];
+    for(let i=0;i<d.length;i++){d[i]/=r;if(d[i]!==0)d.soporte.push(i);}
     U.push(d);
     l.push(r);
     L.push(l);

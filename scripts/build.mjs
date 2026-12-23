@@ -5,6 +5,12 @@ import { build } from "esbuild";
 
 const root = new URL("../", import.meta.url);
 const read = (file) => readFile(new URL(file, root), "utf8");
+import { datos } from "../fisica/datos.mjs";
+const worker = await build({
+  absWorkingDir:fileURLToPath(root),entryPoints:["fisica/worker.js"],
+  bundle:true, write:false,format:"iife",target:"es2022",minify:true,
+  define:{__BANCO__:JSON.stringify(datos())}
+});
 const [template, css, license, bundle] = await Promise.all([
   read("src/visor.html"),
   read("src/estilos.css"),
@@ -12,6 +18,7 @@ const [template, css, license, bundle] = await Promise.all([
   build({
     absWorkingDir: fileURLToPath(root),
     entryPoints: ["src/ui.js"],
+    define: {__FISICA__:JSON.stringify(worker.outputFiles[0].text)},
     bundle: true,
     write: false,
     format: "iife",

@@ -1,8 +1,45 @@
-# Ford 5R55E · Fase 6
+# Ford 5R55E · Simulación física y despiece 3D
 
-Visor interactivo en español para estudiar la transmisión de la Ranger 4.0 L con extensión 4×2. Abre `index.html` en un navegador con WebGL. El modelo, la simulación, la lista CSV y el exportador GLB funcionan sin conexión. Las fotografías y los manuales se consultan en los sitios de sus autores.
+**[Abrir el simulador de la etapa 9](https://skcontreras.github.io/5R55E-web/#simulacion)** · [Abrir el despiece](https://skcontreras.github.io/5R55E-web/)
 
-## Marchas y medidas de las pistas
+Referencia educativa para la Ranger 4.0 L 4×2. El archivo `index.html` incluye el modelo, el banco de contactos, la interfaz y la exportación. Funciona sin conexión en un navegador con WebGL y Web Workers. Las fotos y las fuentes externas requieren conexión.
+
+## Cómo usar la etapa 9
+
+1. En **Simulación** pulsa **1–5** para iniciar una secuencia desde reposo. Cada cambio espera una relación válida antes de solicitar el siguiente. También puedes pulsar P, R, N o una de las cinco combinaciones de avance. Los botones muestran lo solicitado. La etiqueta junto a la palanca muestra lo detectado.
+2. En **Solo trenes** observa el giro de cada solar, corona, porta y satélite. Para seguir una pieza en particular, elígela en **Inspección en vivo** y pulsa **Aislar**. Las piezas fijas o sin coordenada propia se identifican en su ficha.
+3. Pausa, avanza **+10 ms**, selecciona una relación ya detectada o desplaza el historial. **Revisar ×1** recorre muestras ya calculadas. **En vivo** vuelve al extremo de la simulación. El paso nominal es 0,05 ms y se subdivide en eventos de contacto. El multiplicador indica segundos físicos por segundo de reloj. En equipos lentos puede ser muy inferior a uno.
+4. Cambia el par solicitado al motor o la demanda EPC y observa el efecto en las cámaras, la capacidad de fricción y el patinaje. Se conserva por separado la última demanda de avance y la de reversa. Cambiar el modelo de las ruedas libres, entrar o salir de P o invertir el sentido inicia otro ensayo desde reposo. Los cambios sucesivos hacia adelante conservan ángulos, inercias, velocidades y calor acumulado.
+
+### Qué se calcula
+
+Los botones generan la posición de la válvula manual y las señales SSA, SSB, SSC y SSD. El [circuito](src/circuito.js) y el [equilibrio](src/equilibrio.js) determinan las presiones y posiciones. El empuje de los [actuadores](src/actuadores.js) determina la capacidad de los [contactos](trenes/friccion.js). El [integrador](acuna/dinamica.js) resuelve los tres trenes con holguras, inercias, ruedas libres, [motor y convertidor](regimen/motor.js) y [resistencia al avance](estacion/carga.js).
+
+El [banco del visor](fisica/banco.js) mide el cociente turbina/salida. La validación exige transmisión de carga, 100 ms sin patinaje y variación relativa inferior a 0,1 %. El [detector](fisica/senales.js) examina los giros resultantes. La reproducción, el visor y la captura GLB comparten las mismas [transformaciones de piezas](fisica/piezas.js). Los módulos históricos de cinemática algebraica y de hidráulica de la revisión 5 quedan fuera de la ruta de cálculo.
+
+### Comprobación de referencia
+
+Arranques independientes al 50 % de par solicitado, con capacidad estimada de ambas ruedas libres, demanda EPC de 32 % en avance y 52 % en R. La columna Ford se usa únicamente para comparar después del cálculo. En R el signo indica giro inverso.
+
+| Detección | Tiempo físico hasta validar | Turbina / salida | Ford en magnitud |
+| --- | ---: | ---: | ---: |
+| D1 | 0,25095 s | 2,473684 | 2,47 |
+| D2 | 0,26865 s | 1,855263 | 1,86 |
+| D3 | 0,30155 s | 1,473684 | 1,47 |
+| D4 | 0,36820 s | 1,000000 | 1,00 |
+| D5 | 0,23975 s | 0,750000 | 0,75 |
+| R | 0,26050 s | −2,111111 | 2,10 |
+
+En la secuencia continua con esa misma carga se detectaron D1 a D5 a los 0,25095 / 0,48460 / 0,76300 / 1,03850 / 1,17070 s. Residuo energético máximo de 4,76 × 10⁻⁹ J redondeado hacia arriba. El banco se detiene si el error supera 10⁻⁶ J o la velocidad del motor rebasa el mapa disponible.
+
+**Alcance.** El [informe de regulación](regulacion/README.md) detalla los límites del convertidor genérico y de la regulación cuasiestática del EPC. El TCC permanece abierto. La bomba usa la alimentación de referencia del banco. Las posiciones de las válvulas se resuelven con cada orden, sin inventar un tiempo de llenado. La capacidad de las levas por Hertz es estimada. Las alternativas de acuñamiento ideal sirven para comparación. El giro de piezas solidarias se deriva del eje y el movimiento gráfico de resortes y palancas es aproximado. No se ha medido la variante física completa.
+
+Ejecuta `npm ci`, `npm run build`, `npm test` y `npm run test:fisica` para reproducir las comprobaciones. La última orden incluye los seis arranques, P y N, la continuidad de la secuencia y los ensayos de las etapas anteriores.
+
+## Bancos históricos · Marchas y medidas de las pistas
+
+Los siguientes apartados documentan las páginas de ensayo separadas y los informes de las revisiones previas. El enlace principal abre el banco integrado.
+
 
 [Probar el banco de marchas](https://skcontreras.github.io/5R55E-web/trenes.html#giro) · [Medidas y comparación con Ford](https://skcontreras.github.io/5R55E-web/docs/armado-pistas.html#relaciones) · [Equilibrio y residuos](docs/trenes-equilibrio.csv) · [Al soltar el freno](docs/trenes-arranque-freno.csv) · [Sin precarga](docs/trenes-arranque-ranger.csv) · [Banco](docs/trenes-arranque.csv)
 
@@ -22,7 +59,7 @@ Se corrigieron 13 interferencias en tres paquetes y se comprobaron tres contacto
 
 En [Marchas](trenes.html#giro) cada disco gira por separado. La presión, las holguras y la fricción determinan cuánto par pueden transmitir los tres paquetes y las tres bandas. Las dos ruedas libres reaccionan al movimiento relativo de sus pistas. Se pueden cambiar las señales durante el giro, retirar piezas, invertir ruedas y comparar dos acoples estimados con las mallas originales.
 
-El [armado de 73 pasos](trenes.html#armado) cubre los tres trenes. El visor general conserva la simulación anterior. El banco de contacto calcula el giro a partir del par, la presión, la geometría y las holguras. En la prueba R, la salida permanece inmóvil los primeros 100 ms y gira en negativo entre 150 y 200 ms. Los resultados son de simulación.
+El [armado de 73 pasos](trenes.html#armado) cubre los tres trenes. El visor general integra este modelo de contacto y los cambios de las etapas posteriores. El banco de contacto calcula el giro a partir del par, la presión, la geometría y las holguras. En la prueba R, la salida permanece inmóvil los primeros 100 ms y gira en negativo entre 150 y 200 ms. Los resultados son de simulación.
 
 ## Fase 6 · Banco de sobremarcha OD
 
@@ -84,8 +121,8 @@ El código editable está en [src/](src/). El archivo `index.html` de la raíz s
 | --- | --- |
 | Datos | [datos.js](src/datos.js) reúne referencias, dentados, parámetros, señales y trazos heredados. [fotos.js](src/fotos.js) vincula las fotos con el inventario. |
 | Modelo 3D | [modelo3d.js](src/modelo3d.js) ensambla y posiciona las piezas. Usa [geometria.js](src/geometria.js), [cuerpo-valvulas.js](src/cuerpo-valvulas.js) y las mallas generadas de [alojamientos.js](src/alojamientos.js). |
-| Cinemática | [potencia.js](src/potencia.js) resuelve el convertidor y las velocidades de Willis. [cinematica.js](src/cinematica.js) integra los ángulos y posiciona los actuadores. |
-| Hidráulica | [hidraulica.js](src/hidraulica.js) conserva las órdenes, la estimación de caudal y presiones, y las fracciones de carrera de R5. |
+| Movimiento | [banco.js](fisica/banco.js) y [worker.js](fisica/worker.js) calculan las muestras. [cinematica.js](src/cinematica.js) conserva los pivotes de visualización. |
+| Hidráulica | [circuito.js](src/circuito.js), [equilibrio.js](src/equilibrio.js) y [actuadores.js](src/actuadores.js) resuelven las entradas de cada muestra. |
 | Interfaz | [ui.js](src/ui.js) conecta los controles y el ciclo de animación. Usa [visor.html](src/visor.html), [estilos.css](src/estilos.css), [escena.js](src/escena.js) y [tornillos.js](src/tornillos.js). |
 | Exportación | [glb.js](src/glb.js) utiliza las mismas funciones de movimiento que el visor para generar las animaciones. |
 
@@ -109,9 +146,9 @@ npm test
 - En **Corte** selecciona **Lateral** para seguir la línea de ejes desde la turbina hasta la salida. El corte se suspende al separar el conjunto. **Interior** descubre los subconjuntos completos.
 - En **Despiece** busca una pieza y pulsa **Comparar**. En las fichas con varios ángulos, los botones de foto también reorientan el modelo. Si la foto incluye piezas asociadas, alterna entre **Solo pieza** y **Mostrar conjunto**. La comparación conserva el progreso del despiece.
 - En **Simulación** activa **Solo trenes**. La corona de OD impulsa la flecha central. Los dos solares principales giran juntos. El porta de avance y la corona de baja comparten la velocidad de salida. Prueba segunda y quinta para ver el solar de OD detenido, o reversa para ver la salida girar en sentido contrario.
-- En **Simulación → Hidráulica · estimación** selecciona segunda y pulsa **Ver llenado**. Observa la presión del embrague de avance y de la banda de sobremarcha. Pulsa el nombre de un circuito para localizar sus piezas. Al pasar a tercera se libera la banda de sobremarcha y se aplica la intermedia.
-- Prueba el 100 % de deslizamiento con el bloqueo del convertidor desactivado. La turbina se detiene mientras la cubierta sigue impulsando la bomba. Con la animación en pausa, los controles muestran el estado estabilizado.
-- **↓ GLB** exporta las 410 piezas y 11 animaciones. El cálculo de presiones, el corte, los puntos de seguimiento, las fotos y los mandos interactivos se ejecutan en el HTML.
+- En segunda pulsa **Banda OD** en el panel de presiones para localizarla y consulta su carrera.
+- El deslizamiento del convertidor se calcula por balance de par entre motor y turbina.
+- **↓ GLB** exporta las 410 piezas, el despiece, el armado y la vista explotada. En simulación también puede incluir las últimas 1000 muestras del ensayo.
 
 ## Inspección del montaje
 
@@ -214,7 +251,7 @@ node tests/hidraulica.cjs
 python3 tests/inspeccion.py --csv inspeccion.csv --hilos 3
 ```
 
-La primera prueba comprueba el inventario, varios acoplamientos, el cierre axial de los paquetes, las bandas, el bloqueo en P y la ecuación de Willis. Muestrea los perfiles transversales de cada engrane en 100 posiciones de un paso de diente. La segunda comprueba las órdenes eléctricas y los actuadores, los valores de referencia, la conservación del caudal, la descarga, la recuperación a bajas rpm, el motor parado y el convertidor. La tercera ejecuta las 100 comprobaciones geométricas. Para conservar la extracción y los resultados intermedios se puede añadir `--directorio /tmp/5r55e-auditoria`.
+La primera prueba comprueba el inventario, los perfiles de engrane, los paquetes, las bandas y el bloqueo en P. La segunda comprueba los mandos, la respuesta hidráulica, los ángulos de los discos y satélites, el historial y la selección de piezas. La inspección geométrica usa ahora poses calculadas por el banco. La tabla publicada de la revisión 5 corresponde a sus propias capturas históricas.
 
 Si se modifican las piezas mecanizadas, los siguientes comandos compilan la geometría base, regeneran `src/alojamientos.js` y actualizan `index.html`. Para este paso se utilizaron NumPy 2.3.5 y manifold3d 4.0.0. Después hay que repetir las pruebas.
 

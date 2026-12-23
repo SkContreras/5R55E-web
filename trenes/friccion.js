@@ -1,10 +1,9 @@
 import {crearCircuito} from "../src/circuito.js";
 import {resolverCircuito} from "../src/equilibrio.js";
-import {planificar,muestrear} from "../src/actuadores.js";
+import {planificar,muestrear,empuje} from "../src/actuadores.js";
 
 export const mandoInicial={palanca:"D",bombaPsi:350,temperaturaC:90,
   solenoides:{SSA:1,SSB:0,SSC:1,SSD:0,EPC:.32,TCC:0}};
-const psi=0.006894757293168; // N/mm²
 const limitar=(v,max)=>Math.max(0,Math.min(max,v));
 const media=(a,b)=>{
   const ri=Math.max(a.ri,b.ri),re=Math.min(a.re,b.re);
@@ -17,7 +16,7 @@ export function desmontables(g){
 
 // Cada disco tiene inercia, coordenada y dos flancos propios. Una cara
 // de fricción conecta sólo los discos que son vecinos después del armado.
-export function mecanismos(g,{ausentes,invertidas,perfiles,mu,mando},inercia,estrias,dt){
+export function mecanismos(g,{ausentes,invertidas,perfiles,mu,mando,limitesRuedas,geometriaBanda,adaptadores},inercia,estrias,dt){
   if(!Number.isFinite(mu)||mu<0)throw Error("Coeficiente de fricción inválido");
   const red=crearCircuito(),presion=m=>resolverCircuito(red,m).presiones;
   let presiones=presion(mando),plan,t=0;
@@ -79,23 +78,29 @@ export function mecanismos(g,{ausentes,invertidas,perfiles,mu,mando},inercia,est
     // límite ideal se mantienen en contacto, sin imponer velocidades.
     e.sentido=invertidas.includes(p.i)?-1:1;
     e.juego=e.holgura=0;
-    e.limite=presente(p.i)?mu*50*p.n*p.longitud*c.r:0;
+    // Compatibilidad con etapas históricas. La etapa 5 siempre entrega
+    // sus dos límites explícitos, incluso cuando el contacto está abierto.
+    const C=limitesRuedas==null?mu*50*p.n*p.longitud*c.r:limitesRuedas[id];
+    if(!Number.isFinite(C)||C<0)throw Error("Falta la capacidad de una rueda");
+    e.limite=presente(p.i)?C:0;
   }
 
   function aplicar(){
     for(const e of Object.values(elementos)){
       const {id}=e;
       if(e.tipo==="rueda")continue;
-      const p=g.paquetes[id]??g.bandas[id],{resorte,pilotos}=red.componentes[id];
-      e.psi=Object.entries(pilotos).reduce((v,[k,a])=>v+a*presiones[k],0);
-      const neta=e.psi-resorte.precarga*e.fraccion,k=resorte.rigidez*e.fraccion;
+      const p=g.paquetes[id]??g.bandas[id];
       // Mantener la rigidez referida al recorrido anterior aunque se
       // quite un disco o se descubra una holgura mayor.
       const ref=e.tipo==="embrague"?.018*g.mmPerUnit:p.juego-p.restante;
-      const tope=Math.min(e.juego,p.tope??Infinity);
-      e.carrera=k?limitar(neta*ref/k,tope):neta>0?tope:Math.min(tope,neta<0?0:e.carrera);
-      e.holgura=e.juego-e.carrera;
-      e.fuerza=e.holgura>0?0:Math.max(0,neta-k*e.carrera/ref)*psi*p.area;
+      const geom={juego:e.juego,referencia:ref,area:p.area,tope:p.tope,anterior:e.carrera};
+      const ajuste=adaptadores?.[id]?.(red.componentes[id],presiones,geom);
+      const a=ajuste??{pieza:red.componentes[id],g:geom,fraccion:e.fraccion};
+      Object.assign(e,empuje(a.pieza,presiones,a.g,a.fraccion));
+      if(ajuste){
+        e.fraccion=ajuste.fraccion;
+        e.fisica={...ajuste.fisica,carreraMm:e.carrera,holguraMm:e.holgura,fuerzaN:e.fuerza};
+      }
       if(e.tipo==="embrague"){
         for(const c of e.caras)c.min=-(c.max=mu*e.fuerza*c.r);
         for(const i of [p.piston,p.piston+1,p.piston+2])poses[i].dx=e.carrera;
@@ -109,14 +114,36 @@ export function mecanismos(g,{ausentes,invertidas,perfiles,mu,mando},inercia,est
         poses[p.plato].dx=limitar(frente-p.fin,p.apoyo);
       }else{
         const c=e.caras[0],traccion=e.fuerza*(id==="low"?1:117/58);
-        c.min=-traccion*c.r*Math.expm1(mu*p.arco);
-        c.max=-traccion*c.r*Math.expm1(-mu*p.arco);
+        const limites=geometriaBanda?.(id,traccion,c.r,mu,p.arco);
+        if(limites){
+          c.min=limites.min;c.max=limites.max;
+        }else{
+          c.min=-traccion*c.r*Math.expm1(mu*p.arco);
+          c.max=-traccion*c.r*Math.expm1(-mu*p.arco);
+        }
         for(const pieza of g.partes)if(pieza.role===id&&poses[pieza.id])poses[pieza.id].x=e.carrera/e.juego;
         poses[p.i].esc=1-e.carrera/p.ri;
       }
     }
   }
   aplicar();
+  // Muestras de demanda de presión. Cada muestra resuelve el circuito
+  // completo, sin interpolar una constante de tiempo desconocida.
+  function aplicarEPC(EPC){
+    if(!Number.isFinite(EPC)||EPC<0||EPC>1)throw Error("Demanda EPC fuera de [0,1]");
+    if(plan)throw Error("Transición de palanca pendiente");
+    if(EPC===mando.solenoides.EPC)return;
+    const siguiente={...mando,solenoides:{...mando.solenoides,EPC}};
+    presiones=presion(siguiente);
+    mando=siguiente;
+    aplicar();
+  }
+  function aplicarMando(nuevo){
+    if(plan)throw Error("Transición de palanca pendiente");
+    presiones=presion(nuevo);
+    mando=nuevo;
+    aplicar();
+  }
   function actualizar(nuevo){
     const destino=presion(nuevo);
     plan=planificar(red,presiones,destino,{inversion:(mando.palanca==="R")!==(nuevo.palanca==="R")});
@@ -137,9 +164,9 @@ export function mecanismos(g,{ausentes,invertidas,perfiles,mu,mando},inercia,est
 
     }
   }
-  function registrar(w,contactos){
+  function registrar(w,contactos,intervalo=dt){
     for(const c of caras)c.par=0;
-    for(const f of contactos)if(f.cara)f.cara.par=f.impulso/dt;
+    for(const f of contactos)if(f.cara)f.cara.par=f.impulso/intervalo;
     for(const e of Object.values(elementos)){
       e.par=e.potencia=e.neg=e.pos=e.deslizamiento=0;
       for(const c of e.caras){
@@ -149,12 +176,12 @@ export function mecanismos(g,{ausentes,invertidas,perfiles,mu,mando},inercia,est
         e.par+=c.par;
         e.potencia-=c.par*v;
       }
-      e.calor+=dt*e.potencia;
+      e.calor+=intervalo*e.potencia;
       e.estado=!(e.neg||e.pos)?"libre":e.tipo==="rueda"&&!e.par?"libre":
         e.potencia>1e-8?"patina":"adherencia";
     }
   }
   preparar();
   registrar(new Float64Array(1+Math.max(...Object.keys(inercia).map(Number))),[]);
-  return {elementos,caras,poses,perfiles,preparar,registrar,actualizar};
+  return {elementos,caras,poses,perfiles,preparar,registrar,actualizar,aplicarEPC,aplicarMando,get presiones(){return {...presiones};}};
 }
